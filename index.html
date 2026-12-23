@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CW5twC4dfsEL4h1/BoyeL82ARgcwtj1gkuRNM8WxXAg=' 'sha256-QGlkyy321HJURVh+XxNxFbQNFuN8CEsPyMfcMRTkE1E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CW5twC4dfsEL4h1/BoyeL82ARgcwtj1gkuRNM8WxXAg=' 'sha256-y/QsKO9Col4z5kcaCdVHt4vEhEpIMcesbzFBYpmUHGg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thiago Silva · othiagops · Branding, eventos, IA e design</title>
@@ -198,6 +198,11 @@ section{position:relative}
 .card-midia.contem video{object-fit:contain;background:#0c0c0c}
 .card-midia.wide{aspect-ratio:16/9}
 .card:hover .card-midia video{transform:scale(1.05)}
+.yt-prev{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.yt-prev img{width:100%;height:100%;object-fit:cover}
+.yt-prev iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .8s var(--ease)}
+.yt-prev iframe.pronto{opacity:1}
+.card:hover .card-midia .yt-prev{transform:scale(1.05);transition:transform 1.1s var(--ease)}
 .card-rodape{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
 .card h3{font:700 clamp(22px,2vw,30px)/1.1 "Kanit";margin:0;letter-spacing:-.015em}
 .card p{margin:4px 0 0;font-size:14px;color:var(--suave)}
@@ -1004,14 +1009,17 @@ $("#redes").innerHTML = REDES.map(r=>`<a href="${r.url}" ${r.url.startsWith('htt
 const esteiraHTML = p => {const it=p.esteira.map(n=>`<span class="est-item">${imgTag(n,"")}</span>`).join("");return `<div class="esteira" aria-hidden="true"><div class="est-trilha">${it}${it}</div></div>`};
 const capaHTML = p => p.esteira ? esteiraHTML(p) : imgTag(p.capa,"");
 
+// Projetos com vídeo só no YouTube: prévia sem som no card, pelo player do YouTube, carregada só quando o card aparece.
+const ytDoCard = p => (p.galeria||[]).find(g=>g&&g.yt)||null;
+const ytPrevHTML = g => `<div class="yt-prev" data-ytprev="${g.yt}" aria-hidden="true">${imgTag(g.poster,"")}</div>`;
 const destaques = PROJETOS.filter(p=>p.grupo==="destaque");
 $("#obras").innerHTML = destaques.map((p,i)=>`
   <article class="obra" data-slug="${p.slug}">
-    <a class="obra-midia mascara${p.video?' tem-video':''}${p.contem?' contem':''}" href="#projeto-${p.slug}" aria-label="Ver projeto ${p.titulo}">
+    <a class="obra-midia mascara${(p.video||ytDoCard(p))?' tem-video':''}${p.contem?' contem':''}" href="#projeto-${p.slug}" aria-label="Ver projeto ${p.titulo}">
       <div class="moldura">${p.video
         ? `<video src="${p.video}" poster="${p.poster}" muted loop playsinline preload="none" data-auto></video>`
-        : capaHTML(p)}</div>
-      ${p.video?'<span class="selo-video"><i></i>Vídeo</span>':''}
+        : ytDoCard(p) ? ytPrevHTML(ytDoCard(p)) : capaHTML(p)}</div>
+      ${(p.video||ytDoCard(p))?'<span class="selo-video"><i></i>Vídeo</span>':''}
     </a>
     <div class="obra-info rv">
       <span class="obra-n">${String(i+1).padStart(2,"0")}</span>
@@ -1026,11 +1034,11 @@ $("#obras").innerHTML = destaques.map((p,i)=>`
 // Projetos com vídeo próprio mostram o vídeo na home, sem som; ao abrir o projeto ele começa de novo com som.
 const videoCard = p => (p.videoTopo&&p.video) ? {video:p.video,poster:p.poster,ar:"16/9"} : ((p.galeria||[]).find(g=>g&&g.video)||null);
 const vertical = ar => {const m=String(ar||"").split("/").map(Number);return m.length===2&&m[0]<m[1]};
-$("#grade").innerHTML = PROJETOS.filter(p=>p.grupo==="mais").map(p=>{const v=videoCard(p);return `
+$("#grade").innerHTML = PROJETOS.filter(p=>p.grupo==="mais").map(p=>{const v=videoCard(p),y=v?null:ytDoCard(p);return `
   <a class="card rv" href="#projeto-${p.slug}">
-    <div class="card-midia${v&&vertical(v.ar)?' contem':''}${v&&String(v.ar)==="16/9"?' wide':''}">${v
+    <div class="card-midia${v&&vertical(v.ar)?' contem':''}${(v&&String(v.ar)==="16/9")||y?' wide':''}">${v
       ? `<video src="${v.video}" poster="${v.poster||""}" muted loop playsinline preload="none" data-auto aria-hidden="true"></video><span class="selo-video"><i></i>Vídeo</span>`
-      : capaHTML(p)}</div>
+      : y ? ytPrevHTML(y)+'<span class="selo-video"><i></i>Vídeo</span>' : capaHTML(p)}</div>
     <div class="card-rodape"><div><h3>${p.titulo}</h3><p>${[p.tipo,quando(p)].filter(Boolean).join(" · ")}</p></div>${ico('arrow-right-up-line')}</div>
   </a>`}).join("");
 
@@ -1051,8 +1059,16 @@ document.querySelectorAll(".esteira").forEach(el=>ioEst.observe(el));
 /* vídeos tocam só quando visíveis */
 const vistos=new Set();
 const ioVideo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){vistos.add(v);v.preload="auto";if(!painel.classList.contains("aberto"))v.play().catch(()=>{})}else{vistos.delete(v);v.pause()}}),{threshold:.25});
-function pausaHome(){document.querySelectorAll("video[data-auto]").forEach(v=>v.pause())}
-function retomaHome(){vistos.forEach(v=>v.play().catch(()=>{}))}
+const ytVistos=new Set();
+function ytLiga(c){if(c.querySelector("iframe")||painel.classList.contains("aberto"))return;const id=c.dataset.ytprev,f=document.createElement("iframe");
+  f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&playsinline=1";
+  f.title="";f.tabIndex=-1;f.allow="autoplay; encrypted-media";f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+  f.addEventListener("load",()=>setTimeout(()=>f.classList.add("pronto"),700));c.appendChild(f)}
+function ytDesliga(c){const f=c.querySelector("iframe");if(f){f.src="about:blank";f.remove()}}
+const ioYt=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ytVistos.add(e.target);ytLiga(e.target)}else{ytVistos.delete(e.target);ytDesliga(e.target)}}),{threshold:.25});
+document.querySelectorAll("[data-ytprev]").forEach(c=>ioYt.observe(c));
+function pausaHome(){document.querySelectorAll("video[data-auto]").forEach(v=>v.pause());document.querySelectorAll("[data-ytprev]").forEach(ytDesliga)}
+function retomaHome(){vistos.forEach(v=>v.play().catch(()=>{}));ytVistos.forEach(ytLiga)}
 document.querySelectorAll("video[data-auto]").forEach(v=>ioVideo.observe(v));
 
 /* topo some ao descer, volta ao subir */
