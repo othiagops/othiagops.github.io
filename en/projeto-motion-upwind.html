@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-raiz="../" class="sem-entrada" data-projeto="motion-upwind"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjTJRbFkiFd7BK/D6LoQKL2RxiPzqV7r6HXIHnoW8n4=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-CAlAjzO1Vs2EtQ1p7q/EeZSK7MZN8+C0tKMael91sUE=' 'sha256-DK5vUg+4ucdclv+SWUBgsSSsteM2P0og0W0KiPjq8HA=' 'sha256-44QBnn6IeICjhfSKiR8seDKvHoo2+se4rNdlUDOrewk=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjTJRbFkiFd7BK/D6LoQKL2RxiPzqV7r6HXIHnoW8n4=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-zDHp6qlgEv1D3Srw2Hgcr3XkGsdHNZkNjZwFCKHKpEI=' 'sha256-DK5vUg+4ucdclv+SWUBgsSSsteM2P0og0W0KiPjq8HA=' 'sha256-+gqtJlGlGsI8dDnMj4iZLRND0g7JsrY7zZKPXPI/SfA=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <!-- Google tag (Analytics) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-095CH4632M"></script>
 <script>
@@ -513,7 +513,7 @@ section{position:relative}
 <script>
 (function(){try{if(localStorage.getItem('othiagops-tema')==='claro')document.documentElement.setAttribute('data-tema','claro')}catch(e){}})();
 (function(){try{var l=document.documentElement.lang==='en'?'en':'pt',q=localStorage.getItem('othiagops-idioma');if((q!=='en'&&q!=='pt')||q===l)return;var m=location.pathname.match(/projeto-([a-z0-9-]+)/)||location.hash.match(/^#projeto-([a-z0-9-]+)/);location.replace((q==='en'?'/en/':'/')+(m?'projeto-'+m[1]:location.hash))}catch(e){}})();
-(function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var v=null;try{v=sessionStorage.getItem('othiagops-entrou')}catch(e){}if(r||v||/^#projeto-/.test(location.hash))document.documentElement.classList.add('sem-entrada');})();
+(function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var v=null;try{v=sessionStorage.getItem('othiagops-entrou')}catch(e){}if(r||v||/^#projeto-/.test(location.hash)||/\/projeto-[a-z0-9-]+/.test(location.pathname))document.documentElement.classList.add('sem-entrada');})();
 </script>
 </head>
 <body>
@@ -1671,15 +1671,25 @@ function fechar(semHistorico){
   focoAntes=null;slugAntes="";
   retomaHome();
   if(semHistorico)return;
-  if(prof>0){const n=prof;prof=0;history.go(-n)}else history.replaceState(null,"",location.pathname+"#trabalhos");
+  if(prof>0){const n=prof;prof=0;history.go(-n)}else history.replaceState(null,"",BASE+"#trabalhos");
+}
+// O endereço de um projeto aberto é a página própria dele (/projeto-slug, ou /en/projeto-slug), e não /#projeto-slug:
+// quem copia o link da barra e cola no LinkedIn ou no WhatsApp leva a prévia (imagem e resumo) do projeto, não a da home.
+// Links antigos com #projeto-slug seguem funcionando e ganham o endereço novo ao carregar.
+const BASE=location.pathname.replace(/[^/]*$/,"");
+function slugDaUrl(){
+  const h=location.hash.match(/^#projeto-(.+)$/);if(h)return decodeURIComponent(h[1]);
+  if(location.hash&&location.hash!=="#")return "";
+  const c=location.pathname.match(/\/projeto-([a-z0-9-]+?)(?:\.html)?$/);return c?c[1]:"";
 }
 function rota(){
-  const m=location.hash.match(/^#projeto-(.+)$/);
+  const sl=slugDaUrl();
   const st=history.state;
   if(st&&typeof st.n==="number")prof=st.n;
-  if(m){const sl=decodeURIComponent(m[1]);if(!(sl===atual&&painel.classList.contains("aberto")))abrir(sl)}else{prof=0;if(painel.classList.contains("aberto"))fechar(true)}
+  if(sl){if(!(sl===atual&&painel.classList.contains("aberto")))abrir(sl)}
+  else{prof=0;if(/\/projeto-[a-z0-9-]+/.test(location.pathname))history.replaceState(st,"",BASE+location.hash);if(painel.classList.contains("aberto"))fechar(true)}
 }
-function irPara(slug){prof++;gesto=true;history.pushState({n:prof},"","#projeto-"+slug);rota();gesto=false}
+function irPara(slug){prof++;gesto=true;history.pushState({n:prof},"",BASE+"projeto-"+slug);rota();gesto=false}
 document.addEventListener("click",e=>{
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const a=e.target.closest('a[href^="projeto-"],a[href^="#projeto-"]');
@@ -1692,16 +1702,14 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&painel.classList.contains("a
 // Quem chega direto num projeto (link compartilhado) ou atualiza a página dentro dele continua no projeto,
 // e ganha a home por baixo no histórico: o Voltar e o voltar do celular levam à home, não para fora do site.
 // Cada projeto também tem uma página própria (projeto-slug), feita para buscadores e links. Ela é uma cópia
-// desta página com o projeto já aberto; ao carregar, volta ao endereço de sempre (/#projeto-slug).
-const PAG=document.documentElement.getAttribute("data-projeto");
-if(PAG&&!/^#projeto-/.test(location.hash))history.replaceState(null,"","./#projeto-"+PAG);
+// desta página com o projeto já aberto, e é esse o endereço que fica na barra enquanto o projeto está aberto.
 const tipoNav=((performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{}).type;
-if(/^#projeto-/.test(location.hash)){
+const slugInicial=slugDaUrl();
+if(slugInicial){
   if(tipoNav==="reload"||!(history.state&&typeof history.state.n==="number")){
-    const alvo=location.hash;
-    history.replaceState({n:0},"",location.pathname+location.search+"#inicio");
-    history.pushState({n:1},"",location.pathname+location.search+alvo);
-  }
+    history.replaceState({n:0},"",BASE+location.search+"#inicio");
+    history.pushState({n:1},"",BASE+"projeto-"+slugInicial+location.search);
+  }else if(/^#projeto-/.test(location.hash))history.replaceState(history.state,"",BASE+"projeto-"+slugInicial+location.search);
 }else if(tipoNav==="reload"||tipoNav==="back_forward"){
   history.replaceState({n:0},"",location.href);
 }
@@ -1716,7 +1724,7 @@ let tGuarda=0;const agGuarda=()=>{clearTimeout(tGuarda);tGuarda=setTimeout(guard
 addEventListener("scroll",agGuarda,{passive:true});painel.addEventListener("scroll",agGuarda,{passive:true});
 addEventListener("pagehide",guardaPos);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")guardaPos()});
-if(posGuardada&&/^#projeto-/.test(location.hash))painel.style.transition="none";
+if(posGuardada&&slugInicial)painel.style.transition="none";
 rota();
 if(posGuardada){
   const pos=posGuardada,raiz=document.documentElement;
