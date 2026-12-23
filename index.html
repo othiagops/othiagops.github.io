@@ -1182,6 +1182,7 @@ function fechar(semHistorico){
   document.documentElement.classList.remove("travado");
   document.title="Thiago Silva · othiagops · Branding, eventos, IA e design";
   painel.querySelectorAll("video").forEach(v=>v.pause());
+  painel.querySelectorAll(".yt iframe").forEach(f=>{f.src="about:blank";f.remove()});
   if(semHistorico)return;
   if(prof>0){const n=prof;prof=0;history.go(-n)}else history.replaceState(null,"",location.pathname+"#trabalhos");
 }
