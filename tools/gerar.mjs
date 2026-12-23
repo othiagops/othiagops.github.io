@@ -44,7 +44,7 @@ if (erros.length) { console.error("Erros ao rodar o site:\n" + erros.join("\n"))
 
 const dados = JSON.parse(w.eval(`JSON.stringify({
   projetos: PROJETOS.map(p=>({slug:p.slug,titulo:p.titulo,resumo:p.resumo,ano:p.ano,data:p.data,tipo:p.tipo,cliente:p.cliente,
-    tags:p.tags||[],capa:p.capa,papel:p.papel,grupo:p.grupo,texto:textoHTML(p)})),
+    tags:p.tags||[],capa:p.capa,papel:p.papel,producao:p.producao,grupo:p.grupo,texto:textoHTML(p)})),
   navega: NAVEGA.map(p=>p.slug), apelidos: APELIDOS, dim: DIM, redes: REDES, areas: AREAS
 })`));
 
@@ -167,7 +167,7 @@ for (const p of dados.projetos) {
     { "@type": "CreativeWork", "@id": url + "#projeto", name: semTags(p.titulo), description: resumo, url,
       genre: semTags(p.tipo) || undefined, keywords: p.tags.map(semTags).join(", ") || undefined,
       dateCreated: anoISO(p), inLanguage: "pt-BR", image: fotos.length ? fotos : [img],
-      contributor: { "@id": SITE + "/#thiago" },
+      contributor: p.producao ? [{ "@id": SITE + "/#thiago" }, { "@type": "Organization", name: "Palma Content", description: "Produtora terceirizada contratada para os vídeos e as fotos" }] : { "@id": SITE + "/#thiago" },
       text: semTags(p.texto) || undefined, isPartOf: { "@id": SITE + "/#projetos" } },
     { "@type": "BreadcrumbList", "@id": url + "#trilha", itemListElement: [
       { "@type": "ListItem", position: 1, name: "othiagops", item: SITE + "/" },
