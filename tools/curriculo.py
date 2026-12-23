@@ -12,7 +12,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont as RLFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether, Table, TableStyle, Image, Flowable
+from reportlab.platypus import CondPageBreak, SimpleDocTemplate, Paragraph, Spacer, KeepTogether, Table, TableStyle, Image, Flowable
 from reportlab.graphics import renderPDF
 from svglib.svglib import svg2rlg
 from PIL import Image as PILImage, ImageDraw
@@ -205,9 +205,12 @@ CV = {
 }
 
 def titulo_secao(n, t):
-    tb = Table([[Paragraph(f"{n:02d} /", sec_num), Paragraph(t, sec_tit)]], colWidths=[9*mm, None])
+    tb = Table([[Paragraph(f"{n:02d} /", sec_num), Paragraph(t, sec_tit)]], colWidths=[9*mm, A4[0] - 32*mm - 9*mm])
     tb.setStyle(TableStyle([("LEFTPADDING",(0,0),(-1,-1),0),("RIGHTPADDING",(0,0),(-1,-1),0),("TOPPADDING",(0,0),(-1,-1),0),("BOTTOMPADDING",(0,0),(-1,-1),0),("VALIGN",(0,0),(-1,-1),"BOTTOM")]))
     return [Spacer(1, 9), tb, HRFlowable(width="100%", thickness=0.6, color=FIO, spaceBefore=4, spaceAfter=3)]
+
+def secao_com(n, t, conteudo):
+    return [CondPageBreak(32*mm)] + titulo_secao(n, t) + conteudo
 
 def sem_pad(t, top=0, bottom=0):
     t.setStyle(TableStyle([("LEFTPADDING",(0,0),(-1,-1),0),("RIGHTPADDING",(0,0),(-1,-1),0),("TOPPADDING",(0,0),(-1,-1),top),("BOTTOMPADDING",(0,0),(-1,-1),bottom),("VALIGN",(0,0),(-1,-1),"TOP")]))
@@ -215,7 +218,8 @@ def sem_pad(t, top=0, bottom=0):
 
 def bloco(titulo, onde, qdo, itens, larg):
     topo = sem_pad(Table([[Paragraph(titulo, cargo_t), Paragraph(qdo, quando)], [Paragraph(onde, onde_t), ""]], colWidths=[larg*0.7, larg*0.3]), 0, 0)
-    return KeepTogether([Spacer(1, 4.5), topo] + [Paragraph(i, item, bulletText="•") for i in itens])
+    ps = [Paragraph(i, item, bulletText="•") for i in itens]
+    return [KeepTogether([Spacer(1, 4.5), topo] + ps[:2])] + ps[2:]
 
 def gera(c):
     larg = A4[0] - 32*mm
@@ -238,22 +242,24 @@ def gera(c):
             ch = Table([[Paragraph(t, chip)]]); ch.setStyle(TableStyle([("BOX",(0,0),(-1,-1),0.7,FIO),("ROUNDEDCORNERS",[6,6,6,6]),
                 ("LEFTPADDING",(0,0),(-1,-1),6),("RIGHTPADDING",(0,0),(-1,-1),6),("TOPPADDING",(0,0),(-1,-1),2.6),("BOTTOMPADDING",(0,0),(-1,-1),3.4)]))
             chips.append(ch)
-        linha_chips = Table([chips], hAlign="LEFT"); linha_chips.setStyle(TableStyle([("LEFTPADDING",(0,0),(-1,-1),0),("RIGHTPADDING",(0,0),(-1,-1),4),("TOPPADDING",(0,0),(-1,-1),0),("BOTTOMPADDING",(0,0),(-1,-1),0)]))
+        import re as _re
+        larguras = [pdfmetrics.stringWidth(_re.sub(r"<[^>]+>", "", t), "Inter", 7.9) + 16 for t in c["contato"]]
+        linha_chips = Table([chips], hAlign="LEFT", colWidths=larguras); linha_chips.setStyle(TableStyle([("LEFTPADDING",(0,0),(-1,-1),0),("RIGHTPADDING",(0,0),(-1,-1),4),("TOPPADDING",(0,0),(-1,-1),0),("BOTTOMPADDING",(0,0),(-1,-1),0)]))
         foto = Image(foto_redonda(), width=27*mm, height=27*mm)
         miolo = [Paragraph("Thiago Silva", nome), Paragraph(c["cargo"], cargo), Spacer(1, 8), linha_chips]
         cab = sem_pad(Table([[foto, miolo, Simbolo(15*mm)]], colWidths=[32*mm, larg - 32*mm - 15*mm, 15*mm]))
         cab.setStyle(TableStyle([("VALIGN",(0,0),(1,0),"MIDDLE")]))
         h = [Spacer(1, 4), cab]
         s = c["secoes"]
-        h += titulo_secao(1, s[0]) + [Paragraph(c["resumo"], texto)]
-        h += titulo_secao(2, s[1]) + [bloco(*e, larg) for e in c["exp"]]
-        h += titulo_secao(3, s[2]) + [bloco(*e, larg) for e in c["form"]]
-        h += titulo_secao(4, s[3]) + [Paragraph(i, item, bulletText="•") for i in c["acad"]]
-        h += titulo_secao(5, s[4]) + [Paragraph(f"<b>{k}:</b> {v}", item, bulletText="•") for k, v in c["hab"]]
+        h += secao_com(1, s[0], [Paragraph(c["resumo"], texto)])
+        h += secao_com(2, s[1], [f for e in c["exp"] for f in bloco(*e, larg)])
+        h += secao_com(3, s[2], [f for e in c["form"] for f in bloco(*e, larg)])
+        h += secao_com(4, s[3], [Paragraph(i, item, bulletText="•") for i in c["acad"]])
+        h += secao_com(5, s[4], [Paragraph(f"<b>{k}:</b> {v}", item, bulletText="•") for k, v in c["hab"]])
         cur = sem_pad(Table([[Paragraph(f"<b>{n}</b> <font color='#565b63'>· {o}</font>", texto), Paragraph(q, curso_q)] for n, o, q in c["cursos"]],
                             colWidths=[larg*0.84, larg*0.16]), 1.6, 1.6)
-        h += titulo_secao(6, s[5]) + [cur]
-        h += titulo_secao(7, s[6]) + [Paragraph(f"<b>{k}:</b> {v}", item, bulletText="•") for k, v in c["idiomas"]]
+        h += secao_com(6, s[5], [cur])
+        h += secao_com(7, s[6], [Paragraph(f"<b>{k}:</b> {v}", item, bulletText="•") for k, v in c["idiomas"]])
         doc.build(h, onFirstPage=pagina, onLaterPages=pagina)
         return doc.page
     total = monta(1); total = monta(total)
