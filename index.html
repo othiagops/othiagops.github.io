@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CW5twC4dfsEL4h1/BoyeL82ARgcwtj1gkuRNM8WxXAg=' 'sha256-RRfEACzodz3ZCoamfa/XGUfa2Pm0T2kDRORVDcCZTgk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CW5twC4dfsEL4h1/BoyeL82ARgcwtj1gkuRNM8WxXAg=' 'sha256-7oNPPAkO7bBYuQG9/98rhXcDMj91jRQCP1PbZsrT3us='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thiago Silva · othiagops · Branding, eventos, IA e design</title>
@@ -284,7 +284,7 @@ section{position:relative}
 .contato-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:clamp(60px,10vh,110px)}
 .contato .btn-email{height:64px;padding:0 28px;font-size:clamp(16px,1.6vw,20px);border-radius:10px}
 .copiar{height:64px}
-.redes{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--fio)}
+.redes{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--fio)}
 .redes a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:28px 20px 28px 0;border-bottom:1px solid var(--fio);transition:color .25s,padding .45s var(--ease)}
 .redes a+a{padding-left:20px;border-left:1px solid var(--fio)}
 .redes a:hover{color:var(--azul-claro)}
@@ -295,7 +295,7 @@ section{position:relative}
 .redes a:hover .seta{transform:rotate(45deg)}
 .rede-esq{display:flex;align-items:center;gap:14px}
 .rodape{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:40px;font-size:13px;color:var(--suave)}
-@media (max-width:900px){.redes{grid-template-columns:1fr 1fr}.redes a:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:760px){.redes{grid-template-columns:1fr}.redes a,.redes a+a{padding-left:0;border-left:0}}
 @media (max-width:520px){.redes{grid-template-columns:1fr}.redes a,.redes a+a{padding-left:0;border-left:0}.contato .btn-email,.copiar{width:100%;justify-content:center;height:58px;padding:0 16px;font-size:16px}}
 
 /* ---------- Pagina do projeto ---------- */
@@ -885,7 +885,7 @@ const PROJETOS = [
     slug:"nova8-trabalhe-conosco", grupo:"mais", titulo:"Nova8 · Trabalhe Conosco", ano:"2025",
     cliente:"Nova8 Cybersecurity", tipo:"Redesign de página · UI",
     resumo:"Redesign da página Trabalhe Conosco da Nova8, feito no Figma para mostrar a cultura e os valores da empresa.",
-    tags:["UI design","Figma","Institucional"], capa:"nova8-capa",
+    tags:["UI design","Figma","Institucional"], capa:"nova8-capa", enquadra:"object-position:0% 50%",
     descricao:"nova8-trabalhe-conosco",
     galeria:[{rolagem:"nova8-1", legenda:"Página completa. Role dentro da tela para ver tudo."}]
   },
@@ -989,7 +989,7 @@ const PROJETOS = [
   },
   {
     slug:"evotech", grupo:"mais", titulo:"Evotech", ano:"2023",
-    cliente:"Projeto conceitual", tipo:"Identidade e embalagens", capa:"evotech-1", descricao:"evotech",
+    cliente:"Projeto conceitual", tipo:"Identidade e embalagens", capa:"evotech-1", enquadra:"object-fit:contain;background:#000", descricao:"evotech",
     galeria:[{img:"evotech-1",larg:"cheia"},{img:"evotech-2",larg:"cheia"}]
   },
   {
@@ -1035,7 +1035,7 @@ const altG = (n,g,p,k,tipo) => ALT[n]||semTags(g&&g.legenda)||`${tipo} ${k} do p
 const eVert = n => DIM[n]&&DIM[n][0]<DIM[n][1];
 
 /* ---------- topo, atalhos, faixa, contato ---------- */
-// No topo, a Trajetória entra no lugar que era do Behance (depois do LinkedIn).
+// No topo, a Trajetória entra depois do LinkedIn.
 const ATALHOS=[REDES[0],REDES[1],{nome:"Trajetória",url:"#trajetoria",icone:"route-line"},...REDES.slice(2)];
 $("#atalhos").innerHTML = ATALHOS.map(r=>`<a class="chip" href="${r.url}" ${r.url.startsWith('http')?'target="_blank" rel="noopener"':''}>${ico(r.icone)}${r.nome}</a>`).join("") +
   `<a class="chip" href="#trabalhos">${ico('arrow-down-line')}Ver trabalhos</a>`;
@@ -1075,7 +1075,7 @@ $("#redes").innerHTML = REDES.map(r=>`<a href="${r.url}" ${r.url.startsWith('htt
 
 /* ---------- listas ---------- */
 const esteiraHTML = p => {let l=p.esteira.slice();while(l.length<8)l=l.concat(p.esteira);let soma=0;const it=l.map(n=>{const d=DIM[n]||[420,567];soma+=d[0]/d[1];return `<span class="est-item" style="aspect-ratio:${d[0]}/${d[1]}">${imgTag(n,"")}</span>`}).join("");return `<div class="esteira" aria-hidden="true"><div class="est-trilha" style="animation-duration:${Math.round(soma*8.6)}s">${it}${it}</div></div>`};
-const capaHTML = p => p.esteira ? esteiraHTML(p) : imgTag(p.capa,"");
+const capaHTML = p => p.esteira ? esteiraHTML(p) : imgTag(p.capa,"",p.enquadra?`style="${p.enquadra}"`:"");
 
 // Projetos com vídeo só no YouTube: prévia sem som no card, pelo player do YouTube, carregada só quando o card aparece.
 const ytDoCard = p => (p.galeria||[]).find(g=>g&&g.yt)||null;
@@ -1130,10 +1130,13 @@ const vistos=new Set();
 const ioVideo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){vistos.add(v);v.preload="auto";if(!painel.classList.contains("aberto"))v.play().catch(()=>{})}else{vistos.delete(v);v.pause()}}),{threshold:.25});
 const ytVistos=new Set();
 function ytLiga(c){if(c.querySelector("iframe")||painel.classList.contains("aberto"))return;const id=c.dataset.ytprev,f=document.createElement("iframe");
-  f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&playsinline=1";
+  f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&playsinline=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);
   f.title="";f.tabIndex=-1;f.allow="autoplay; encrypted-media";f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
-  f.addEventListener("load",()=>setTimeout(()=>f.classList.add("pronto"),700));c.appendChild(f)}
-function ytDesliga(c){const f=c.querySelector("iframe");if(f){f.src="about:blank";f.remove()}}
+  f.addEventListener("load",()=>{const oi=()=>{try{f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}',"https://www.youtube-nocookie.com")}catch(_){}};oi();clearInterval(f._oi);f._oi=setInterval(oi,1000);setTimeout(()=>clearInterval(f._oi),10000)});c.appendChild(f)}
+function ytDesliga(c){const f=c.querySelector("iframe");if(f){clearInterval(f._oi);f.src="about:blank";f.remove()}}
+window.addEventListener("message",e=>{if(e.origin!=="https://www.youtube-nocookie.com"||typeof e.data!=="string")return;let d;try{d=JSON.parse(e.data)}catch(_){return}
+  const st=d&&(d.event==="onStateChange"?d.info:(d.info&&typeof d.info==="object"?d.info.playerState:undefined));if(st!==1)return;
+  for(const f of document.querySelectorAll(".yt-prev iframe"))if(f.contentWindow===e.source){f.classList.add("pronto");clearInterval(f._oi);break}});
 const ioYt=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ytVistos.add(e.target);ytLiga(e.target)}else{ytVistos.delete(e.target);ytDesliga(e.target)}}),{threshold:.25});
 document.querySelectorAll("[data-ytprev]").forEach(c=>ioYt.observe(c));
 function pausaHome(){document.querySelectorAll("video[data-auto]").forEach(v=>v.pause());document.querySelectorAll("[data-ytprev]").forEach(ytDesliga)}
