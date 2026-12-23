@@ -1,0 +1,56 @@
+# Avisa o Bing (e os outros buscadores do IndexNow) sempre que o site muda.
+# Gratuito: roda nas GitHub Actions do próprio repositório, que são de graça em repositório público.
+name: Avisar buscadores (IndexNow)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # botão "Run workflow" na aba Actions: avisa todas as páginas do sitemap
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: indexnow
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Esperar o GitHub Pages publicar esta versão
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          falhas=0
+          for i in $(seq 1 40); do
+            if r=$(gh api "repos/$REPO/pages/builds/latest" --jq '.status + " " + .commit' 2>/dev/null); then
+              echo "Pages: $r"
+              [ "$r" = "built $SHA" ] && exit 0
+            else
+              falhas=$((falhas+1))
+              if [ "$falhas" -ge 3 ]; then echo "Sem status do Pages; espero 90 s e sigo."; sleep 90; exit 0; fi
+            fi
+            sleep 15
+          done
+          echo "Não confirmei a publicação em 10 minutos; aviso mesmo assim."
+
+      - name: Avisar o IndexNow
+        env:
+          EVENTO: ${{ github.event_name }}
+          ANTES: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENTO" = push ] && git cat-file -e "$ANTES^{commit}" 2>/dev/null; then
+            git diff --name-only "$ANTES" "$SHA" | python3 tools/indexnow.py
+          else
+            python3 tools/indexnow.py --tudo
+          fi

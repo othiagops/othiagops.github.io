@@ -172,6 +172,44 @@ const IDIOMA = {
 };
 const urlDe = (lang, slug) => IDIOMA[lang].base + (slug ? "projeto-" + slug : "");
 const redesURL = pt.dados.redes.filter(r => r.url.startsWith("http")).map(r => r.url);
+// perfis da mesma pessoa nos dados estruturados (sameAs): as redes do contato + o GitHub, que hospeda o site
+const perfisURL = [...redesURL, "https://github.com/othiagops"];
+
+// ---------- formação e cursos da Trajetória, para os dados estruturados ----------
+// Lidos do próprio HTML (já traduzido no inglês), então o JSON-LD nunca diz algo que a página não diz.
+const BA = "Centro Universitário Belas Artes de São Paulo";
+function formacaoLD(base, lang) {
+  const d = new JSDOM(base).window.document;
+  const tit = t => lang === "pt" ? t : DIC[t];
+  const itens = titulo => {
+    const h3 = [...d.querySelectorAll("#trajetoria h3")].find(h => norm(h.textContent) === tit(titulo));
+    const ul = h3 && h3.nextElementSibling;
+    if (!ul || ul.tagName !== "UL") { console.error(`Trajetória: não achei a lista "${titulo}"`); process.exit(1); }
+    return [...ul.querySelectorAll(":scope > li summary")].map(s => ({
+      quando: norm(s.querySelector(".quando")?.firstChild?.textContent || ""),
+      nome: norm(s.querySelector("b")?.textContent || ""),
+      sub: norm(s.querySelector("small")?.textContent || "") }));
+  };
+  const org = nome => nome === BA ? { "@type": "CollegeOrUniversity", name: BA } : { "@type": "EducationalOrganization", name: nome };
+  const alumniOf = [], hasCredential = [];
+  for (const f of itens("Formação")) {
+    const [escola, nivel] = f.sub.split(" · ");
+    alumniOf.push(org(escola));
+    if (escola !== BA) hasCredential.push({ "@type": "EducationalOccupationalCredential", name: nivel ? `${f.nome} · ${nivel}` : f.nome, recognizedBy: org(escola) });
+  }
+  const instrutor = /^(Com|With) /;
+  for (const c of itens("Cursos e certificações")) {
+    const partes = c.quando.split(" · ");
+    const ano = partes.find(x => /^\d{4}$/.test(x));
+    const quem = partes.find(x => !/^\d{4}$/.test(x));
+    const ehInstrutor = quem && instrutor.test(c.sub) && c.sub.replace(instrutor, "") === quem;
+    const nomeOrg = c.sub && !instrutor.test(c.sub) && quem && c.sub.includes(quem) ? c.sub : quem;
+    const descricao = c.sub && c.sub !== nomeOrg ? c.sub : undefined;
+    hasCredential.push({ "@type": "EducationalOccupationalCredential", name: c.nome, description: descricao,
+      recognizedBy: nomeOrg && !ehInstrutor ? { "@type": "Organization", name: nomeOrg } : undefined, dateCreated: ano });
+  }
+  return { alumniOf, hasCredential };
+}
 const site = { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "othiagops", alternateName: ["Thiago Silva", "othiagops.github.io"],
   inLanguage: ["pt-BR", "en"], publisher: { "@id": SITE + "/#thiago" } };
 
@@ -250,17 +288,18 @@ const imagens = pt.imagens;
 function gera(lang, base, r) {
   const T = TXT[lang], I = IDIOMA[lang];
   const porSlug = s => r.dados.projetos.find(p => p.slug === s);
+  const F = formacaoLD(base, lang);
   const thiago = {
     "@type": "Person", "@id": SITE + "/#thiago", name: "Thiago Silva", alternateName: "othiagops", url: I.base,
     image: SITE + "/img/thiago.jpg", jobTitle: T.cargo, description: T.sobre,
     worksFor: { "@type": "Organization", name: "Nova8 Cybersecurity", url: "https://nova8.com.br" },
-    alumniOf: { "@type": "CollegeOrUniversity", name: "Centro Universitário Belas Artes de São Paulo" },
-    hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: T.curso, recognizedBy: { "@type": "CollegeOrUniversity", name: "Centro Universitário Belas Artes de São Paulo" } },
+    alumniOf: F.alumniOf,
+    hasCredential: [{ "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: T.curso, recognizedBy: { "@type": "CollegeOrUniversity", name: BA } }, ...F.hasCredential],
     address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
     email: "mailto:othiagops@gmail.com",
     knowsAbout: [...r.dados.areas, ...T.extras],
     knowsLanguage: ["pt-BR", "en"],
-    sameAs: redesURL
+    sameAs: perfisURL
   };
   const ldHome = { "@context": "https://schema.org", "@graph": [
     site,
@@ -302,7 +341,7 @@ function gera(lang, base, r) {
       { "@type": "BreadcrumbList", "@id": url + "#trilha", itemListElement: [
         { "@type": "ListItem", position: 1, name: "othiagops", item: urlDe(lang) },
         { "@type": "ListItem", position: 2, name: semTags(p.titulo), item: url }] },
-      { "@type": "Person", "@id": SITE + "/#thiago", name: "Thiago Silva", alternateName: "othiagops", url: I.base, sameAs: redesURL },
+      { "@type": "Person", "@id": SITE + "/#thiago", name: "Thiago Silva", alternateName: "othiagops", url: I.base, sameAs: perfisURL },
       { ...site }
     ] };
     let pg = trocaCabecalho(index, cabecalho({ lang, slug: p.slug, titulo, descricao, img, imgW: dim && dim[0], imgH: dim && dim[1],

@@ -27,3 +27,7 @@ Não edite à mão os arquivos `projeto-*.html`, a pasta `en/`, o `sitemap.xml` 
 Todo texto em português do site (HTML, projetos, legendas, textos alternativos) precisa de tradução no `tools/en.json`, com o texto em português exatamente como está no `index.html` como chave. Textos fixos do código entram com `tr("...")`. Se faltar alguma tradução, o `gerar.mjs` para, lista o que falta e grava a lista em `tools/en-faltando.json`, pronta para preencher e copiar para o `en.json`.
 
 O botão PT/EN fica no topo, no menu e na página de cada projeto. A escolha fica guardada no navegador (`othiagops-idioma`) e vale nas próximas visitas. Os demos em `demo/` são peças reais da Nova8 e continuam em português.
+
+## IndexNow (aviso ao Bing)
+
+A cada push na `main`, a Action `.github/workflows/indexnow.yml` espera o GitHub Pages publicar e avisa o IndexNow (Bing e outros buscadores) das páginas que mudaram, com `tools/indexnow.py`. É de graça e não precisa de conta. A chave é o arquivo `7de67543eed020fbf4b267663e90fdbb.txt` na raiz: não apague nem renomeie. Para avisar todas as páginas de uma vez, use "Run workflow" na aba Actions.
