@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CW5twC4dfsEL4h1/BoyeL82ARgcwtj1gkuRNM8WxXAg=' 'sha256-L3e0vOx0lYSyriuw7m8UqJibpYjZOOTCD3LWiJD9aOM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CW5twC4dfsEL4h1/BoyeL82ARgcwtj1gkuRNM8WxXAg=' 'sha256-jLl7m3exFNZBPSXWAtsn5jN5ZLYU5zo4gGVwg3GTbho='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thiago Silva · othiagops · Branding, eventos, IA e design</title>
@@ -314,6 +314,8 @@ section{position:relative}
 .g-linha.c2>.g-item{width:calc((100% - var(--gg))/2)}
 .g-linha.c3>.g-item{width:calc((100% - 2*var(--gg))/3)}
 .g-estreita{width:min(100%,720px);margin:0 auto}
+.g-item.g-vert{width:fit-content;max-width:100%;margin:0 auto}
+.g-item.g-vert img{width:auto;max-width:100%;max-height:80vh;max-height:80svh;height:auto;margin:0 auto}
 .p-video{background:#000;border-bottom:1px solid var(--fio);position:relative}
 .p-video video{display:block;width:100%;height:auto;max-height:calc(100svh - 68px);margin:0 auto;background:#000}
 .p-som{position:absolute;right:16px;bottom:72px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:10px;background:var(--azul);color:#fff;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,81,186,.45)}
@@ -356,10 +358,13 @@ section{position:relative}
 .rolagem small{display:block;text-align:center;color:var(--suave);font-size:13px;margin-top:14px}
 .proximo{display:block;border-top:1px solid var(--fio);padding:clamp(50px,9vh,100px) 0 clamp(60px,10vh,110px);cursor:pointer}
 .proximo small{color:var(--suave);font-size:14px}
-.proximo b{display:flex;align-items:center;gap:20px;overflow-wrap:break-word;font:700 clamp(44px,7.5vw,120px)/.95 "Kanit";letter-spacing:-.035em;margin-top:14px;transition:color .3s}
-.proximo b .ico{width:.6em;height:.6em;transition:transform .5s var(--ease)}
+.proximo{overflow:hidden}
+.proximo b{display:flex;align-items:center;gap:20px;min-width:0;overflow-wrap:anywhere;hyphens:auto;font:700 clamp(44px,7.5vw,120px)/.95 "Kanit";letter-spacing:-.035em;margin-top:14px;transition:color .3s}
+.proximo b .ico{flex:0 0 auto;width:.6em;height:.6em;margin-right:16px;transition:transform .5s var(--ease)}
 .proximo:hover b{color:var(--azul-claro)}
 .proximo:hover b .ico{transform:translateX(12px) rotate(-45deg)}
+@media (max-width:760px){.proximo b{gap:12px}.proximo b .ico{margin-right:6px}.proximo:hover b .ico{transform:translateX(4px) rotate(-45deg)}}
+.projeto{overflow-x:hidden}
 @media (max-width:760px){.p-titulo{font-size:clamp(38px,12vw,100px)}}
 @media (max-width:860px){.p-ficha{grid-template-columns:1fr 1fr}.p-corpo{grid-template-columns:1fr}.g-linha.c3>.g-item{width:calc((100% - var(--gg))/2)}}
 @media (max-width:560px){.g-linha.c2>.g-item{width:100%}}
@@ -478,7 +483,7 @@ section{position:relative}
 <section class="secao" id="trabalhos">
   <div class="wrap">
     <div class="cab rv">
-      <div><span class="num">02 / Trabalhos selecionados</span><h2>Projetos que<br>eu mais gosto.</h2></div>
+      <div><span class="num">02 / Trabalhos selecionados</span><h2>Meus projetos<br>favoritos.</h2></div>
       <p>Toque em um projeto para ver a história completa, com todas as peças.</p>
     </div>
     <div class="obras" id="obras"></div>
@@ -710,7 +715,7 @@ const PROJETOS = [
     papel:"Direção de criação, identidade visual, direção de arte da campanha e protótipo",
     equipe:"Gabriel Borges, Gregorio Carvalho e Vinicius Costa Bento",
     descricao:[
-      {lead:"A Eurecar nasceu no primeiro semestre da faculdade e, quatro anos depois, virou o nosso TCC, apresentado e aprovado com nota 10."},
+      {lead:"A Eurecar nasceu no primeiro semestre da faculdade e, no quarto ano da graduação, virou o nosso TCC, apresentado e aprovado com nota 10."},
       "Sou apaixonado por carros e sempre me intrigou como as pessoas escolhem um, principalmente quem não conhece o mercado. Como começar uma busca filtrando por marca e modelo se você ainda nem sabe qual carro combina com a sua vida?",
       "Daí veio a Eurecar: uma plataforma de recomendação de carros usados e seminovos que começa pela pessoa. Você conta sua rotina, seu orçamento e suas prioridades, e ela recomenda os veículos mais compatíveis, explicando o porquê de cada sugestão.",
       {titulo:"O meu papel", texto:"Fiquei com a direção de criação: identidade visual da marca, direção de arte da campanha e protótipo da plataforma. Também participei da pesquisa e do diagnóstico de mercado, do posicionamento, do naming, do planejamento estratégico, do conceito criativo, da redação publicitária e do planejamento de mídia."},
@@ -803,7 +808,7 @@ const PROJETOS = [
   {
     slug:"evento-de-canais-2026", grupo:"destaque", titulo:"Evento de Canais 2026", ano:"2026", data:"Março de 2026",
     cliente:"Nova8 Cybersecurity", tipo:"Evento corporativo · Marketing de canais",
-    resumo:"A segunda edição do nosso kick-off anual com fabricantes, revendas e parceiros, que organizei com o time no ano dos 10 anos da Nova8.",
+    resumo:"A segunda edição do nosso kick-off anual com fabricantes, revendas e parceiros, que organizei com o time durante as comemorações dos 10 anos da Nova8.",
     tags:["Eventos","Marketing B2B","Produção","Experiência"], capa:"canais26-trofeus",
     papel:"Organização com o time: fornecedores, materiais, cronograma e operação no dia",
     equipe:"Time de Marketing (Luana S. Mita) e time de Canais (Sara Braga e Thaís Rufino)",
@@ -906,9 +911,9 @@ const PROJETOS = [
     galeria:[{img:"ginar-1",larg:"cheia"},{img:"ginar-2",larg:"cheia"},{img:"ginar-3",larg:"meia"},{img:"ginar-4",larg:"meia"},{img:"ginar-5",larg:"cheia"},{img:"ginar-6",larg:"meia"},{img:"ginar-7",larg:"meia"}]
   },
   {
-    slug:"posters-de-carros", grupo:"mais", titulo:"Posters de carros", ano:"2023",
-    cliente:"Projeto pessoal", tipo:"Posters e wallpapers",
-    resumo:"Uma série de posters dos carros que eu amo, pensada para virar quadro ou wallpaper.",
+    slug:"posters-de-carros", grupo:"mais", titulo:"Pôsteres de carros", ano:"2023",
+    cliente:"Projeto pessoal", tipo:"Pôsteres e wallpapers",
+    resumo:"Uma série de pôsteres dos carros que eu amo, pensada para virar quadro ou wallpaper.",
     tags:["Composição","Tipografia","Tratamento de imagem"], capa:"posters-capa", contem:true, esteira:[1,2,3,4,5,6,7,8,9,10,11].map(i=>"posters-mini-"+i), descricao:"posters-de-carros",
     galeria:[1,2,3,4,5,6,7,8,9,10,11].map(i=>({img:"posters-"+i,larg:"terco"}))
   },
@@ -957,7 +962,9 @@ const PROJETOS = [
 const ORDEM=["eurecar","nova8e10","motion-checkmarx-one","motion-upwind","design-system-nova8","carrossel-home-2027","carrossel-o-que-faz-a-nova8","boas-festas-2026","menu-mobile-nova8","infograficos-appsec","mind-the-sec-2026","evento-de-canais-2026","nova8-trabalhe-conosco","cypher-wrld","idnty","gina-organizer-social-media",
   "mind-the-sec-2025","dengo-chocolates","mind-the-sec-2024","gina-organizer-rebranding","posters-de-carros","capsula-clube-de-criacao","evotech","inspiracoes","dom-giolo"];
 PROJETOS.sort((a,b)=>{const i=ORDEM.indexOf(a.slug),j=ORDEM.indexOf(b.slug);return (i<0?999:i)-(j<0?999:j)});
-const TEXTOS = {"nova8-trabalhe-conosco":{"descricao":["Desenvolvimento conceitual de redesign da página Trabalhe Conosco da Nova8, com foco em aprimorar a comunicação institucional, a experiência do usuário e o alinhamento visual com a identidade da empresa.","A proposta foi criar uma página mais funcional, atraente e que transmitisse os pilares da Nova8: inovação, confiança, ética e protagonismo. Todo o layout, a estrutura visual e os componentes foram desenhados do zero, priorizando uma hierarquia clara, navegação intuitiva e comunicação direta.","O design foi desenvolvido inteiramente no Figma, utilizando princípios de UI, consistência de grid, contraste e aplicação da identidade visual da marca.",{"titulo":"Objetivos do projeto","lista":["Tornar a navegação mais fluida e agradável","Destacar a cultura da empresa, seus valores e diferenciais","Facilitar o acesso às vagas e ao banco de talentos","Reforçar a Nova8 como empregadora de referência no mercado de cibersegurança"]}],"entregas":["Layout","Componentes","Figma"],"link":null},"idnty":{"descricao":["Projeto conceitual desenvolvido para uma marca fictícia chamada IDNTY Co, que explora temas como identidade, autenticidade e protagonismo.","A proposta foi criar uma coleção de streetwear com estética minimalista, urbana e com uma pegada disruptiva, utilizando elementos gráficos que representam individualidade, expressão pessoal e movimento.",{"titulo":"O desenvolvimento incluiu","lista":["Criação de logotipo e identidade visual","Direção de arte para a coleção","Design de estampas para hoodies e materiais gráficos","Conceito visual aplicado em mockups de produtos e peças digitais"]},"Frases e composições como \"Be Your Own Protagonist\" e \"Night Storm\" reforçam o posicionamento da marca, estimulando autenticidade e protagonismo na vida real.","O foco foi o desenvolvimento de identidade de marca, direção de arte e design aplicado, alinhando estética contemporânea, moda e comunicação visual."],"entregas":["Logotipo","Direção de arte","Estampas","Mockups"],"link":null},"posters-de-carros":{"descricao":["Criei posters de carros para aprimorar minhas habilidades em design. Além de funcionarem como arte gráfica, também podem ser usados como wallpapers."],"entregas":["Posters","Wallpapers"],"link":null},"gina-organizer-rebranding":{"descricao":["Redesign que fez parte do rebranding da marca Gina Organizer, da personal organizer Regina Silva.","Busquei um conceito mais humanizado, com cores mais neutras e profissionais, sem sair do ar organizado e sem se limitar a duas cores como a marca antiga, o que abriu espaço para mais aplicações e usos."],"entregas":["Logotipo","Paleta","Aplicações"],"link":null},"gina-organizer-social-media":{"descricao":["Fiquei responsável pela criação de toda a identidade visual, além de atuar como social media da Gina Organizer.","Aqui no portfólio estão só alguns posts para exemplificar. Para ver mais, é só entrar no Instagram da Gina."],"entregas":["Identidade visual","Posts","Gestão do perfil"],"link":{"texto":"Ver o Instagram da Gina","url":"https://www.instagram.com/personalorganizergina/"}},"capsula-clube-de-criacao":{"descricao":["Criei um post para o Instagram da agência experimental da Belas Artes, para divulgar as inscrições do concurso para se tornar embaixador do Clube de Criação.","A peça foi feita com a identidade visual da Agência Cápsula."],"entregas":["Post"],"link":null},"inspiracoes":{"descricao":["Slides feitos para mostrar minhas inspirações. Foi um dos meus primeiros trabalhos de criação na faculdade."],"entregas":["Slides"],"link":null},"evotech":{"descricao":["Projeto feito para testar aplicações da identidade visual em caixas de produto, mantendo a mesma linguagem em todas as peças."],"entregas":["Identidade visual","Embalagens"],"link":null},"dom-giolo":{"descricao":["Redesign experimental para uma pizzaria local. O principal objetivo era testar aplicações da marca em caixas de pizza."],"entregas":["Logotipo","Caixas de pizza"],"link":null},"porsche":{"descricao":["Mais um redesign de website, dessa vez da Porsche, para deixar o site mais minimalista e treinar minhas habilidades.","Todas as imagens foram retiradas do site oficial da Porsche nos Estados Unidos."],"entregas":["Layout de site"],"link":null},"disney-plus":{"descricao":["Mais um teste de UI/UX, em que busquei fazer um redesign do site da Disney+, de novo com um ar minimalista e amigável."],"entregas":["Layout de site"],"link":null},"tesla":{"descricao":["Conceito de redesign para a landing page do site da Tesla, feito para testar e treinar habilidades."],"entregas":["Landing page"],"link":null},"progaming-megastore":{"descricao":["Redesign experimental para a loja Progaming Megastore, buscando deixar o site mais moderno e minimalista."],"entregas":["Layout de e-commerce"],"link":null},"nike":{"descricao":["Um projeto mais simples, com o objetivo de fazer uma landing page minimalista e interessante. Foi totalmente experimental e o meu primeiro teste de UI/UX design."],"entregas":["Landing page"],"link":null},"socieats":{"descricao":["A Socieats foi um projeto escolar empreendedor. O objetivo era criar um negócio ligado às ODS 2030 da ONU, então criamos uma hamburgueria que ajudasse ONGs.","Fiquei responsável por toda a identidade visual e pela montagem dos slides, um dos meus primeiros slides 100% autorais."],"entregas":["Identidade visual","Slides"],"link":null}};
+// A mesma ordem da home (destaques, grade, arquivo) alimenta o "Próximo projeto".
+const NAVEGA=["destaque","mais","arquivo"].flatMap(g=>PROJETOS.filter(p=>p.grupo===g));
+const TEXTOS = {"nova8-trabalhe-conosco":{"descricao":["Desenvolvimento conceitual de redesign da página Trabalhe Conosco da Nova8, com foco em aprimorar a comunicação institucional, a experiência do usuário e o alinhamento visual com a identidade da empresa.","A proposta foi criar uma página mais funcional, atraente e que transmitisse os pilares da Nova8: inovação, confiança, ética e protagonismo. Todo o layout, a estrutura visual e os componentes foram desenhados do zero, priorizando uma hierarquia clara, navegação intuitiva e comunicação direta.","O design foi desenvolvido inteiramente no Figma, utilizando princípios de UI, consistência de grid, contraste e aplicação da identidade visual da marca.",{"titulo":"Objetivos do projeto","lista":["Tornar a navegação mais fluida e agradável","Destacar a cultura da empresa, seus valores e diferenciais","Facilitar o acesso às vagas e ao banco de talentos","Reforçar a Nova8 como empregadora de referência no mercado de cibersegurança"]}],"entregas":["Layout","Componentes","Figma"],"link":null},"idnty":{"descricao":["Projeto conceitual desenvolvido para uma marca fictícia chamada IDNTY Co, que explora temas como identidade, autenticidade e protagonismo.","A proposta foi criar uma coleção de streetwear com estética minimalista, urbana e com uma pegada disruptiva, utilizando elementos gráficos que representam individualidade, expressão pessoal e movimento.",{"titulo":"O desenvolvimento incluiu","lista":["Criação de logotipo e identidade visual","Direção de arte para a coleção","Design de estampas para hoodies e materiais gráficos","Conceito visual aplicado em mockups de produtos e peças digitais"]},"Frases e composições como \"Be Your Own Protagonist\" e \"Night Storm\" reforçam o posicionamento da marca, estimulando autenticidade e protagonismo na vida real.","O foco foi o desenvolvimento de identidade de marca, direção de arte e design aplicado, alinhando estética contemporânea, moda e comunicação visual."],"entregas":["Logotipo","Direção de arte","Estampas","Mockups"],"link":null},"posters-de-carros":{"descricao":["Criei pôsteres de carros para aprimorar minhas habilidades em design. Além de funcionarem como arte gráfica, também podem ser usados como wallpapers."],"entregas":["Pôsteres","Wallpapers"],"link":null},"gina-organizer-rebranding":{"descricao":["Redesign que fez parte do rebranding da marca Gina Organizer, da personal organizer Regina Silva.","Busquei um conceito mais humanizado, com cores mais neutras e profissionais, sem sair do ar organizado e sem se limitar a duas cores como a marca antiga, o que abriu espaço para mais aplicações e usos."],"entregas":["Logotipo","Paleta","Aplicações"],"link":null},"gina-organizer-social-media":{"descricao":["Fiquei responsável pela criação de toda a identidade visual, além de atuar como social media da Gina Organizer.","Aqui no portfólio estão só alguns posts para exemplificar. Para ver mais, é só entrar no Instagram da Gina."],"entregas":["Identidade visual","Posts","Gestão do perfil"],"link":{"texto":"Ver o Instagram da Gina","url":"https://www.instagram.com/personalorganizergina/"}},"capsula-clube-de-criacao":{"descricao":["Criei um post para o Instagram da agência experimental da Belas Artes, para divulgar as inscrições do concurso para se tornar embaixador do Clube de Criação.","A peça foi feita com a identidade visual da Agência Cápsula."],"entregas":["Post"],"link":null},"inspiracoes":{"descricao":["Slides feitos para mostrar minhas inspirações. Foi um dos meus primeiros trabalhos de criação na faculdade."],"entregas":["Slides"],"link":null},"evotech":{"descricao":["Projeto feito para testar aplicações da identidade visual em caixas de produto, mantendo a mesma linguagem em todas as peças."],"entregas":["Identidade visual","Embalagens"],"link":null},"dom-giolo":{"descricao":["Redesign experimental para uma pizzaria local. O principal objetivo era testar aplicações da marca em caixas de pizza."],"entregas":["Logotipo","Caixas de pizza"],"link":null},"porsche":{"descricao":["Mais um redesign de website, dessa vez da Porsche, para deixar o site mais minimalista e treinar minhas habilidades.","Todas as imagens foram retiradas do site oficial da Porsche nos Estados Unidos."],"entregas":["Layout de site"],"link":null},"disney-plus":{"descricao":["Mais um teste de UI/UX, em que busquei fazer um redesign do site da Disney+, de novo com um ar minimalista e amigável."],"entregas":["Layout de site"],"link":null},"tesla":{"descricao":["Conceito de redesign para a landing page do site da Tesla, feito para testar e treinar habilidades."],"entregas":["Landing page"],"link":null},"progaming-megastore":{"descricao":["Redesign experimental para a loja Progaming Megastore, buscando deixar o site mais moderno e minimalista."],"entregas":["Layout de e-commerce"],"link":null},"nike":{"descricao":["Um projeto mais simples, com o objetivo de fazer uma landing page minimalista e interessante. Foi totalmente experimental e o meu primeiro teste de UI/UX design."],"entregas":["Landing page"],"link":null},"socieats":{"descricao":["A Socieats foi um projeto escolar empreendedor. O objetivo era criar um negócio alinhado aos Objetivos de Desenvolvimento Sustentável (ODS) da Agenda 2030 da ONU, então criamos uma hamburgueria que ajudasse ONGs.","Fiquei responsável por toda a identidade visual e pela montagem dos slides, um dos meus primeiros slides 100% autorais."],"entregas":["Identidade visual","Slides"],"link":null}};
 
 /* ---------- utilidades ---------- */
 const $ = s => document.querySelector(s);
@@ -967,6 +974,11 @@ const imgTag = (n,alt,extra='') => `<img src="${src(n)}" ${dim(n)} alt="${alt}" 
 const quando = p => p.data||p.ano||"";
 const meta = p => [p.cliente,quando(p)].filter(Boolean).join(" · ");
 const porSlug = s => PROJETOS.find(p=>p.slug===s);
+// Texto alternativo de cada imagem da galeria; sem entrada, usa a legenda ou o nome do projeto com o número.
+const ALT = {"eurecar-tcc-32":"Tela do questionário da Eurecar com a pergunta sobre câmbio manual ou automático","eurecar-tcc-40":"Seleção personalizada da Eurecar com três carros e a compatibilidade de cada um","eurecar-grupo":"Os quatro integrantes do grupo da Eurecar, com camisas pretas da marca","eurecar-banca":"O grupo com a banca do TCC, diante da projeção da Eurecar","eurecar-brand-01":"Logo da Eurecar em fundo preto com a frase “Antes do carro, tem você.”","eurecar-brand-02":"Slide “Muitas opções. Uma direção.” com um padrão de pontos verde-azulados","eurecar-brand-03":"Símbolo da Eurecar sobre verde-azulado, com o texto “Tudo nasce do ponto.”","eurecar-brand-04":"Paleta de cores da Eurecar: preto, verde-azulado, cinza-escuro e branco","eurecar-brand-05":"Os oito elementos gráficos da marca, como órbitas, explosões e ondas","eurecar-brand-06":"Tipografia da marca na frase “Para cada um, existe um carro perfeito.”","eurecar-brand-07":"A identidade da Eurecar aplicada na página inicial do site","eurecar-brand-08":"Tela de orçamento do site com a pergunta “Quanto cabe nos seus planos?”","eurecar-brand-09":"Detalhes da interface: selo de 78% de afinidade, botões e navegação no celular","eurecar-brand-10":"O site da Eurecar no computador, no tablet e no celular","eurecar-brand-11":"Telas do caminho da pessoa no site, do primeiro toque à visita marcada","eurecar-brand-12":"Slide de encerramento “A escolha continua com você.”, com os créditos do TCC","eurecar23-1":"A primeira versão da Eurecar, de 2023, em dois celulares","eurecar23-2":"A primeira versão da Eurecar em um notebook diante do logo","eurecar23-3":"O símbolo da primeira versão da Eurecar","idnty-1":"Moletom preto da IDNTY, de frente e de costas, com a frase “Be your own protagonist”","idnty-2":"Moletom preto da IDNTY com a arte “Night” e um raio nas costas","idnty-3":"Moletom preto da IDNTY com um texto sobre identidade nas costas","idnty-4":"Moletom preto da IDNTY com o logo e duas mãos desenhadas nas costas","mts25-batata":"Cones de batata com frases sobre segurança de código no estande da Nova8","mts25-cybeer":"Chope sendo servido em um copo no estande da Nova8","mts25-paodequeijo":"Copo de pão de queijo com frases impressas, na mão de um visitante","mts25-cafe":"Máquina servindo café em copos com a marca da Nova8","ginar-1":"Logo da Gina Organizer sobre a foto de uma sala","ginar-2":"Paleta de cores da Gina Organizer: verde, laranja e rosa","ginar-3":"A fonte Inter nos pesos regular, medium e bold","ginar-4":"Ícones da marca em branco sobre laranja","ginar-5":"Padrão feito com os ícones da marca sobre verde","ginar-6":"A marca aplicada em ecobag, tag, caneca, calendário e redes sociais","ginar-7":"Dois posts do Instagram com dicas de organização","posters-1":"Pôster de um McLaren Senna vermelho visto de cima","posters-2":"Pôster de um McLaren verde sobre fundo preto e branco","posters-3":"Pôster de um BMW M4 verde com faixas em tons de cinza","posters-4":"Pôster de um Aston Martin DBS cinza diante das asas da marca","posters-5":"Pôster de um BMW M2 azul com as faixas azul e vermelha da BMW M","posters-6":"Pôster de um Audi preto entre os quatro anéis da marca","posters-7":"Pôster de uma Audi RS2 Avant azul","posters-8":"Pôster de um Subaru Impreza STI azul com o motor ao fundo","posters-9":"Pôster de um BMW M4 verde visto de frente, com faixas em tons de cinza","posters-10":"Pôster de um Mercedes-AMG GT 4 portas prata","posters-11":"Pôster de um McLaren conversível azul","ginas-1":"Posts de datas comemorativas: Ano Novo, Dia das Mulheres, Páscoa e Dia das Mães","ginas-2":"Grade de posts do Instagram da Gina com dicas de organização","capsula-1":"Post da Cápsula convidando a ser embaixador do Clube de Criação","capsula-2":"Post convidando a formar dupla e concorrer a prêmios","capsula-3":"Post que explica o que é o Clube de Criação","capsula-4":"Post que explica o que é ser embaixador","evotech-1":"Embalagens da Evotech para cabo, ring light e garrafa","evotech-2":"Embalagens da Evotech para fones e relógio","domgiolo-1":"Caixa de pizza da Dom Giolo com padrão xadrez vermelho e preto","inspiracoes-1":"Capa do projeto Inspirações, com linhas onduladas","disney-1":"Redesign da página inicial do Disney+","tesla-1":"Landing page do Tesla Model S vermelho","progaming-1":"Página inicial da Progaming Megastore com as categorias","progaming-2":"Menu de filtros por marca e preço da Progaming","progaming-3":"Página de mouses da Progaming com os preços","progaming-4":"Página de produto de um mouse Logitech","progaming-5":"Sacola preta da Progaming Megastore","nike-1":"Landing page da Nike com lançamentos de tênis","socieats-1":"Logo da Socieats com duas mãos trocando um lanche"};
+const semTags = t => String(t||"").replace(/<[^>]*>/g,"").replace(/"/g,"&quot;").trim();
+const altG = (n,g,p,k,tipo) => ALT[n]||semTags(g&&g.legenda)||`${tipo} ${k} do projeto ${p.titulo}`;
+const eVert = n => DIM[n]&&DIM[n][0]<DIM[n][1];
 
 /* ---------- topo, atalhos, faixa, contato ---------- */
 $("#atalhos").innerHTML = REDES.map(r=>`<a class="chip" href="${r.url}" ${r.url.startsWith('http')?'target="_blank" rel="noopener"':''}>${ico(r.icone)}${r.nome}</a>`).join("") +
@@ -1119,12 +1131,12 @@ function textoHTML(p){
   }).join("");
 }
 function galeriaHTML(p,pular){
-  let out="",fila=[],tipoFila="";
+  let out="",fila=[],tipoFila="",k=0;
   const solta=()=>{if(!fila.length)return;const c=tipoFila==="terco"?"c3":tipoFila==="meia"?"c2":"";out+=`<div class="g-linha ${c}">${fila.join("")}</div>`;fila=[];tipoFila=""};
   (p.galeria||[]).forEach(g=>{
     if(g===pular)return;
     if(g.yt){solta();out+=`<div class="g-bloco rv"><div class="g-item yt"><button type="button" data-yt="${g.yt}" aria-label="Assistir ao vídeo: ${g.legenda||p.titulo}">${imgTag(g.poster,"")}<span class="yt-btn">${ico('play-fill')}Assistir</span></button></div><p class="g-leg">${g.legenda?g.legenda+" ":""}<a class="g-yt" href="https://www.youtube.com/watch?v=${g.yt}" target="_blank" rel="noopener">Ver no YouTube ↗</a></p></div>`;return}
-    if(g.fotos){solta();let soma=0;const it=g.fotos.map(n=>{const d=DIM[n]||[4,3],r=d[0]/d[1];soma+=r;return `<div class="g-item${r<1?" vert":""}" style="--r:${r.toFixed(3)}">${imgTag(n,"Foto do projeto "+p.titulo)}</div>`}).join("");
+    if(g.fotos){solta();let soma=0;const it=g.fotos.map(n=>{const d=DIM[n]||[4,3],r=d[0]/d[1];soma+=r;return `<div class="g-item${r<1?" vert":""}" style="--r:${r.toFixed(3)}">${imgTag(n,altG(n,null,p,++k,"Foto"))}</div>`}).join("");
       out+=`<div class="g-bloco fotos mascara" style="max-width:calc(${soma.toFixed(3)} * 560px + ${g.fotos.length-1} * var(--gg))"><div class="g-linha alt">${it}</div>${g.legenda?`<p class="g-leg">${g.legenda}</p>`:""}</div>`;return}
     if(g.nota){solta();out+=`<p class="g-nota rv">${g.nota}</p>`;return}
     if(g.sub){solta();out+=`<h3 class="g-sub rv">${g.sub}</h3>${g.texto?`<p class="rv">${g.texto}</p>`:""}`;return}
@@ -1132,10 +1144,10 @@ function galeriaHTML(p,pular){
     if(g.rolagem){solta();out+=`<div class="rolagem rv"><div class="rolagem-barra"><i></i><i></i><i></i></div><div class="rolagem-tela" tabindex="0" aria-label="Página completa, role para ver">${imgTag(g.rolagem,"Página completa do projeto "+p.titulo)}</div>${g.legenda?`<small>${g.legenda}</small>`:""}</div>`;return}
     const l=g.larg||"cheia";
     const leg=g.legenda?`<p class="g-leg">${g.legenda}</p>`:"";
-    if(l==="estreita"){solta();out+=`<div class="g-bloco g-estreita mascara"><div class="g-item">${imgTag(g.img,"Peça do projeto "+p.titulo)}</div>${leg}</div>`;return}
-    if(l==="cheia"){solta();out+=leg?`<div class="g-bloco mascara"><div class="g-item">${imgTag(g.img,"Peça do projeto "+p.titulo)}</div>${leg}</div>`:`<div class="g-item mascara">${imgTag(g.img,"Peça do projeto "+p.titulo)}</div>`;return}
+    if(l==="estreita"){solta();out+=`<div class="g-bloco g-estreita mascara"><div class="g-item${eVert(g.img)?" g-vert":""}">${imgTag(g.img,altG(g.img,g,p,++k,"Imagem"))}</div>${leg}</div>`;return}
+    if(l==="cheia"){solta();const a=altG(g.img,g,p,++k,"Imagem"),vc=eVert(g.img)?" g-vert":"";out+=leg?`<div class="g-bloco mascara"><div class="g-item${vc}">${imgTag(g.img,a)}</div>${leg}</div>`:`<div class="g-item mascara${vc}">${imgTag(g.img,a)}</div>`;return}
     if(tipoFila&&tipoFila!==l)solta();
-    tipoFila=l;fila.push(`<div class="g-item mascara">${imgTag(g.img,"Peça do projeto "+p.titulo)}</div>`);
+    tipoFila=l;fila.push(`<div class="g-item mascara">${imgTag(g.img,altG(g.img,g,p,++k,"Imagem"))}</div>`);
   });
   solta();return out;
 }
@@ -1149,10 +1161,14 @@ function topoHTML(p,v){
   if(v.yt)return `<div class="p-video p-yt"><div class="yt"><button type="button" data-yt="${v.yt}" aria-label="Assistir ao vídeo: ${leg||p.titulo}">${imgTag(v.poster,"")}<span class="yt-btn">${ico('play-fill')}Assistir</span></button></div></div><div class="wrap"><p class="g-leg p-vleg">${leg?leg+" ":""}<a class="g-yt" href="https://www.youtube.com/watch?v=${v.yt}" target="_blank" rel="noopener">Ver no YouTube ↗</a></p></div>`;
   return `<div class="p-video"><video src="${v.video}" poster="${v.poster||""}" controls playsinline preload="auto" aria-label="Vídeo do projeto ${p.titulo}"></video></div>${leg?`<div class="wrap"><p class="g-leg p-vleg">${leg}</p></div>`:""}`;
 }
+let focoAntes=null,slugAntes="";
+const ioPainel=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)e.target.pause()}),{root:painel,threshold:0});
+function trava(sim){[...document.body.children].forEach(el=>{if(el!==painel&&el.tagName!=="SCRIPT")el.inert=sim})}
 function abrir(slug){
   const p=porSlug(slug);if(!p)return fechar(true);
-  pausaHome();
-  const i=PROJETOS.indexOf(p),prox=PROJETOS[(i+1)%PROJETOS.length];
+  if(!painel.classList.contains("aberto")){focoAntes=document.activeElement&&document.activeElement!==document.body?document.activeElement:null;slugAntes=slug}
+  pausaHome();ioPainel.disconnect();
+  const nav=NAVEGA.includes(p)?NAVEGA:PROJETOS,i=nav.indexOf(p),prox=nav[(i+1)%nav.length];
   const t=TEXTOS[p.descricao]||{};
   const entregas=(p.entregas||t.entregas||[]).join(", ");
   const link=p.link||t.link;
@@ -1185,6 +1201,8 @@ function abrir(slug){
   painel.scrollTop=0;
   document.documentElement.classList.add("travado");
   painel.classList.add("aberto");
+  trava(true);
+  painel.querySelectorAll("video").forEach(v=>ioPainel.observe(v));
   document.title=p.titulo+" · othiagops";
   $("#p-fechar").addEventListener("click",()=>fechar());
   setTimeout(()=>observar(painel),60);
@@ -1202,7 +1220,16 @@ function abrir(slug){
   }
   gesto=false;
 }
+// Um vídeo por vez: quando um começa, os outros da página do projeto param.
+painel.addEventListener("play",e=>{painel.querySelectorAll("video").forEach(v=>{if(v!==e.target)v.pause()})},true);
+painel.addEventListener("keydown",e=>{if(e.key!=="Tab")return;
+  const f=[...painel.querySelectorAll('a[href],button:not([disabled]),video[controls],iframe,[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null||el.getClientRects().length);
+  if(!f.length){e.preventDefault();return}
+  const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&(document.activeElement===a||document.activeElement===painel)){e.preventDefault();z.focus()}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 painel.addEventListener("click",e=>{const b=e.target.closest("[data-yt]");if(!b)return;
+  painel.querySelectorAll("video").forEach(v=>v.pause());
   const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1";
   f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f)});
 let prof=0;
@@ -1214,6 +1241,11 @@ function fechar(semHistorico){
   document.title="Thiago Silva · othiagops · Branding, eventos, IA e design";
   painel.querySelectorAll("video").forEach(v=>v.pause());
   painel.querySelectorAll(".yt iframe").forEach(f=>{f.src="about:blank";f.remove()});
+  ioPainel.disconnect();
+  trava(false);
+  const volta=(focoAntes&&document.contains(focoAntes))?focoAntes:(slugAntes&&document.querySelector('main a[href="#projeto-'+slugAntes+'"]'));
+  if(volta)volta.focus({preventScroll:true});
+  focoAntes=null;slugAntes="";
   retomaHome();
   if(semHistorico)return;
   if(prof>0){const n=prof;prof=0;history.go(-n)}else history.replaceState(null,"",location.pathname+"#trabalhos");
