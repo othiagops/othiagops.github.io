@@ -360,6 +360,15 @@ section{position:relative}
   --vidro:rgba(255,255,255,.8);--vidro2:rgba(255,255,255,.85);--azul-claro:#0051ba;color-scheme:light;
 }
 :root{color-scheme:dark}
+.p-yt .yt{max-width:calc((100svh - 68px) * 16 / 9);margin:0 auto}
+.p-vleg{margin:12px 0 0}
+:root[data-tema="claro"] .oi,:root[data-tema="claro"] .chip,:root[data-tema="claro"] .obra-resumo,:root[data-tema="claro"] .arquivo a,:root[data-tema="claro"] .sobre .grande,:root[data-tema="claro"] .p-texto p,:root[data-tema="claro"] .p-texto li{color:#1d2127}
+:root[data-tema="claro"] .tags li{color:#3a3f46}
+:root[data-tema="claro"] .obra-midia.contem img,:root[data-tema="claro"] .esteira,:root[data-tema="claro"] .card-midia.contem img{background:var(--sup)}
+:root[data-tema="claro"] .rolagem-tela{background:#f1f2f4}
+:root[data-tema="claro"] .rolagem-barra{background:#e7e9ec}
+:root[data-tema="claro"] .rolagem-barra i{background:#c4c8ce}
+
 :root[data-tema="claro"] .brilho{opacity:.22}
 :root[data-tema="claro"] .marca .m-escuro{display:none}
 .marca .m-claro{display:none}
@@ -1048,10 +1057,11 @@ function textoHTML(p){
     return h;
   }).join("");
 }
-function galeriaHTML(p){
+function galeriaHTML(p,pular){
   let out="",fila=[],tipoFila="";
   const solta=()=>{if(!fila.length)return;const c=tipoFila==="terco"?"c3":tipoFila==="meia"?"c2":"";out+=`<div class="g-linha ${c}">${fila.join("")}</div>`;fila=[];tipoFila=""};
   (p.galeria||[]).forEach(g=>{
+    if(g===pular)return;
     if(g.yt){solta();out+=`<div class="g-bloco rv"><div class="g-item yt"><button type="button" data-yt="${g.yt}" aria-label="Assistir ao vídeo: ${g.legenda||p.titulo}">${imgTag(g.poster,"")}<span class="yt-btn">${ico('play-fill')}Assistir</span></button></div><p class="g-leg">${g.legenda?g.legenda+" ":""}<a class="g-yt" href="https://www.youtube.com/watch?v=${g.yt}" target="_blank" rel="noopener">Ver no YouTube ↗</a></p></div>`;return}
     if(g.fotos){solta();let soma=0;const it=g.fotos.map(n=>{const d=DIM[n]||[4,3],r=d[0]/d[1];soma+=r;return `<div class="g-item${r<1?" vert":""}" style="--r:${r.toFixed(3)}">${imgTag(n,"Foto do projeto "+p.titulo)}</div>`}).join("");
       out+=`<div class="g-bloco fotos mascara" style="max-width:calc(${soma.toFixed(3)} * 560px + ${g.fotos.length-1} * var(--gg))"><div class="g-linha alt">${it}</div>${g.legenda?`<p class="g-leg">${g.legenda}</p>`:""}</div>`;return}
@@ -1068,18 +1078,29 @@ function galeriaHTML(p){
   });
   solta();return out;
 }
+function videoDoTopo(p){
+  if(p.videoTopo)return {video:p.video,poster:p.poster,proprio:true};
+  return (p.galeria||[]).find(g=>g&&(g.video||g.yt))||null;
+}
+function topoHTML(p,v){
+  if(!v)return "";
+  const leg=v.proprio?"":(v.legenda||"");
+  if(v.yt)return `<div class="p-video p-yt"><div class="yt"><button type="button" data-yt="${v.yt}" aria-label="Assistir ao vídeo: ${leg||p.titulo}">${imgTag(v.poster,"")}<span class="yt-btn">${ico('play-fill')}Assistir</span></button></div></div><div class="wrap"><p class="g-leg p-vleg">${leg?leg+" ":""}<a class="g-yt" href="https://www.youtube.com/watch?v=${v.yt}" target="_blank" rel="noopener">Ver no YouTube ↗</a></p></div>`;
+  return `<div class="p-video"><video src="${v.video}" poster="${v.poster||""}" controls playsinline preload="auto" aria-label="Vídeo do projeto ${p.titulo}"></video></div>${leg?`<div class="wrap"><p class="g-leg p-vleg">${leg}</p></div>`:""}`;
+}
 function abrir(slug){
   const p=porSlug(slug);if(!p)return fechar(true);
   const i=PROJETOS.indexOf(p),prox=PROJETOS[(i+1)%PROJETOS.length];
   const t=TEXTOS[p.descricao]||{};
   const entregas=(p.entregas||t.entregas||[]).join(", ");
   const link=p.link||t.link;
+  const topo=videoDoTopo(p);
   painel.innerHTML=`
     <div class="p-topo"><div class="wrap">
       <button class="p-voltar" id="p-fechar" type="button">${ico('arrow-left-line')}Voltar</button>
       <img src="img/othiagops-simbolo-azul.svg" alt="othiagops" width="44" height="18">
     </div></div>
-    ${p.videoTopo?`<div class="p-video"><video src="${p.video}" poster="${p.poster||""}" controls playsinline preload="auto" aria-label="Vídeo do projeto ${p.titulo}"></video></div>`:""}
+    ${topoHTML(p,topo)}
     <div class="wrap">
       <header class="p-cab">
         <p class="p-tipo rv">${p.tipo}</p>
@@ -1096,7 +1117,7 @@ function abrir(slug){
         <h2 class="rv">Sobre o projeto</h2>
         <div class="p-texto rv">${textoHTML(p)}${(()=>{const ls=p.links||(link?[link]:[]);return ls.length?`<div class="p-links">${ls.map(l=>`<a class="btn btn-linha p-link" href="${l.url}" target="_blank" rel="noopener">${l.texto} ${ico('arrow-right-up-line')}</a>`).join("")}</div>`:""})()}</div>
       </div>
-      <div class="galeria">${galeriaHTML(p)}</div>
+      <div class="galeria">${galeriaHTML(p,topo)}</div>
       <a class="proximo" href="#projeto-${prox.slug}"><small>Próximo projeto</small><b>${prox.titulo} ${ico('arrow-right-line')}</b></a>
     </div>`;
   painel.scrollTop=0;
@@ -1107,6 +1128,8 @@ function abrir(slug){
   setTimeout(()=>observar(painel),60);
   painel.focus({preventScroll:true});
   atual=slug;
+  const yb=painel.querySelector(".p-yt [data-yt]");
+  if(yb&&gesto){yb.click()}
   const vt=painel.querySelector(".p-video video");
   if(vt&&gesto){
     vt.muted=false;
