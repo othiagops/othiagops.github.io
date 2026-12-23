@@ -71,6 +71,9 @@ html.sem-entrada .entrada{display:none}
 @media (max-width:760px){.menu a.lnk{display:none}.topo .wrap{height:64px}.marca img{height:19px}}
 @media (max-width:360px){.topo .wrap{gap:10px}.marca img{height:15px}.btn-p{padding:0 12px;font-size:13px;height:36px}}
 
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+
 /* ---------- Abertura ---------- */
 .abertura{position:relative;min-height:min(100svh,max(680px,78vw));display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(36px,6vh,64px);overflow:hidden}
 .brilho{position:absolute;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.55;background:radial-gradient(circle,var(--azul) 0%,transparent 65%)}
@@ -98,10 +101,11 @@ html.sem-entrada .entrada{display:none}
 .obra-midia.contem img{object-fit:contain;background:#0c0c0c}
 
 /* ---------- Faixa ---------- */
-.faixa{border-top:1px solid var(--fio);border-bottom:1px solid var(--fio);overflow:hidden;padding:22px 0;white-space:nowrap}
-.faixa-trilho{display:flex;width:max-content;animation:corre 34s linear infinite}
+.faixa{border-top:1px solid var(--fio);border-bottom:1px solid var(--fio);overflow:hidden;padding:22px 0;white-space:nowrap;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.faixa.arrastando{cursor:grabbing}
+.faixa-trilho{display:flex;width:max-content;will-change:transform}
 .faixa span{flex:none;display:inline-flex;align-items:center;gap:36px;padding-right:36px;font:500 clamp(22px,2.6vw,36px)/1 "Kanit";color:#fff}
-.faixa span img{flex:none;width:44px;max-width:none;height:auto;opacity:.9}
+.faixa span img{pointer-events:none;flex:none;width:44px;max-width:none;height:auto;opacity:.9}
 @keyframes corre{to{transform:translateX(-50%)}}
 
 /* ---------- Secoes ---------- */
@@ -555,6 +559,30 @@ $("#atalhos").innerHTML = REDES.map(r=>`<a class="chip" href="${r.url}" ${r.url.
   `<a class="chip" href="#trabalhos">${ico('arrow-down-line')}Ver trabalhos</a>`;
 const faixaUm = AREAS.map(a=>`<span>${a}<img src="img/othiagops-simbolo-azul.svg" alt="" width="44" height="18"></span>`).join("");
 $("#faixa").innerHTML = faixaUm+faixaUm;
+/* faixa: anda sozinha, mas dá para arrastar, deslizar e girar com a roda do mouse */
+(function(){
+  const caixa=$(".faixa"),trilho=$("#faixa");
+  const calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let x=0,vel=0,meio=1,arrastando=false,ultX=0,ultT=0,pausa=0,visivel=true,ant=performance.now();
+  const medir=()=>{meio=trilho.scrollWidth/2||1};medir();addEventListener("resize",medir);
+  if(document.fonts)document.fonts.ready.then(medir);
+  new IntersectionObserver(es=>{visivel=es[0].isIntersecting}).observe(caixa);
+  const ajusta=()=>{x=((x%meio)+meio)%meio;trilho.style.transform=`translate3d(${-x}px,0,0)`};
+  (function passo(t){
+    const dt=Math.min(64,t-ant);ant=t;
+    if(visivel&&!arrastando){
+      if(Math.abs(vel)>.02){x+=vel*dt;vel*=Math.pow(.94,dt/16)}
+      else if(!calmo&&t>pausa)x+=dt*.045;
+      ajusta();
+    }
+    requestAnimationFrame(passo);
+  })(ant);
+  caixa.addEventListener("pointerdown",e=>{arrastando=true;vel=0;ultX=e.clientX;ultT=e.timeStamp;caixa.classList.add("arrastando");caixa.setPointerCapture&&caixa.setPointerCapture(e.pointerId)});
+  caixa.addEventListener("pointermove",e=>{if(!arrastando)return;const dx=e.clientX-ultX,dt=Math.max(1,e.timeStamp-ultT);x-=dx;vel=-dx/dt;ultX=e.clientX;ultT=e.timeStamp;ajusta()});
+  const solta=()=>{if(!arrastando)return;arrastando=false;caixa.classList.remove("arrastando");pausa=performance.now()+1800};
+  caixa.addEventListener("pointerup",solta);caixa.addEventListener("pointercancel",solta);caixa.addEventListener("lostpointercapture",solta);
+  caixa.addEventListener("wheel",e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;e.preventDefault();x+=d*(e.deltaMode===1?32:1);vel=0;pausa=performance.now()+1800;ajusta()},{passive:false});
+})();
 $("#btn-email").innerHTML = ico('mail-line')+"othiagops@gmail.com";
 const textoCopiar = ico('file-copy-line')+"Copiar e-mail";
 $("#copiar").innerHTML = textoCopiar;
