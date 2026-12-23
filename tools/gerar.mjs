@@ -276,7 +276,7 @@ function injeta(html, id, conteudo) {
   return html.replace(re, (m, a, t, b) => a + "<!--pre-->" + conteudo + "<!--/pre-->" + b);
 }
 function atualizaCSP(html) {
-  const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  const hashes = [...html.matchAll(/<script(?: type="text\/javascript")?>([\s\S]*?)<\/script>/g)]
     .map(m => `'sha256-${crypto.createHash("sha256").update(m[1], "utf8").digest("base64")}'`);
   // mantém as origens externas (ex.: a tag do Google) e troca só os hashes
   return html.replace(/script-src ([^;]*);/, (m, atual) => {
