@@ -1,13 +1,18 @@
 // Gera tudo o que deriva do index.html, sem mudar a aparência do site:
 //  - conteúdo pré-montado das listas (para buscadores e IAs que não rodam JavaScript);
 //  - uma página por projeto (projeto-slug.html), com título, descrição e dados estruturados próprios;
-//  - sitemap.xml e llms.txt;
+//  - a versão em inglês em /en/ (en/index.html e en/projeto-slug.html), traduzida pelo tools/en.json;
+//  - sitemap.xml e llms.txt, com os dois idiomas;
 //  - os hashes sha256 dos scripts na Content-Security-Policy.
 //
 // Uso, na raiz do repositório:
 //   cd tools && npm install && cd ..   (só na primeira vez)
 //   python3 tools/imagens.py           (se entrou imagem nova)
 //   node tools/gerar.mjs
+//
+// Todo texto em português precisa de tradução no tools/en.json (chave = texto em português, exatamente
+// como está no index.html). Se faltar alguma, o script para, lista o que falta e grava a lista em
+// tools/en-faltando.json, pronta para preencher e copiar para o en.json.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -22,80 +27,193 @@ const HOJE = new Date().toISOString().slice(0, 10);
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const semTags = s => String(s ?? "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 const ldJSON = o => JSON.stringify(o).replace(/</g, "\\u003c");
+const norm = s => String(s).replace(/\s+/g, " ").trim();
+const temLetra = s => /\p{L}/u.test(String(s).replace(/<[^>]*>/g, ""));
 
-// ---------- 1. roda o site num navegador simulado ----------
-let fonte = fs.readFileSync("index.html", "utf8");
-const erros = [];
-const vc = new VirtualConsole();
-vc.on("jsdomError", e => { if (!/Not implemented/.test(e.message)) erros.push(e.message); });
-const dom = new JSDOM(fonte, {
-  url: SITE + "/", runScripts: "dangerously", pretendToBeVisual: true, virtualConsole: vc,
-  beforeParse(w) {
-    w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
-    w.matchMedia = () => ({ matches: false, addEventListener() {}, addListener() {} });
-    w.scrollTo = () => {};
-    w.HTMLMediaElement.prototype.play = () => Promise.resolve();
-    w.HTMLMediaElement.prototype.pause = () => {};
-    w.performance.getEntriesByType = () => [];
+// ---------- dicionário português -> inglês ----------
+// O en.json pode ter seções (objetos) só para organizar; aqui vira um mapa simples.
+const DIC = {};
+(function achata(o) {
+  for (const [k, v] of Object.entries(o)) { if (v && typeof v === "object") achata(v); else DIC[k] = v; }
+})(JSON.parse(fs.readFileSync("tools/en.json", "utf8")));
+
+// ---------- roda o site num navegador simulado ----------
+function rodar(html, url) {
+  const erros = [];
+  const vc = new VirtualConsole();
+  vc.on("jsdomError", e => { if (!/Not implemented/.test(e.message)) erros.push(e.message); });
+  const dom = new JSDOM(html, {
+    url, runScripts: "dangerously", pretendToBeVisual: true, virtualConsole: vc,
+    beforeParse(w) {
+      w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
+      w.matchMedia = () => ({ matches: false, addEventListener() {}, addListener() {} });
+      w.scrollTo = () => {};
+      w.HTMLMediaElement.prototype.play = () => Promise.resolve();
+      w.HTMLMediaElement.prototype.pause = () => {};
+      w.performance.getEntriesByType = () => [];
+    }
+  });
+  const w = dom.window, d = w.document;
+  if (erros.length) { console.error(`Erros ao rodar ${url}:\n` + erros.join("\n")); process.exit(1); }
+  const dados = JSON.parse(w.eval(`JSON.stringify({
+    projetos: PROJETOS.map(p=>({slug:p.slug,titulo:p.titulo,resumo:p.resumo,ano:p.ano,data:p.data,tipo:p.tipo,cliente:p.cliente,
+      tags:p.tags||[],capa:p.capa,papel:p.papel,producao:p.producao,grupo:p.grupo,texto:textoHTML(p)})),
+    navega: NAVEGA.map(p=>p.slug), apelidos: APELIDOS, dim: DIM, redes: REDES, areas: AREAS
+  })`));
+  const pre = {};
+  for (const id of ["atalhos", "obras", "grade", "lista-arquivo", "btn-email", "redes"]) pre[id] = d.getElementById(id).innerHTML;
+  const paineis = {}, imagens = {};
+  for (const p of dados.projetos) {
+    w.eval(`abrir(${JSON.stringify(p.slug)})`);
+    const painel = d.getElementById("projeto");
+    paineis[p.slug] = painel.innerHTML;
+    imagens[p.slug] = [...new Set([...painel.querySelectorAll("img")].map(i => (i.getAttribute("src") || "").replace(/^(\.\.\/)+/, "")).filter(s => s.startsWith("img/p/")))];
   }
-});
-const w = dom.window, d = w.document;
-if (erros.length) { console.error("Erros ao rodar o site:\n" + erros.join("\n")); process.exit(1); }
-
-const dados = JSON.parse(w.eval(`JSON.stringify({
-  projetos: PROJETOS.map(p=>({slug:p.slug,titulo:p.titulo,resumo:p.resumo,ano:p.ano,data:p.data,tipo:p.tipo,cliente:p.cliente,
-    tags:p.tags||[],capa:p.capa,papel:p.papel,producao:p.producao,grupo:p.grupo,texto:textoHTML(p)})),
-  navega: NAVEGA.map(p=>p.slug), apelidos: APELIDOS, dim: DIM, redes: REDES, areas: AREAS
-})`));
-
-const pre = {};
-for (const id of ["atalhos", "obras", "grade", "lista-arquivo", "btn-email", "redes"]) pre[id] = d.getElementById(id).innerHTML;
-const paineis = {}, imagens = {};
-for (const p of dados.projetos) {
-  w.eval(`abrir(${JSON.stringify(p.slug)})`);
-  const painel = d.getElementById("projeto");
-  paineis[p.slug] = painel.innerHTML;
-  imagens[p.slug] = [...new Set([...painel.querySelectorAll("img")].map(i => i.getAttribute("src")).filter(s => s && s.startsWith("img/p/")))];
+  return { w, dados, pre, paineis, imagens };
 }
-w.close();
 
-// ---------- 2. conferências ----------
+const fonte = fs.readFileSync("index.html", "utf8").replace(/<!--pre-->[\s\S]*?<!--\/pre-->/g, "<!--pre--><!--/pre-->");
+const pt = rodar(fonte, SITE + "/");
+
+// ---------- textos que precisam de tradução ----------
+// 1. dados do script (projetos, textos, legendas, ALT...), com a mesma regra do tradutor do site
+const textosDados = JSON.parse(pt.w.eval(`(()=>{const NAO=new Set(["slug","grupo","capa","img","video","poster","yt","demo","rolagem","larg","ar","esteira","fotos","url","icone","enquadra","user"]);
+  const out=[];const vai=o=>{for(const k of Object.keys(o)){const v=o[k];if(NAO.has(k)||(k==="descricao"&&typeof v==="string"))continue;
+  if(typeof v==="string")out.push(v);else if(v&&typeof v==="object")vai(v)}};[PROJETOS,TEXTOS,ALT,AREAS,REDES].forEach(vai);return JSON.stringify(out)})()`));
+pt.w.close();
+// 2. textos fixos do código, marcados com tr("...")
+const scriptPrincipal = [...fonte.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).pop();
+const textosJS = ["Foto", "Imagem"];
+for (const m of scriptPrincipal.matchAll(/\btr\(([^()]*)\)/g))
+  for (const l of m[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)) textosJS.push(JSON.parse(`"${l[1]}"`));
+// 3. HTML fixo: um bloco com texto direto e só marcação simples (b, br, span, a...) é traduzido inteiro;
+//    o resto, texto a texto. Também alt, aria-label e title.
+const INLINE = new Set(["B", "BR", "SPAN", "I", "EM", "STRONG", "SMALL", "A", "SUP"]);
+const ATRIBUTOS = ["alt", "aria-label", "title"];
+function percorreHTML(corpo, faz) {
+  (function anda(el) {
+    if (["SCRIPT", "STYLE", "TEMPLATE"].includes(el.tagName) || el.namespaceURI === "http://www.w3.org/2000/svg" || el.hasAttribute("data-idioma")) return;
+    for (const a of ATRIBUTOS) { const v = el.getAttribute(a); if (v && temLetra(v)) faz({ tipo: "attr", el, a, chave: norm(v) }); }
+    const direto = [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim());
+    if (direto && [...el.querySelectorAll("*")].every(c => INLINE.has(c.tagName) && !ATRIBUTOS.some(a => c.hasAttribute(a)))) {
+      if (temLetra(el.innerHTML)) faz({ tipo: "bloco", el, chave: norm(el.innerHTML) });
+      return;
+    }
+    for (const n of [...el.childNodes]) {
+      if (n.nodeType === 3 && temLetra(n.data)) faz({ tipo: "texto", no: n, chave: norm(n.data) });
+      else if (n.nodeType === 1) anda(n);
+    }
+  })(corpo);
+}
+const textosHTML = [];
+percorreHTML(new JSDOM(fonte).window.document.body, u => textosHTML.push(u.chave));
+
+const precisa = [...new Set([...textosHTML, ...textosJS, ...textosDados])].filter(temLetra);
+const faltando = precisa.filter(s => typeof DIC[s] !== "string" || !DIC[s].trim());
+if (faltando.length) {
+  fs.writeFileSync("tools/en-faltando.json", JSON.stringify(Object.fromEntries(faltando.map(s => [s, ""])), null, 2) + "\n");
+  console.error(`Faltam ${faltando.length} traduções no tools/en.json (lista em tools/en-faltando.json):\n- ` +
+    faltando.slice(0, 30).join("\n- ") + (faltando.length > 30 ? "\n..." : ""));
+  process.exit(1);
+}
+if (fs.existsSync("tools/en-faltando.json")) fs.unlinkSync("tools/en-faltando.json");
+
+// ---------- monta a fonte em inglês ----------
+const I18N = {};
+for (const s of [...textosJS, ...textosDados]) if (temLetra(s)) I18N[s] = DIC[s];
+function fonteIngles() {
+  const dom = new JSDOM(fonte);
+  const d = dom.window.document, html = d.documentElement;
+  html.setAttribute("lang", "en");
+  html.setAttribute("data-raiz", "../");
+  percorreHTML(d.body, u => {
+    const en = DIC[u.chave];
+    if (u.tipo === "attr") u.el.setAttribute(u.a, en);
+    else if (u.tipo === "bloco") u.el.innerHTML = en;
+    else { const m = u.no.data.match(/^(\s*)[\s\S]*?(\s*)$/); u.no.data = m[1] + en + m[2]; }
+  });
+  // botões de idioma: no inglês, levam ao português
+  for (const a of d.querySelectorAll("[data-idioma]")) {
+    a.setAttribute("href", "/"); a.setAttribute("hreflang", "pt-BR"); a.setAttribute("lang", "pt-BR");
+    if (a.id === "idioma") { a.textContent = "PT"; a.setAttribute("title", "Ver em português"); a.setAttribute("aria-label", "Ver o site em português"); }
+    else { const s = a.querySelector("span"); if (s) s.textContent = "Português"; }
+  }
+  // caminhos: as páginas em inglês ficam em /en/, um nível abaixo
+  const relativo = v => v && !/^(#|\/|[a-z]+:|\.\.\/|projeto-)/i.test(v);
+  for (const el of d.querySelectorAll("[src],[href],[poster]"))
+    for (const a of ["src", "href", "poster"]) { const v = el.getAttribute(a); if (relativo(v)) el.setAttribute(a, "../" + v); }
+  for (const st of d.querySelectorAll("style"))
+    st.textContent = st.textContent.replace(/url\((?!["']?(?:data:|https?:|#|\/|\.\.\/))(["']?)/g, "url($1../");
+  // dicionário usado pelo script principal
+  const sc = d.createElement("script");
+  sc.textContent = "window.I18N=" + JSON.stringify(I18N).replace(/</g, "\\u003c") + ";";
+  const scripts = d.body.querySelectorAll("script:not([type])");
+  scripts[scripts.length - 1].before(sc, d.createTextNode("\n"));
+  return "<!DOCTYPE html>\n" + html.outerHTML + "\n";
+}
+const fonteEN = fonteIngles();
+const en = rodar(fonteEN, SITE + "/en/");
+en.w.close();
+
+// ---------- conferências ----------
 const problemas = [];
-const slugs = new Set(dados.projetos.map(p => p.slug));
-const todasImgs = new Set([...Object.values(imagens).flat(), ...[...Object.values(pre).join("").matchAll(/src="(img\/p\/[^"]+)"/g)].map(m => m[1])]);
+const slugs = new Set(pt.dados.projetos.map(p => p.slug));
+const todasImgs = new Set([...Object.values(pt.imagens).flat(), ...[...Object.values(pt.pre).join("").matchAll(/src="(img\/p\/[^"]+)"/g)].map(m => m[1])]);
 for (const s of todasImgs) if (!fs.existsSync(s)) problemas.push(`imagem não encontrada: ${s} (rode python3 tools/imagens.py)`);
 for (const m of fonte.matchAll(/href="projeto-([a-z0-9-]+)"/g)) if (!slugs.has(m[1])) problemas.push(`link para projeto inexistente: projeto-${m[1]}`);
 if (problemas.length) { console.error(problemas.join("\n")); process.exit(1); }
 
-// ---------- 3. cabeçalho de SEO ----------
-const thiago = {
-  "@type": "Person", "@id": SITE + "/#thiago", name: "Thiago Silva", alternateName: "othiagops", url: SITE + "/",
-  image: SITE + "/img/thiago.jpg", jobTitle: "Analista de Marketing Jr.",
-  description: "Analista de Marketing Jr. na Nova8 Cybersecurity, em São Paulo. Atua no marketing como um todo, com foco em branding, eventos, IA e design.",
-  worksFor: { "@type": "Organization", name: "Nova8 Cybersecurity", url: "https://nova8.com.br" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Centro Universitário Belas Artes de São Paulo" },
-  hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: "Graduação em Publicidade e Propaganda", recognizedBy: { "@type": "CollegeOrUniversity", name: "Centro Universitário Belas Artes de São Paulo" } },
-  address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
-  email: "mailto:othiagops@gmail.com",
-  knowsAbout: [...dados.areas, "SEO", "Motion design com IA"],
-  knowsLanguage: ["pt-BR", "en"],
-  sameAs: dados.redes.filter(r => r.url.startsWith("http")).map(r => r.url)
+// ---------- cabeçalho de SEO ----------
+const IDIOMA = {
+  pt: { html: "pt-BR", og: "pt_BR", base: SITE + "/", dir: "", raiz: "" },
+  en: { html: "en", og: "en_US", base: SITE + "/en/", dir: "en/", raiz: "../" }
 };
-const site = { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "othiagops", alternateName: ["Thiago Silva", "othiagops.github.io"], inLanguage: "pt-BR", publisher: { "@id": SITE + "/#thiago" } };
-const urlProjeto = s => `${SITE}/projeto-${s}`;
+const urlDe = (lang, slug) => IDIOMA[lang].base + (slug ? "projeto-" + slug : "");
+const redesURL = pt.dados.redes.filter(r => r.url.startsWith("http")).map(r => r.url);
+const site = { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "othiagops", alternateName: ["Thiago Silva", "othiagops.github.io"],
+  inLanguage: ["pt-BR", "en"], publisher: { "@id": SITE + "/#thiago" } };
 
-function cabecalho({ titulo, descricao, ogTitulo = titulo, ogDescricao = descricao, url, img, imgW, imgH, imgTipo, imgAlt, tipo, ld }) {
+const TXT = {
+  pt: { tituloHome: "Thiago Silva · othiagops · Branding, eventos, IA e design",
+    descHome: "Portfólio de Thiago Silva (othiagops), Analista de Marketing Jr. na Nova8 Cybersecurity, em São Paulo: branding, eventos, IA aplicada ao marketing e design.",
+    ogDesc: "Branding, eventos, IA e design. Veja meus projetos e fale comigo.",
+    ogAlt: "Thiago Silva, othiagops: branding, eventos, IA e design",
+    lista: "Projetos de Thiago Silva (othiagops)", sufixo: "Portfólio de Thiago Silva (othiagops).",
+    altProjeto: t => `${t}, projeto de Thiago Silva (othiagops)`,
+    palma: "Produtora terceirizada contratada para os vídeos e as fotos",
+    cargo: "Analista de Marketing Jr.",
+    sobre: "Analista de Marketing Jr. na Nova8 Cybersecurity, em São Paulo. Atua no marketing como um todo, com foco em branding, eventos, IA e design.",
+    curso: "Graduação em Publicidade e Propaganda", extras: ["SEO", "Motion design com IA"] },
+  en: { tituloHome: "Thiago Silva · othiagops · Branding, events, AI and design",
+    descHome: "Portfolio of Thiago Silva (othiagops), Junior Marketing Analyst at Nova8 Cybersecurity in São Paulo, Brazil: branding, events, AI for marketing and design.",
+    ogDesc: "Branding, events, AI and design. Take a look at my work and say hi.",
+    ogAlt: "Thiago Silva, othiagops: branding, events, AI and design",
+    lista: "Projects by Thiago Silva (othiagops)", sufixo: "Portfolio of Thiago Silva (othiagops).",
+    altProjeto: t => `${t}, a project by Thiago Silva (othiagops)`,
+    palma: "Production company hired for the videos and photos",
+    cargo: "Junior Marketing Analyst",
+    sobre: "Junior Marketing Analyst at Nova8 Cybersecurity in São Paulo, Brazil. Works across marketing, with a focus on branding, events, AI and design.",
+    curso: "Bachelor's degree in Advertising", extras: ["SEO", "AI-generated motion design"] }
+};
+if (TXT.en.tituloHome !== DIC[TXT.pt.tituloHome]) { console.error("O título da home em inglês no gerar.mjs e no en.json não batem."); process.exit(1); }
+
+function cabecalho({ lang, slug, titulo, descricao, ogTitulo = titulo, ogDescricao = descricao, img, imgW, imgH, imgTipo, imgAlt, tipo, ld }) {
+  const url = urlDe(lang, slug), outro = lang === "pt" ? "en" : "pt";
   return `<!--seo-->
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
 <meta name="author" content="Thiago Silva (othiagops)">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="${url}">
-${dados.redes.filter(r => r.url.startsWith("http")).map(r => `<link rel="me" href="${r.url}">`).join("\n")}
+<link rel="alternate" hreflang="pt-BR" href="${urlDe("pt", slug)}">
+<link rel="alternate" hreflang="en" href="${urlDe("en", slug)}">
+<link rel="alternate" hreflang="x-default" href="${urlDe("pt", slug)}">
+${redesURL.map(r => `<link rel="me" href="${r}">`).join("\n")}
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta property="og:type" content="${tipo}">
 <meta property="og:site_name" content="othiagops">
-<meta property="og:locale" content="pt_BR">
+<meta property="og:locale" content="${IDIOMA[lang].og}">
+<meta property="og:locale:alternate" content="${IDIOMA[outro].og}">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(ogTitulo)}">
 <meta property="og:description" content="${esc(ogDescricao)}">
@@ -112,24 +230,6 @@ ${imgW ? `<meta property="og:image:width" content="${imgW}">\n<meta property="og
 `;
 }
 const trocaCabecalho = (html, novo) => html.replace(/<!--seo-->[\s\S]*?<!--\/seo-->\n/, () => novo);
-
-const TITULO_HOME = "Thiago Silva · othiagops · Branding, eventos, IA e design";
-const DESC_HOME = "Portfólio de Thiago Silva (othiagops), Analista de Marketing Jr. na Nova8 Cybersecurity, em São Paulo: branding, eventos, IA aplicada ao marketing e design.";
-const ordem = dados.navega;
-const porSlug = s => dados.projetos.find(p => p.slug === s);
-
-const ldHome = { "@context": "https://schema.org", "@graph": [
-  site,
-  { "@type": "ProfilePage", "@id": SITE + "/#pagina", url: SITE + "/", name: TITULO_HOME, description: DESC_HOME, inLanguage: "pt-BR",
-    isPartOf: { "@id": SITE + "/#site" }, mainEntity: { "@id": SITE + "/#thiago" }, dateModified: HOJE,
-    primaryImageOfPage: { "@type": "ImageObject", url: SITE + "/img/og.jpg", width: 1200, height: 630 },
-    hasPart: { "@id": SITE + "/#projetos" } },
-  thiago,
-  { "@type": "ItemList", "@id": SITE + "/#projetos", name: "Projetos de Thiago Silva (othiagops)",
-    itemListElement: ordem.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: urlProjeto(s), name: porSlug(s).titulo })) }
-] };
-
-// ---------- 4. monta o index.html ----------
 function injeta(html, id, conteudo) {
   const re = new RegExp(`(<(\\w+)\\b[^>]*\\bid="${id}"[^>]*>)(?:<!--pre-->[\\s\\S]*?<!--\\/pre-->)?(</\\2>)`);
   if (!re.test(html)) throw new Error("não achei o elemento #" + id);
@@ -140,75 +240,120 @@ function atualizaCSP(html) {
     .map(m => `'sha256-${crypto.createHash("sha256").update(m[1], "utf8").digest("base64")}'`);
   return html.replace(/script-src [^;]*;/, () => `script-src ${hashes.join(" ")};`);
 }
-let index = fonte;
-for (const [id, html] of Object.entries(pre)) index = injeta(index, id, html);
-index = trocaCabecalho(index, cabecalho({ titulo: TITULO_HOME, descricao: DESC_HOME,
-  ogTitulo: "Thiago Silva · othiagops", ogDescricao: "Branding, eventos, IA e design. Veja meus projetos e fale comigo.", url: SITE + "/", img: SITE + "/img/og.jpg",
-  imgW: 1200, imgH: 630, imgTipo: "image/jpeg", imgAlt: "Thiago Silva, othiagops: branding, eventos, IA e design", tipo: "website", ld: ldHome }));
-index = atualizaCSP(index);
-fs.writeFileSync("index.html", index);
-
-// ---------- 5. uma página por projeto ----------
-for (const f of fs.readdirSync(".")) if (/^projeto-[a-z0-9-]+\.html$/.test(f)) fs.unlinkSync(f);
 const anoISO = p => (/^\d{4}$/.test(p.ano || "") ? p.ano : undefined);
-for (const p of dados.projetos) {
-  const url = urlProjeto(p.slug);
-  const resumo = semTags(p.resumo);
-  const titulo = `${semTags(p.titulo)} · othiagops`;
-  const descricao = `${resumo} Portfólio de Thiago Silva (othiagops).`;
-  const capaJpg = p.capa && fs.existsSync(`img/p/${p.capa}.jpg`) ? `img/p/${p.capa}.jpg` : null;
-  const img = capaJpg ? `${SITE}/${capaJpg}` : `${SITE}/img/og.jpg`;
-  const dim = capaJpg ? dados.dim[p.capa] : [1200, 630];
-  const fotos = imagens[p.slug].slice(0, 12).map(s => `${SITE}/${s}`);
-  const ld = { "@context": "https://schema.org", "@graph": [
-    { "@type": "WebPage", "@id": url, url, name: titulo, description: descricao, inLanguage: "pt-BR",
-      isPartOf: { "@id": SITE + "/#site" }, author: { "@id": SITE + "/#thiago" }, mainEntity: { "@id": url + "#projeto" },
-      breadcrumb: { "@id": url + "#trilha" }, primaryImageOfPage: img, dateModified: HOJE },
-    { "@type": "CreativeWork", "@id": url + "#projeto", name: semTags(p.titulo), description: resumo, url,
-      genre: semTags(p.tipo) || undefined, keywords: p.tags.map(semTags).join(", ") || undefined,
-      dateCreated: anoISO(p), inLanguage: "pt-BR", image: fotos.length ? fotos : [img],
-      contributor: p.producao ? [{ "@id": SITE + "/#thiago" }, { "@type": "Organization", name: "Palma Content", description: "Produtora terceirizada contratada para os vídeos e as fotos" }] : { "@id": SITE + "/#thiago" },
-      text: semTags(p.texto) || undefined, isPartOf: { "@id": SITE + "/#projetos" } },
-    { "@type": "BreadcrumbList", "@id": url + "#trilha", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "othiagops", item: SITE + "/" },
-      { "@type": "ListItem", position: 2, name: semTags(p.titulo), item: url }] },
-    { "@type": "Person", "@id": SITE + "/#thiago", name: "Thiago Silva", alternateName: "othiagops", url: SITE + "/", sameAs: thiago.sameAs },
-    { ...site }
-  ] };
-  let pg = trocaCabecalho(index, cabecalho({ titulo, descricao, url, img, imgW: dim && dim[0], imgH: dim && dim[1],
-    imgTipo: "image/jpeg", imgAlt: `${semTags(p.titulo)}, projeto de Thiago Silva (othiagops)`, tipo: "article", ld }));
-  pg = pg.replace('<html lang="pt-BR">', `<html lang="pt-BR" class="sem-entrada" data-projeto="${p.slug}">`);
-  pg = injeta(pg, "projeto", paineis[p.slug]);
-  fs.writeFileSync(`projeto-${p.slug}.html`, pg);
-}
+const ordem = pt.dados.navega;
+const imagens = pt.imagens;
 
-// ---------- 6. sitemap.xml ----------
+// ---------- home e páginas de projeto de um idioma ----------
+function gera(lang, base, r) {
+  const T = TXT[lang], I = IDIOMA[lang];
+  const porSlug = s => r.dados.projetos.find(p => p.slug === s);
+  const thiago = {
+    "@type": "Person", "@id": SITE + "/#thiago", name: "Thiago Silva", alternateName: "othiagops", url: I.base,
+    image: SITE + "/img/thiago.jpg", jobTitle: T.cargo, description: T.sobre,
+    worksFor: { "@type": "Organization", name: "Nova8 Cybersecurity", url: "https://nova8.com.br" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Centro Universitário Belas Artes de São Paulo" },
+    hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: T.curso, recognizedBy: { "@type": "CollegeOrUniversity", name: "Centro Universitário Belas Artes de São Paulo" } },
+    address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
+    email: "mailto:othiagops@gmail.com",
+    knowsAbout: [...r.dados.areas, ...T.extras],
+    knowsLanguage: ["pt-BR", "en"],
+    sameAs: redesURL
+  };
+  const ldHome = { "@context": "https://schema.org", "@graph": [
+    site,
+    { "@type": "ProfilePage", "@id": urlDe(lang) + "#pagina", url: urlDe(lang), name: T.tituloHome, description: T.descHome, inLanguage: I.html,
+      isPartOf: { "@id": SITE + "/#site" }, mainEntity: { "@id": SITE + "/#thiago" }, dateModified: HOJE,
+      primaryImageOfPage: { "@type": "ImageObject", url: SITE + "/img/og.jpg", width: 1200, height: 630 },
+      hasPart: { "@id": urlDe(lang) + "#projetos" } },
+    thiago,
+    { "@type": "ItemList", "@id": urlDe(lang) + "#projetos", name: T.lista,
+      itemListElement: ordem.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: urlDe(lang, s), name: semTags(porSlug(s).titulo) })) }
+  ] };
+  let index = base;
+  for (const [id, html] of Object.entries(r.pre)) index = injeta(index, id, html);
+  index = trocaCabecalho(index, cabecalho({ lang, titulo: T.tituloHome, descricao: T.descHome, ogTitulo: "Thiago Silva · othiagops", ogDescricao: T.ogDesc,
+    img: SITE + "/img/og.jpg", imgW: 1200, imgH: 630, imgTipo: "image/jpeg", imgAlt: T.ogAlt, tipo: "website", ld: ldHome }));
+  index = atualizaCSP(index);
+  if (I.dir) fs.mkdirSync(I.dir, { recursive: true });
+  fs.writeFileSync(I.dir + "index.html", index);
+
+  for (const f of fs.readdirSync(I.dir || ".")) if (/^projeto-[a-z0-9-]+\.html$/.test(f)) fs.unlinkSync(I.dir + f);
+  for (const p of r.dados.projetos) {
+    const url = urlDe(lang, p.slug);
+    const resumo = semTags(p.resumo);
+    const titulo = `${semTags(p.titulo)} · othiagops`;
+    const descricao = `${resumo} ${T.sufixo}`;
+    const capaJpg = p.capa && fs.existsSync(`img/p/${p.capa}.jpg`) ? `img/p/${p.capa}.jpg` : null;
+    const img = capaJpg ? `${SITE}/${capaJpg}` : `${SITE}/img/og.jpg`;
+    const dim = capaJpg ? r.dados.dim[p.capa] : [1200, 630];
+    const fotos = imagens[p.slug].slice(0, 12).map(s => `${SITE}/${s}`);
+    const ld = { "@context": "https://schema.org", "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: titulo, description: descricao, inLanguage: I.html,
+        isPartOf: { "@id": SITE + "/#site" }, author: { "@id": SITE + "/#thiago" }, mainEntity: { "@id": url + "#projeto" },
+        breadcrumb: { "@id": url + "#trilha" }, primaryImageOfPage: img, dateModified: HOJE },
+      { "@type": "CreativeWork", "@id": url + "#projeto", name: semTags(p.titulo), description: resumo, url,
+        genre: semTags(p.tipo) || undefined, keywords: p.tags.map(semTags).join(", ") || undefined,
+        dateCreated: anoISO(p), inLanguage: I.html, image: fotos.length ? fotos : [img],
+        contributor: p.producao ? [{ "@id": SITE + "/#thiago" }, { "@type": "Organization", name: "Palma Content", description: T.palma }] : { "@id": SITE + "/#thiago" },
+        text: semTags(p.texto) || undefined, isPartOf: { "@id": urlDe(lang) + "#projetos" } },
+      { "@type": "BreadcrumbList", "@id": url + "#trilha", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "othiagops", item: urlDe(lang) },
+        { "@type": "ListItem", position: 2, name: semTags(p.titulo), item: url }] },
+      { "@type": "Person", "@id": SITE + "/#thiago", name: "Thiago Silva", alternateName: "othiagops", url: I.base, sameAs: redesURL },
+      { ...site }
+    ] };
+    let pg = trocaCabecalho(index, cabecalho({ lang, slug: p.slug, titulo, descricao, img, imgW: dim && dim[0], imgH: dim && dim[1],
+      imgTipo: "image/jpeg", imgAlt: T.altProjeto(semTags(p.titulo)), tipo: "article", ld }));
+    pg = pg.replace(/<html\b[^>]*>/, `<html lang="${I.html}"${I.raiz ? ` data-raiz="${I.raiz}"` : ""} class="sem-entrada" data-projeto="${p.slug}">`);
+    pg = injeta(pg, "projeto", r.paineis[p.slug]);
+    fs.writeFileSync(`${I.dir}projeto-${p.slug}.html`, pg);
+  }
+  return porSlug;
+}
+const porSlugPT = gera("pt", fonte, pt);
+const porSlugEN = gera("en", fonteEN, en);
+
+// ---------- sitemap.xml ----------
 const xmlEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const entrada = (loc, imgs, prio) => `  <url>
-    <loc>${xmlEsc(loc)}</loc>
+const entrada = (lang, slug, imgs, prio) => `  <url>
+    <loc>${xmlEsc(urlDe(lang, slug))}</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="${xmlEsc(urlDe("pt", slug))}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${xmlEsc(urlDe("en", slug))}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(urlDe("pt", slug))}"/>
     <lastmod>${HOJE}</lastmod>
     <priority>${prio}</priority>
 ${imgs.map(i => `    <image:image><image:loc>${xmlEsc(i)}</image:loc></image:image>`).join("\n")}
   </url>`.replace(/\n\n/g, "\n");
+const entradas = [];
+for (const lang of ["pt", "en"]) {
+  entradas.push(entrada(lang, "", [SITE + "/img/thiago.jpg", SITE + "/img/og.jpg"], lang === "pt" ? "1.0" : "0.9"));
+  for (const s of ordem) entradas.push(entrada(lang, s, imagens[s].slice(0, 20).map(i => `${SITE}/${i}`), porSlugPT(s).grupo === "arquivo" ? "0.5" : "0.8"));
+}
 fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${[entrada(SITE + "/", [SITE + "/img/thiago.jpg", SITE + "/img/og.jpg"], "1.0"),
-   ...ordem.map(s => entrada(urlProjeto(s), imagens[s].slice(0, 20).map(i => `${SITE}/${i}`), porSlug(s).grupo === "arquivo" ? "0.5" : "0.8"))].join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entradas.join("\n")}
 </urlset>
 `);
 
-// ---------- 7. llms.txt ----------
-const grupoNome = { destaque: "Projetos em destaque", mais: "Mais projetos", arquivo: "Arquivo: estudos de UI e primeiros trabalhos" };
-const linhas = [];
-for (const g of ["destaque", "mais", "arquivo"]) {
-  const ps = ordem.map(porSlug).filter(p => p.grupo === g);
-  if (!ps.length) continue;
-  linhas.push(`\n## ${grupoNome[g]}\n`);
-  for (const p of ps) linhas.push(`- [${semTags(p.titulo)}](${urlProjeto(p.slug)}): ${semTags(p.resumo)} (${[semTags(p.tipo), p.data || p.ano].filter(Boolean).join(", ")})`);
+// ---------- llms.txt ----------
+const grupoNome = {
+  pt: { destaque: "Projetos em destaque", mais: "Mais projetos", arquivo: "Arquivo: estudos de UI e primeiros trabalhos" },
+  en: { destaque: "Featured projects", mais: "More projects", arquivo: "Archive: UI studies and early work" }
+};
+function listaLLM(lang, porSlug, nivel) {
+  const linhas = [];
+  for (const g of ["destaque", "mais", "arquivo"]) {
+    const ps = ordem.map(porSlug).filter(p => p.grupo === g);
+    if (!ps.length) continue;
+    linhas.push(`\n${nivel} ${grupoNome[lang][g]}\n`);
+    for (const p of ps) linhas.push(`- [${semTags(p.titulo)}](${urlDe(lang, p.slug)}): ${semTags(p.resumo)} (${[semTags(p.tipo), p.data || p.ano].filter(Boolean).join(", ")})`);
+  }
+  return linhas.join("\n");
 }
 fs.writeFileSync("llms.txt", `# Thiago Silva (othiagops)
 
-> Portfólio de Thiago Silva, que assina como othiagops. Analista de Marketing Jr. na Nova8 Cybersecurity, em São Paulo, atua no marketing como um todo, com foco em branding, eventos, IA aplicada ao marketing e design. Formado em Publicidade e Propaganda pelo Centro Universitário Belas Artes de São Paulo.
+> Portfólio de Thiago Silva, que assina como othiagops. Analista de Marketing Jr. na Nova8 Cybersecurity, em São Paulo, atua no marketing como um todo, com foco em branding, eventos, IA aplicada ao marketing e design. Formado em Publicidade e Propaganda pelo Centro Universitário Belas Artes de São Paulo. English version: ${SITE}/en/
 
 ## Quem é
 
@@ -222,10 +367,18 @@ fs.writeFileSync("llms.txt", `# Thiago Silva (othiagops)
 
 ## Contato
 
-- Site: ${SITE}/
+- Site: ${SITE}/ (em inglês: ${SITE}/en/)
 - E-mail: othiagops@gmail.com
-${dados.redes.filter(r => r.url.startsWith("http")).map(r => `- ${r.nome}: ${r.url}`).join("\n")}
-${linhas.join("\n")}
+${pt.dados.redes.filter(r => r.url.startsWith("http")).map(r => `- ${r.nome}: ${r.url}`).join("\n")}
+${listaLLM("pt", porSlugPT, "##")}
+
+## In English
+
+Thiago Silva (othiagops) is a Junior Marketing Analyst at Nova8 Cybersecurity, a cybersecurity distributor in São Paulo, Brazil (since February 2026; before that, Marketing intern at the same company from June 2024). He works across marketing, with a focus on branding, events, AI for marketing and design, plus B2B and partner marketing. He holds a bachelor's degree in Advertising from Centro Universitário Belas Artes de São Paulo (2023 to 2026); his final project, Eurecar, got a perfect score. Languages: Portuguese and English (B2, Cultura Inglesa). He doesn't work with paid media or media planning.
+
+- Portfolio in English: ${SITE}/en/
+- Email: othiagops@gmail.com
+${listaLLM("en", porSlugEN, "###")}
 `);
 
-console.log(`Pronto: index.html, ${dados.projetos.length} páginas de projeto, sitemap.xml e llms.txt.`);
+console.log(`Pronto: index.html e en/index.html, ${pt.dados.projetos.length} páginas de projeto em cada idioma, sitemap.xml e llms.txt.`);

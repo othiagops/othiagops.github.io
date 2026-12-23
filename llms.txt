@@ -1,6 +1,6 @@
 # Thiago Silva (othiagops)
 
-> Portfólio de Thiago Silva, que assina como othiagops. Analista de Marketing Jr. na Nova8 Cybersecurity, em São Paulo, atua no marketing como um todo, com foco em branding, eventos, IA aplicada ao marketing e design. Formado em Publicidade e Propaganda pelo Centro Universitário Belas Artes de São Paulo.
+> Portfólio de Thiago Silva, que assina como othiagops. Analista de Marketing Jr. na Nova8 Cybersecurity, em São Paulo, atua no marketing como um todo, com foco em branding, eventos, IA aplicada ao marketing e design. Formado em Publicidade e Propaganda pelo Centro Universitário Belas Artes de São Paulo. English version: https://othiagops.github.io/en/
 
 ## Quem é
 
@@ -14,7 +14,7 @@
 
 ## Contato
 
-- Site: https://othiagops.github.io/
+- Site: https://othiagops.github.io/ (em inglês: https://othiagops.github.io/en/)
 - E-mail: othiagops@gmail.com
 - Instagram: https://instagram.com/othiagops
 - LinkedIn: https://www.linkedin.com/in/othiagops
@@ -57,3 +57,49 @@
 - [Progaming Megastore](https://othiagops.github.io/projeto-progaming-megastore):  (Redesign de e-commerce)
 - [Nike · Landing page](https://othiagops.github.io/projeto-nike):  (Meu primeiro estudo de UI)
 - [Socieats](https://othiagops.github.io/projeto-socieats):  (Identidade e apresentação, 2021)
+
+## In English
+
+Thiago Silva (othiagops) is a Junior Marketing Analyst at Nova8 Cybersecurity, a cybersecurity distributor in São Paulo, Brazil (since February 2026; before that, Marketing intern at the same company from June 2024). He works across marketing, with a focus on branding, events, AI for marketing and design, plus B2B and partner marketing. He holds a bachelor's degree in Advertising from Centro Universitário Belas Artes de São Paulo (2023 to 2026); his final project, Eurecar, got a perfect score. Languages: Portuguese and English (B2, Cultura Inglesa). He doesn't work with paid media or media planning.
+
+- Portfolio in English: https://othiagops.github.io/en/
+- Email: othiagops@gmail.com
+
+### Featured projects
+
+- [Eurecar](https://othiagops.github.io/en/projeto-eurecar): Our final college project, which got a perfect 10: a platform that recommends cars based on your routine, not on brand or model. (Creative direction · Brand · Product, All of 2026)
+- [Nova8é10](https://othiagops.github.io/en/projeto-nova8e10): Nova8's 10th anniversary campaign, which I came up with and followed from the first idea to wrap-up, throughout 2026. (Brand campaign · 10th anniversary, All of 2026)
+- [Mind The Sec 2026](https://othiagops.github.io/en/projeto-mind-the-sec-2026): My third Mind The Sec: more than 3,000 people at Nova8's booth and a rubber duck adoption campaign. (Event · Brand activation, September 2026)
+- [Channel Partner Event 2026](https://othiagops.github.io/en/projeto-evento-de-canais-2026): The second edition of our annual kick-off with vendors, resellers and partners, which I organized with the team during Nova8's 10th anniversary celebrations. (Corporate event · Channel marketing, March 2026)
+- [Cypher Wrld](https://othiagops.github.io/en/projeto-cypher-wrld): A hip-hop culture event built from scratch that I led in college: rap battles, dance, fashion and about 293 people, with a line out the door. (Cultural event · Production, June 6, 2024)
+- [IDNTY](https://othiagops.github.io/en/projeto-idnty): A streetwear brand and collection about identity and taking the lead in your own story, from the logo to the hoodie prints. (Streetwear brand and collection, 2024)
+- [Gina Organizer](https://othiagops.github.io/en/projeto-gina-organizer): From the first identity in 2022 to the rebrand in late 2023: I helped build the brand from scratch, from creating the Instagram account to 75k followers. (Visual identity · Social media · Rebranding, From February 2022 to late 2023)
+
+### More projects
+
+- [Checkmarx One motion](https://othiagops.github.io/en/projeto-motion-checkmarx-one): A 98-second 2D motion piece, generated with AI in Claude, that explains Checkmarx One by following the same security finding from code to fix. (AI-generated 2D motion · From code to fix, December 2026)
+- [Upwind motion](https://othiagops.github.io/en/projeto-motion-upwind): An 80-second 2D motion piece, generated with AI in Claude, to introduce Upwind, a vendor in Nova8's portfolio. (AI-generated 2D motion · Superintelligence in cybersecurity, December 2026)
+- [Nova8 design system](https://othiagops.github.io/en/projeto-design-system-nova8): A single source with the rules for Nova8's brand and website, and the starting point for every new piece. (Brand · Design system, November and December 2026)
+- [Home page carousel 2027](https://othiagops.github.io/en/projeto-carrossel-home-2027): A new carousel for the nova8.com.br home page in 2027, designed so nothing gets cut off from desktop to mobile. (Website · Slider Revolution, December 2026)
+- [Carousel: what Nova8 does](https://othiagops.github.io/en/projeto-carrossel-o-que-faz-a-nova8): Six cards that explain what a Value-Added Distributor does and where Nova8 fits in. (Social media · Carousel, December 2026)
+- [Season's Greetings 2026: Code Tree](https://othiagops.github.io/en/projeto-boas-festas-2026): A Christmas tree written in code that became a post, a motion piece and a Reels cover for Nova8's year-end. (Year-end campaign · AI motion, December 2026)
+- [Website mobile menu](https://othiagops.github.io/en/projeto-menu-mobile-nova8): A redesign proposal for the nova8.com.br mobile menu, with submenus for each solution in the portfolio. (Website · Mobile UI, December 2026)
+- [Infographics: AppSec remediation](https://othiagops.github.io/en/projeto-infograficos-appsec): Six infographics for a Nova8 blog article about smart vulnerability remediation in application security. (Content · Infographics, December 2026)
+- [Mind The Sec 2025](https://othiagops.github.io/en/projeto-mind-the-sec-2025): My second Mind The Sec, still as an intern: a game, a contest and a survey that became the Cibersegurança 2026 report. (Event · Brand experience, September 2025)
+- [Nova8 · Careers page](https://othiagops.github.io/en/projeto-nova8-trabalhe-conosco): A redesign of Nova8's Careers page, made in Figma to show the company's culture and values. (Page redesign · UI, 2025)
+- [Dengo Chocolates](https://othiagops.github.io/en/projeto-dengo-chocolates): A concept booth for Dengo, created mainly for the Point-of-Sale Merchandising class: how someone recognizes and experiences a brand inside a space. (Concept booth · Brand experience, August to November 2024)
+- [Mind The Sec 2024](https://othiagops.github.io/en/projeto-mind-the-sec-2024): My first Mind The Sec, as an intern: the Checkmarx strength hammer and Upwind's launch in Brazil. (Event · Brand activations, September 2024)
+- [Car posters](https://othiagops.github.io/en/projeto-posters-de-carros): A series of posters of cars I love, made to be framed or used as wallpapers. (Posters and wallpapers, 2023)
+- [Clube de Criação](https://othiagops.github.io/en/projeto-capsula-clube-de-criacao):  (Instagram carousel, 2023)
+- [Evotech](https://othiagops.github.io/en/projeto-evotech):  (Identity and packaging, 2023)
+- [Inspirations](https://othiagops.github.io/en/projeto-inspiracoes):  (Presentation · my first project in college, 2023)
+- [Dom Giolo](https://othiagops.github.io/en/projeto-dom-giolo):  (Redesign and pizza box, 2022)
+
+### Archive: UI studies and early work
+
+- [Porsche · Website redesign](https://othiagops.github.io/en/projeto-porsche):  (Website redesign)
+- [Disney+ · Redesign](https://othiagops.github.io/en/projeto-disney-plus):  (Website redesign)
+- [Tesla · Landing page](https://othiagops.github.io/en/projeto-tesla):  (Landing page)
+- [Progaming Megastore](https://othiagops.github.io/en/projeto-progaming-megastore):  (E-commerce redesign)
+- [Nike · Landing page](https://othiagops.github.io/en/projeto-nike):  (My first UI study)
+- [Socieats](https://othiagops.github.io/en/projeto-socieats):  (Identity and presentation, 2021)
