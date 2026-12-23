@@ -85,7 +85,7 @@ CV = {
      ("Idiomas", "Português nativo e inglês B2 (Cultura Inglesa, Extension 2), que uso no trabalho com fabricantes e parceiros de fora"),
      ("Ferramentas", "Figma, Canva, Illustrator, Photoshop, WordPress, Elementor e RD Station"),
      ("IA", "LLMs, agentes e automações com Claude, GPT e Gemini"),
-     ("Cursos", "Marketing com IA e Automação e Cresça On-line (Senac), Marketing Cultural (Belas Artes), SEO e GA4 para SEO (Semrush Academy), "
+     ("Cursos", "Marketing com IA e Automação e Cresça On-line (Senac), Marketing Cultural (Belas Artes), SEO com Base em Conteúdo, Curso Intensivo de SEO e GA4 para SEO (Semrush Academy), "
                 "Branding Essencial (Ana Couto), Mestre das Marcas (Pedro Panetto), Designer de Qualidade (DDQ Ensinos) e Oficina 5.0 de ferramentas Adobe (Escola SAGA)")],
   "rodape": "Todos os projetos, com fotos e vídeos: " + link("https://othiagops.github.io", "othiagops.github.io"),
  },
@@ -127,7 +127,7 @@ CV = {
      ("Languages", "Portuguese (native) and English B2 (Cultura Inglesa, Extension 2), which I use at work with international vendors and partners"),
      ("Tools", "Figma, Canva, Illustrator, Photoshop, WordPress, Elementor and RD Station"),
      ("AI", "LLMs, agents and automations with Claude, GPT and Gemini"),
-     ("Courses", "AI Marketing and Automation and Cresça On-line (Senac), Cultural Marketing (Belas Artes), SEO and GA4 for SEO (Semrush Academy), "
+     ("Courses", "AI Marketing and Automation and Cresça On-line (Senac), Cultural Marketing (Belas Artes), Content-Based SEO, SEO Crash Course and GA4 for SEO (Semrush Academy), "
                  "Branding Essencial (Ana Couto), Mestre das Marcas (Pedro Panetto), Designer de Qualidade (DDQ Ensinos) and Oficina 5.0, an Adobe tools workshop (Escola SAGA)")],
   "rodape": "Every project, with photos and videos: " + link("https://othiagops.github.io/en/", "othiagops.github.io/en"),
  },
