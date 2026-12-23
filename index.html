@@ -1,848 +1,680 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thiago Silva · Portfólio</title>
-<meta name="claude:search" content="Site de portfólio pessoal de um profissional de social media, marketing e design. A pessoa navega pelos serviços, vê projetos em destaque num trilho lateral, filtra todos os trabalhos por área e abre a página de cada projeto. Visual escuro, preto com brilho azul, tipografia Kanit e Inter.">
-<meta name="description" content="Portfólio de Thiago Silva (othiagops): social media, marketing e design. Identidade visual, UI/UX, conteúdo e direção de arte.">
-<meta property="og:title" content="Thiago Silva · Portfólio">
-<meta property="og:description" content="Social media, marketing e design que transformam ideias em comunicação simples, visual e que gera negócio.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="img/posters.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thiago Silva · othiagops · Social media, marketing e design</title>
+<meta name="description" content="Portfólio de Thiago Silva (othiagops): social media, marketing, direção de arte, identidade visual e UI design. São Paulo.">
 <meta name="theme-color" content="#000000">
+<meta name="claude:search" content="portfólio othiagops Thiago Silva social media marketing design">
+<meta property="og:title" content="Thiago Silva · othiagops">
+<meta property="og:description" content="Social media, marketing e design. Veja meus trabalhos e fale comigo.">
+<meta property="og:image" content="img/p/eurecar-tcc-24.jpg">
 <link rel="icon" href="img/othiagops-simbolo-azul.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Kanit-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Kanit";src:url(fonts/Kanit-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Kanit";src:url(fonts/Kanit-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/Inter-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-
-:root{color-scheme:dark;
-  --azul:#0051ba; --azul-hover:#003e8e; --preto:#000; --branco:#fff;
-  --superficie:#191919; --texto-suave:#b3b3b3; --fio:#8c8c8c; --fio-leve:rgba(255,255,255,.16);
-  --titulo:"Kanit",system-ui,sans-serif; --corpo:"Inter",system-ui,sans-serif;
-  --raio:10px; --margem:clamp(20px,5vw,72px); --max:1440px;
-  --ease:cubic-bezier(.2,.7,.2,1);
+:root{
+  --azul:#0051ba;--azul-claro:#2f7bff;--hover:#003e8e;--preto:#000;--sup:#111;--sup2:#191919;
+  --branco:#fff;--suave:#b3b3b3;--fio:rgba(255,255,255,.14);
+  --pad:clamp(20px,4.2vw,64px);--max:1480px;
+  --ease:cubic-bezier(.22,1,.36,1);--ease2:cubic-bezier(.76,0,.24,1);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--preto);color:var(--branco);font-family:var(--corpo);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body.travado{overflow:hidden}
-img{display:block;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:#000}
+html.travado{overflow:hidden}
+body{margin:0;background:#000;color:#fff;font:400 16px/1.6 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--branco);outline-offset:2px}
-.envoltorio{max-width:var(--max);margin:0 auto;padding:0 var(--margem)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--azul);color:#fff}
+:focus-visible{outline:2px solid var(--azul-claro);outline-offset:3px}
+.ico{width:1.15em;height:1.15em;fill:currentColor;flex:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.kanit{font-family:"Kanit",sans-serif}
+.azul{color:var(--azul-claro)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- Botões e pílulas ---------- */
-.botao{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--raio);font-family:var(--titulo);font-weight:500;font-size:16px;transition:background .25s,color .25s,transform .25s var(--ease)}
-.botao svg{width:18px;height:18px;transition:transform .3s var(--ease)}
-.botao:hover svg{transform:translate(2px,-2px)}
-.botao-principal{background:var(--azul);color:var(--branco)}
-.botao-principal:hover{background:var(--azul-hover)}
-.botao-inverso{background:var(--branco);color:var(--preto)}
-.botao-inverso:hover{background:#e6e6e6}
-.botao-fio{border:1px solid var(--fio);color:var(--branco)}
-.botao-fio:hover{border-color:var(--branco)}
-.pilula{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:var(--raio);border:1px solid var(--fio-leve);font-family:var(--titulo);font-weight:500;font-size:14px;color:var(--texto-suave);transition:all .25s}
-.pilula:hover{color:var(--branco);border-color:var(--fio)}
-.pilula[aria-pressed="true"]{background:var(--branco);color:var(--preto);border-color:var(--branco)}
-.pilula .n{font-family:var(--corpo);font-size:14px;opacity:.7}
+/* ---------- Entrada ---------- */
+.entrada{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:clip-path 1s var(--ease2);clip-path:inset(0 0 0 0)}
+.entrada.sai{clip-path:inset(0 0 100% 0)}
+.entrada-in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.entrada-simbolo{width:120px;height:auto;clip-path:inset(0 100% 0 0);animation:simbolo 1.1s var(--ease) .15s forwards}
+@keyframes simbolo{to{clip-path:inset(0 0 0 0)}}
+.entrada-nome{overflow:hidden;font:700 clamp(28px,5vw,44px)/1 "Kanit";letter-spacing:-.01em}
+.entrada-nome span{display:block;transform:translateY(110%);animation:sobe .9s var(--ease) .45s forwards}
+@keyframes sobe{to{transform:none}}
+.entrada-barra{width:160px;height:2px;background:var(--fio);position:relative;overflow:hidden}
+.entrada-barra i{position:absolute;inset:0;background:var(--azul-claro);transform-origin:left;transform:scaleX(0)}
+.entrada-num{font:500 14px/1 "Kanit";color:var(--suave);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+html.sem-entrada .entrada{display:none}
 
 /* ---------- Topo ---------- */
-.topo{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.topo.rolou{background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--fio-leve)}
-.topo .envoltorio{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
-.topo .logo img{height:22px;width:auto}
-.topo nav{display:flex;align-items:center;gap:6px}
-.topo nav a.link{padding:8px 14px;font-family:var(--titulo);font-weight:500;font-size:15px;color:var(--texto-suave);border-radius:var(--raio);transition:color .2s}
-.topo nav a.link:hover{color:var(--branco)}
-.topo .botao{height:42px;padding:0 18px;font-size:15px;margin-left:8px}
+.topo{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,backdrop-filter .4s,transform .5s var(--ease)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.topo.solido{background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.topo.escondido{transform:translateY(-100%)}
+.marca img{height:22px;width:auto}
+.menu{display:flex;align-items:center;gap:30px;font-size:15px}
+.menu a.lnk{color:var(--suave);transition:color .25s;position:relative}
+.menu a.lnk:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px;transition:background .25s,color .25s,transform .25s,border-color .25s;white-space:nowrap}
+.btn-azul{background:var(--azul);color:#fff}
+.btn-azul:hover{background:var(--hover)}
+.btn-linha{border:1px solid var(--fio);color:#fff}
+.btn-linha:hover{border-color:#fff}
+.btn-branco{background:#fff;color:#000}
+.btn-branco:hover{background:var(--azul);color:#fff}
+.btn-p{height:40px;padding:0 16px;font-size:14px}
+@media (max-width:760px){.menu a.lnk{display:none}.topo .wrap{height:64px}.marca img{height:19px}}
 
 /* ---------- Abertura ---------- */
-.abertura{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 72px;overflow:hidden;isolation:isolate}
-.abertura::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(70% 120% at 112% 50%,#0051baff 0%,#0051bae7 26%,#0051ba80 44%,#0051ba18 62%,#0051ba00 80%);
-  animation:respira 9s ease-in-out infinite alternate}
-@keyframes respira{from{opacity:.85;transform:translateX(2%)}to{opacity:1;transform:translateX(0)}}
-.abertura .envoltorio{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center;width:100%}
-.olho{display:flex;align-items:center;gap:12px;font-family:var(--titulo);font-weight:500;font-size:15px;color:var(--texto-suave);margin-bottom:28px}
-.olho img{height:14px;width:auto}
-.nome{font-family:var(--titulo);font-weight:700;font-size:clamp(64px,11vw,184px);line-height:.88;letter-spacing:-.02em}
-.nome span{display:block}
-.frase{max-width:520px;margin-top:28px;font-size:clamp(17px,1.5vw,20px);color:var(--texto-suave)}
-.frase strong{color:var(--branco);font-weight:500}
-.especialidades{margin-top:22px;font-family:var(--titulo);font-weight:500;font-size:15px;color:var(--branco);letter-spacing:.01em}
-.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.abertura{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(36px,6vh,64px);overflow:hidden}
+.brilho{position:absolute;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.55;background:radial-gradient(circle,var(--azul) 0%,transparent 65%)}
+.abertura .brilho{width:70vw;height:70vw;right:-22vw;top:-24vw}
+.olho{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--suave);letter-spacing:.02em;margin:0 0 clamp(18px,3vh,32px)}
+.olho img{width:34px;height:auto}
+.titulo-gigante{font:700 clamp(54px,11.2vw,184px)/.9 "Kanit";letter-spacing:-.035em;margin:0;text-transform:none}
+.linha{display:block;overflow:hidden;padding-bottom:.04em}
+.linha>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.pronto .linha>span{transform:none}
+.linha:nth-child(2)>span{transition-delay:.08s}.linha:nth-child(3)>span{transition-delay:.16s}
+.abertura-base{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-top:clamp(28px,5vh,56px);padding-top:28px;border-top:1px solid var(--fio)}
+.oi{display:flex;gap:16px;align-items:flex-start;max-width:560px;margin:0;font-size:clamp(16px,1.35vw,19px);color:#e6e6e6}
+.oi img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;border:1px solid var(--fio)}
+.oi b{color:#fff;font-weight:600}
+.atalhos{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--fio);font-size:14px;color:#ddd;transition:border-color .25s,background .25s,color .25s}
+.chip:hover{border-color:var(--azul-claro);color:#fff;background:rgba(0,81,186,.14)}
+.chip .ico{width:18px;height:18px}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.pronto .fade{opacity:1;transform:none}
+.pronto .fade.d1{transition-delay:.35s}.pronto .fade.d2{transition-delay:.45s}.pronto .fade.d3{transition-delay:.55s}
+@media (max-width:860px){.abertura-base{grid-template-columns:1fr;gap:24px}.atalhos{justify-content:flex-start}}
 
-/* vitrine que troca de projeto */
-.vitrine{position:relative;display:block;aspect-ratio:16/10;background:#0a0a0a;overflow:hidden;cursor:pointer}
-.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--ease),transform 3.6s linear}
-.vitrine img.ativa{opacity:1;transform:scale(1)}
-.vitrine::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.85))}
-.vitrine-legenda{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
-.vitrine-legenda .t{font-family:var(--titulo);font-weight:500;font-size:18px;line-height:1.2}
-.vitrine-legenda .c{font-size:14px;color:var(--texto-suave)}
-.vitrine-legenda .k{font-family:var(--titulo);font-weight:500;font-size:14px;color:var(--texto-suave);white-space:nowrap}
-.vitrine-barra{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:3;background:rgba(255,255,255,.12)}
-.vitrine-barra i{display:block;height:100%;width:0;background:var(--branco)}
-.vitrine-barra i.anda{animation:enche 3.6s linear forwards}
-@keyframes enche{to{width:100%}}
-.rolar{position:absolute;left:var(--margem);bottom:28px;font-size:14px;color:var(--texto-suave);display:flex;align-items:center;gap:10px}
-.rolar i{display:block;width:1px;height:28px;background:var(--fio);position:relative;overflow:hidden}
-.rolar i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--branco);animation:desce 1.8s var(--ease) infinite}
-@keyframes desce{to{top:100%}}
+/* ---------- Faixa ---------- */
+.faixa{border-top:1px solid var(--fio);border-bottom:1px solid var(--fio);overflow:hidden;padding:22px 0;white-space:nowrap}
+.faixa-trilho{display:inline-flex;animation:corre 34s linear infinite}
+.faixa span{display:inline-flex;align-items:center;gap:36px;padding-right:36px;font:500 clamp(22px,2.6vw,36px)/1 "Kanit";color:#fff}
+.faixa span img{width:44px;height:auto;opacity:.9}
+@keyframes corre{to{transform:translateX(-50%)}}
 
-/* ---------- Faixa de números ---------- */
-.numeros{border-top:1px solid var(--fio-leve);border-bottom:1px solid var(--fio-leve)}
-.numeros .envoltorio{display:grid;grid-template-columns:repeat(4,1fr)}
-.numero{padding:28px 0 28px 24px;border-left:1px solid var(--fio-leve)}
-.numero:first-child{border-left:0;padding-left:0}
-.numero b{display:block;font-family:var(--titulo);font-weight:700;font-size:clamp(32px,3.6vw,48px);line-height:1}
-.numero span{display:block;margin-top:8px;font-size:14px;color:var(--texto-suave)}
+/* ---------- Secoes ---------- */
+section{position:relative}
+.secao{padding:clamp(90px,13vh,160px) 0}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(44px,7vh,84px)}
+.cab h2{font:700 clamp(40px,6.4vw,96px)/.95 "Kanit";letter-spacing:-.03em;margin:0}
+.cab .num{font:500 15px/1 "Kanit";color:var(--azul-claro);letter-spacing:.06em;display:block;margin-bottom:16px}
+.cab p{max-width:380px;color:var(--suave);margin:0}
+@media (max-width:760px){.cab{flex-direction:column;align-items:flex-start}}
 
-/* ---------- Seções ---------- */
-.secao{padding:clamp(88px,11vw,150px) 0 0}
-.cabeca{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:20px 28px;margin-bottom:clamp(36px,5vw,60px)}
-.capitulo{font-family:var(--titulo);font-weight:700;font-size:clamp(64px,8vw,120px);line-height:.8;color:var(--azul)}
-.cabeca h2{font-family:var(--titulo);font-weight:700;font-size:clamp(34px,4.4vw,64px);line-height:1}
-.cabeca p{max-width:360px;font-size:15px;color:var(--texto-suave);text-align:left}
+/* revelar */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.visto{opacity:1;transform:none}
+.mascara{overflow:hidden;clip-path:inset(12% 0 0 0);transition:clip-path 1.3s var(--ease)}
+.mascara img,.mascara video{transform:scale(1.14);transition:transform 1.6s var(--ease)}
+.mascara.visto{clip-path:inset(0 0 0 0)}
+.mascara.visto img,.mascara.visto video{transform:scale(1)}
 
-/* serviços em linhas */
-.servicos{list-style:none;border-top:1px solid var(--fio-leve)}
-.servico{border-bottom:1px solid var(--fio-leve)}
-.servico button{position:relative;width:100%;display:grid;grid-template-columns:60px 1.1fr 1.4fr auto 28px;align-items:center;gap:24px;padding:26px 0;text-align:left;overflow:hidden;isolation:isolate}
-.servico button::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s var(--ease);
-  background:radial-gradient(40% 180% at 0% 50%,#0051ba99 0%,#0051ba3a 45%,#0051ba00 75%)}
-.servico button:hover::before,.servico button:focus-visible::before{opacity:1}
-.servico .i{font-family:var(--titulo);font-weight:500;font-size:15px;color:var(--texto-suave)}
-.servico .t{font-family:var(--titulo);font-weight:700;font-size:clamp(24px,2.6vw,36px);line-height:1.1;transition:transform .45s var(--ease)}
-.servico button:hover .t{transform:translateX(10px)}
-.servico .d{font-size:15px;color:var(--texto-suave)}
-.servico .q{font-family:var(--titulo);font-weight:500;font-size:14px;color:var(--texto-suave);white-space:nowrap}
-.servico svg{width:22px;height:22px;transition:transform .35s var(--ease)}
-.servico button:hover svg{transform:translate(3px,-3px)}
-
-/* destaques em trilho */
-.trilho-envoltorio{position:relative}
-.trilho{--lado:max(var(--margem),calc((100vw - var(--max))/2 + var(--margem)));display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,620px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--lado) 8px;scrollbar-width:none;scroll-padding:0 var(--lado)}
-.trilho::-webkit-scrollbar{display:none}
-.destaque{scroll-snap-align:start;display:block;cursor:pointer}
-.destaque .foto{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a0a0a}
-.destaque img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .6s}
-.destaque:hover img{transform:scale(1.045)}
-.destaque .num{flex:none;font-family:var(--titulo);font-weight:700;font-size:40px;line-height:.9;color:var(--azul);margin-right:4px}
-.destaque .meta>div{flex:1}
-.destaque .meta{display:flex;justify-content:space-between;gap:16px;padding-top:16px}
-.destaque h3{font-family:var(--titulo);font-weight:500;font-size:22px;line-height:1.2}
-.destaque .tipo{font-size:14px;color:var(--texto-suave);margin-top:4px}
-.destaque .ir{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--raio);border:1px solid var(--fio-leve);transition:all .3s}
-.destaque:hover .ir{background:var(--azul);border-color:var(--azul)}
-.destaque .ir svg{width:18px;height:18px}
-.trilho-controles{display:flex;gap:8px}
-.seta{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--raio);border:1px solid var(--fio);transition:all .25s}
-.seta:hover{background:var(--branco);color:var(--preto);border-color:var(--branco)}
-.seta:disabled{opacity:.3;pointer-events:none}
-.seta svg{width:20px;height:20px}
-
-/* índice */
-.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 20px}
-.cartao{display:block;cursor:pointer}
-.cartao .foto{aspect-ratio:16/10;overflow:hidden;background:#0a0a0a}
-.cartao img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.cartao:hover img{transform:scale(1.05)}
-.cartao h3{margin-top:14px;font-family:var(--titulo);font-weight:500;font-size:19px;line-height:1.25}
-.cartao .tipo{margin-top:4px;font-size:14px;color:var(--texto-suave)}
-.cartao.some{display:none}
-.vazio{color:var(--texto-suave)}
-
-/* sobre */
-.sobre-grade{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
-.sobre-lead{font-family:var(--titulo);font-weight:500;font-size:clamp(24px,2.6vw,36px);line-height:1.25}
-.sobre-texto p{color:var(--texto-suave);font-size:17px}
-.sobre-texto p+p{margin-top:16px}
-.fatos{margin-top:32px;border-top:1px solid var(--fio-leve)}
-.fato{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--fio-leve);font-size:15px}
-.fato dt{color:var(--texto-suave)}
-.padrao{margin-top:40px;height:120px;background-image:url(img/othiagops-simbolo-azul.svg);background-size:56px auto;background-repeat:repeat;opacity:.55;filter:brightness(0) invert(1);-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 90%);mask-image:linear-gradient(90deg,#000 0%,transparent 90%)}
-
-/* contato */
-.contato{position:relative;margin-top:clamp(88px,11vw,150px);padding:clamp(96px,12vw,170px) 0;overflow:hidden;isolation:isolate}
-.contato::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 150% at 100% 125%,#0051baff 0%,#0051bae6 25%,#0051ba80 45%,#0051ba19 65%,#0051ba00 80%)}
-.contato h2{font-family:var(--titulo);font-weight:700;font-size:clamp(48px,8vw,128px);line-height:.92;max-width:11ch}
-.contato p{max-width:460px;margin-top:24px;font-size:18px;color:var(--texto-suave)}
-.contato .acoes{margin-top:40px}
-
-.rodape{border-top:1px solid var(--fio-leve)}
-.rodape .envoltorio{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;padding-bottom:28px;font-size:14px;color:var(--texto-suave)}
-.rodape img{height:18px;width:auto}
-.rodape a:hover{color:var(--branco)}
-
-/* ---------- Página do projeto ---------- */
-.projeto{position:fixed;inset:0;z-index:60;background:var(--preto);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(24px);transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s .45s;overscroll-behavior:contain}
-.projeto.aberto{visibility:visible;opacity:1;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.projeto-topo{position:sticky;top:0;z-index:2;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--fio-leve)}
-.projeto-topo .envoltorio{display:flex;justify-content:space-between;align-items:center;height:68px;gap:16px}
-.voltar{display:inline-flex;align-items:center;gap:8px;font-family:var(--titulo);font-weight:500;font-size:15px;color:var(--texto-suave)}
-.voltar:hover{color:var(--branco)}
-.voltar svg{width:18px;height:18px}
-.projeto-cabeca{position:relative;padding:clamp(48px,7vw,96px) 0 clamp(32px,4vw,56px);isolation:isolate}
-.projeto-cabeca::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 120% at 108% -20%,#0051badb 0%,#0051baa2 30%,#0051ba40 55%,#0051ba00 80%)}
-.projeto-cabeca .tipo{font-family:var(--titulo);font-weight:500;font-size:15px;color:var(--texto-suave)}
-.projeto-cabeca h1{margin-top:12px;font-family:var(--titulo);font-weight:700;font-size:clamp(38px,6vw,88px);line-height:.98;max-width:16ch}
-.projeto-capa{aspect-ratio:16/9;overflow:hidden;background:#0a0a0a}
-.projeto-capa img{width:100%;height:100%;object-fit:cover}
-.projeto-corpo{display:grid;grid-template-columns:320px 1fr;gap:clamp(32px,6vw,96px);padding:clamp(40px,6vw,80px) 0}
-.ficha{border-top:1px solid var(--fio-leve);align-self:start;position:sticky;top:100px}
-.ficha div{padding:14px 0;border-bottom:1px solid var(--fio-leve)}
-.ficha dt{font-size:14px;color:var(--texto-suave)}
-.ficha dd{margin-top:2px;font-family:var(--titulo);font-weight:500;font-size:17px}
-.ficha .botao{margin-top:20px}
-.texto-projeto p{font-size:18px;color:#e6e6e6;max-width:68ch}
-.texto-projeto p+p,.texto-projeto p+ul,.texto-projeto ul+p{margin-top:18px}
-.texto-projeto h3{margin-top:36px;font-family:var(--titulo);font-weight:500;font-size:20px}
-.texto-projeto ul{list-style:none;margin-top:14px;border-top:1px solid var(--fio-leve);max-width:68ch}
-.texto-projeto li{padding:12px 0 12px 28px;border-bottom:1px solid var(--fio-leve);position:relative;font-size:16px;color:#e6e6e6}
-.texto-projeto li::before{content:"";position:absolute;left:0;top:21px;width:12px;height:2px;background:var(--azul)}
-.galeria{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:clamp(40px,6vw,80px)}
-.galeria img{width:100%;height:auto;background:#0a0a0a}
-.galeria img.larga{grid-column:1/-1}
-.proximos{border-top:1px solid var(--fio-leve);display:grid;grid-template-columns:1fr 1fr}
-.proximos a{display:block;padding:36px 0;transition:color .2s}
-.proximos a+a{text-align:right;border-left:1px solid var(--fio-leve);padding-left:24px}
-.proximos small{display:block;font-size:14px;color:var(--texto-suave)}
-.proximos strong{display:block;margin-top:6px;font-family:var(--titulo);font-weight:500;font-size:clamp(20px,2.2vw,28px);line-height:1.2}
-.proximos a:hover strong{color:var(--texto-suave)}
-
-/* ---------- Revelar ao rolar ---------- */
-.revela{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.revela.visivel{opacity:1;transform:none}
-
-/* ---------- Responsivo ---------- */
-@media (max-width:1080px){
-  .abertura .envoltorio{grid-template-columns:1fr}
-  .vitrine{max-width:720px}
-  .grade{grid-template-columns:repeat(2,1fr)}
-  .servico button{grid-template-columns:44px 1fr auto 24px}
-  .servico .d{display:none}
-  .projeto-corpo{grid-template-columns:1fr}
-  .ficha{position:static}
+/* ---------- Destaques ---------- */
+.obras{display:flex;flex-direction:column;gap:clamp(90px,14vh,170px)}
+.obra{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,3vw,48px);align-items:end;cursor:pointer}
+.obra-midia{grid-column:1/9;position:relative;aspect-ratio:16/10;background:var(--sup);overflow:hidden}
+.obra:nth-child(even) .obra-midia{grid-column:5/13;order:2}
+.obra:nth-child(even) .obra-info{grid-column:1/5;order:1}
+.obra-midia img,.obra-midia video{width:100%;height:100%;object-fit:cover}
+.obra-midia .moldura{position:absolute;inset:0;transition:transform 1.2s var(--ease)}
+.obra:hover .obra-midia .moldura{transform:scale(1.035)}
+.obra-info{grid-column:9/13;padding-bottom:6px}
+.obra-n{font:500 15px/1 "Kanit";color:var(--azul-claro);letter-spacing:.06em}
+.obra-t{font:700 clamp(36px,4.2vw,68px)/.95 "Kanit";letter-spacing:-.03em;margin:14px 0 14px}
+.obra-meta{font-size:14px;color:var(--suave);margin:0 0 18px}
+.obra-resumo{margin:0 0 24px;color:#e6e6e6;max-width:420px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:6px 12px;border:1px solid var(--fio);border-radius:10px;color:#cfcfcf}
+.ver{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;border-bottom:1px solid var(--fio);padding-bottom:6px;transition:border-color .25s,gap .3s var(--ease)}
+.obra:hover .ver,.ver:hover{border-color:var(--azul-claro);gap:16px}
+.selo-video{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;font-size:13px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);padding:8px 12px;border-radius:10px}
+.selo-video i{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 4px rgba(255,59,59,.25)}
+@media (max-width:900px){
+  .obra,.obra:nth-child(even){grid-template-columns:1fr}
+  .obra .obra-midia,.obra:nth-child(even) .obra-midia,.obra .obra-info,.obra:nth-child(even) .obra-info{grid-column:1/-1;order:0}
+  .obra-midia{aspect-ratio:4/3}
 }
-@media (max-width:760px){
-  .topo nav a.link{display:none}
-  .topo .envoltorio{height:64px}
-  .abertura{padding-top:104px;min-height:auto}
-  .abertura::before{background:radial-gradient(120% 70% at 110% 0%,#0051baff 0%,#0051bad0 25%,#0051ba70 45%,#0051ba14 65%,#0051ba00 80%)}
-  .rolar{display:none}
-  .numeros .envoltorio{grid-template-columns:1fr 1fr}
-  .numero{padding:22px 0 22px 18px}
-  .numero:nth-child(3){border-left:0;padding-left:0}
-  .numero:nth-child(n+3){border-top:1px solid var(--fio-leve)}
-  .cabeca{grid-template-columns:1fr;gap:12px}
-  .cabeca .trilho-controles{display:none}
-  .grade{grid-template-columns:1fr;gap:32px}
-  .servico button{grid-template-columns:1fr auto 22px;gap:14px;padding:22px 0}
-  .servico .i{display:none}
-  .sobre-grade{grid-template-columns:1fr}
-  .fato{grid-template-columns:110px 1fr}
-  .galeria{grid-template-columns:1fr}
-  .proximos{grid-template-columns:1fr}
-  .proximos a+a{text-align:left;border-left:0;border-top:1px solid var(--fio-leve);padding-left:0}
-  .destaque .num{font-size:32px}
-}
+
+/* ---------- Mais projetos ---------- */
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,3vw,48px) clamp(20px,2.4vw,40px)}
+.card{cursor:pointer;display:block}
+.card-midia{aspect-ratio:4/3;background:var(--sup);overflow:hidden;position:relative}
+.card-midia img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.card:hover .card-midia img{transform:scale(1.05)}
+.card-rodape{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
+.card h3{font:700 clamp(22px,2vw,30px)/1.1 "Kanit";margin:0;letter-spacing:-.015em}
+.card p{margin:4px 0 0;font-size:14px;color:var(--suave)}
+.card .ico{width:22px;height:22px;color:var(--suave);transition:transform .4s var(--ease),color .25s}
+.card:hover .ico{transform:rotate(45deg);color:#fff}
+@media (max-width:680px){.grade{grid-template-columns:1fr}}
+
+/* ---------- Arquivo ---------- */
+.arquivo{list-style:none;margin:0;padding:0;border-top:1px solid var(--fio)}
+.arquivo li{border-bottom:1px solid var(--fio)}
+.arquivo a{display:grid;grid-template-columns:90px 1.4fr 1fr 28px;align-items:center;gap:20px;padding:26px 4px;transition:padding .45s var(--ease),color .25s;color:#d9d9d9}
+.arquivo a:hover{padding-left:18px;color:#fff}
+.arquivo .ano{font:500 15px "Kanit";color:var(--suave)}
+.arquivo .nome{font:700 clamp(22px,2.4vw,34px)/1.1 "Kanit";letter-spacing:-.015em;color:#fff}
+.arquivo .tipo{font-size:14px;color:var(--suave)}
+.arquivo .ico{width:22px;height:22px;transition:transform .4s var(--ease)}
+.arquivo a:hover .ico{transform:rotate(45deg)}
+.espiar{position:fixed;left:0;top:0;width:340px;aspect-ratio:16/10;pointer-events:none;z-index:30;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .3s,transform .4s var(--ease);background:var(--sup)}
+.espiar.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.espiar img{width:100%;height:100%;object-fit:cover;object-position:top}
+@media (max-width:760px){.arquivo a{grid-template-columns:1fr 24px;gap:4px 12px}.arquivo .ano{grid-row:1;grid-column:1}.arquivo .nome{grid-column:1}.arquivo .tipo{grid-column:1}.arquivo .ico{grid-row:1/4;grid-column:2}}
+@media (hover:none){.espiar{display:none}}
+
+/* ---------- Sobre ---------- */
+.sobre{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,6vw,110px);align-items:start}
+.retrato{position:relative;position:sticky;top:110px}
+.retrato .brilho{width:120%;height:90%;left:-10%;top:10%;opacity:.7}
+.retrato-foto{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sup)}
+.retrato-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.retrato-leg{position:relative;display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:var(--suave)}
+.sobre h2{font:700 clamp(40px,5.6vw,84px)/.95 "Kanit";letter-spacing:-.03em;margin:0 0 30px}
+.sobre .grande{font-size:clamp(19px,1.7vw,24px);line-height:1.5;color:#f0f0f0;margin:0 0 24px;max-width:680px}
+.sobre .txt{color:var(--suave);max-width:640px;margin:0 0 16px}
+.faco{list-style:none;padding:0;margin:48px 0 0;border-top:1px solid var(--fio)}
+.faco li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:22px 0;border-bottom:1px solid var(--fio)}
+.faco .n{font:500 14px "Kanit";color:var(--azul-claro);padding-top:4px}
+.faco h3{font:700 22px/1.2 "Kanit";margin:0 0 4px}
+.faco p{margin:0;color:var(--suave);font-size:15px}
+.ficha{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.ficha dt{font-size:13px;color:var(--suave);margin-bottom:6px}
+.ficha dd{margin:0;font-size:15px}
+@media (max-width:900px){.sobre{grid-template-columns:1fr}.retrato{position:relative;top:0;max-width:440px}.ficha{grid-template-columns:1fr 1fr}}
+
+/* ---------- Contato ---------- */
+.contato{padding:clamp(100px,16vh,190px) 0 48px;overflow:hidden}
+.contato .brilho{width:80vw;height:80vw;left:-30vw;bottom:-50vw}
+.contato h2{font:700 clamp(52px,10vw,168px)/.9 "Kanit";letter-spacing:-.035em;margin:0 0 clamp(36px,6vh,64px)}
+.contato-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:clamp(60px,10vh,110px)}
+.contato .btn-email{height:64px;padding:0 28px;font-size:clamp(16px,1.6vw,20px);border-radius:10px}
+.copiar{height:64px}
+.redes{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--fio)}
+.redes a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:28px 20px 28px 0;border-bottom:1px solid var(--fio);transition:color .25s,padding .45s var(--ease)}
+.redes a+a{padding-left:20px;border-left:1px solid var(--fio)}
+.redes a:hover{color:var(--azul-claro)}
+.redes .ico{width:28px;height:28px}
+.redes b{display:block;font:700 20px/1.2 "Kanit"}
+.redes small{color:var(--suave);font-size:13px}
+.redes .seta{width:20px;height:20px;transition:transform .4s var(--ease)}
+.redes a:hover .seta{transform:rotate(45deg)}
+.rede-esq{display:flex;align-items:center;gap:14px}
+.rodape{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:40px;font-size:13px;color:var(--suave)}
+@media (max-width:900px){.redes{grid-template-columns:1fr 1fr}.redes a:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:520px){.redes{grid-template-columns:1fr}.redes a,.redes a+a{padding-left:0;border-left:0}}
+
+/* ---------- Pagina do projeto ---------- */
+.projeto{position:fixed;inset:0;z-index:60;background:#000;overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .9s var(--ease2),visibility 0s .9s}
+.projeto.aberto{transform:none;visibility:visible;transition:transform .9s var(--ease2),visibility 0s}
+.p-topo{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--fio)}
+.p-topo .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.p-voltar{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.p-voltar .ico{width:22px;height:22px;transition:transform .35s var(--ease)}
+.p-voltar:hover .ico{transform:translateX(-4px)}
+.p-topo img{height:18px;width:auto}
+.p-cab{padding:clamp(56px,10vh,110px) 0 clamp(36px,6vh,60px)}
+.p-tipo{font:500 15px "Kanit";color:var(--azul-claro);letter-spacing:.04em;margin:0 0 18px}
+.p-titulo{font:700 clamp(50px,9vw,150px)/.9 "Kanit";letter-spacing:-.035em;margin:0}
+.p-ficha{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(40px,6vh,64px);padding-top:26px;border-top:1px solid var(--fio)}
+.p-ficha dt{font-size:13px;color:var(--suave);margin-bottom:6px}
+.p-ficha dd{margin:0;font-size:15px;line-height:1.5}
+.p-capa{background:var(--sup)}
+.p-capa img,.p-capa video{width:100%;height:auto}
+.p-corpo{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,5vw,90px);padding:clamp(60px,10vh,120px) 0}
+.p-corpo h2{font:500 15px "Kanit";color:var(--suave);letter-spacing:.04em;margin:6px 0 0}
+.p-texto{max-width:760px}
+.p-texto p{font-size:clamp(17px,1.45vw,20px);line-height:1.65;color:#ececec;margin:0 0 20px}
+.p-texto p.lead{font-size:clamp(21px,2vw,28px);line-height:1.45;color:#fff}
+.p-texto h3{font:700 22px/1.2 "Kanit";margin:36px 0 12px}
+.p-texto ul{margin:0 0 20px;padding:0;list-style:none}
+.p-texto li{position:relative;padding:10px 0 10px 26px;border-bottom:1px solid var(--fio);color:#e2e2e2}
+.p-texto li::before{content:"";position:absolute;left:0;top:20px;width:10px;height:2px;background:var(--azul-claro)}
+.p-link{margin-top:20px}
+.galeria{display:flex;flex-direction:column;gap:clamp(16px,2vw,28px);padding-bottom:clamp(60px,10vh,120px)}
+.g-linha{display:grid;gap:clamp(16px,2vw,28px)}
+.g-linha.c2{grid-template-columns:1fr 1fr}
+.g-linha.c3{grid-template-columns:repeat(3,1fr)}
+.g-item{background:var(--sup);overflow:hidden}
+.g-item img,.g-item video{width:100%;height:auto}
+.g-sub{font:700 clamp(28px,3.4vw,48px)/1 "Kanit";letter-spacing:-.02em;margin:clamp(40px,7vh,80px) 0 4px}
+.g-sub+p{color:var(--suave);margin:0 0 8px;max-width:620px}
+.rolagem{position:relative;background:var(--sup2);padding:clamp(16px,3vw,48px);}
+.rolagem-tela{max-width:1040px;margin:0 auto;height:min(78vh,860px);overflow-y:auto;border:1px solid var(--fio);background:#fff;scrollbar-width:thin}
+.rolagem-tela img{width:100%;height:auto}
+.rolagem-barra{max-width:1040px;margin:0 auto;display:flex;gap:7px;padding:12px 14px;background:#222;border:1px solid var(--fio);border-bottom:0}
+.rolagem-barra i{width:10px;height:10px;border-radius:50%;background:#444}
+.rolagem small{display:block;text-align:center;color:var(--suave);font-size:13px;margin-top:14px}
+.proximo{display:block;border-top:1px solid var(--fio);padding:clamp(50px,9vh,100px) 0 clamp(60px,10vh,110px);cursor:pointer}
+.proximo small{color:var(--suave);font-size:14px}
+.proximo b{display:flex;align-items:center;gap:20px;font:700 clamp(44px,7.5vw,120px)/.95 "Kanit";letter-spacing:-.035em;margin-top:14px;transition:color .3s}
+.proximo b .ico{width:.6em;height:.6em;transition:transform .5s var(--ease)}
+.proximo:hover b{color:var(--azul-claro)}
+.proximo:hover b .ico{transform:translateX(12px) rotate(-45deg)}
+@media (max-width:860px){.p-ficha{grid-template-columns:1fr 1fr}.p-corpo{grid-template-columns:1fr}.g-linha.c3{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.g-linha.c2{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .revela{opacity:1;transform:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv,.fade{opacity:1;transform:none}.mascara{clip-path:none}.linha>span{transform:none}
 }
 </style>
+<script>
+(function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(r||sessionStorage.getItem('othiagops-entrou')||/^#projeto-/.test(location.hash))document.documentElement.classList.add('sem-entrada');})();
+</script>
 </head>
 <body>
+<div class="entrada" id="entrada" aria-hidden="true">
+  <div class="entrada-in">
+    <img class="entrada-simbolo" src="img/othiagops-simbolo-azul.svg" alt="" width="120" height="50">
+    <div class="entrada-nome"><span>othiagops</span></div>
+    <div class="entrada-barra"><i id="barra"></i></div>
+    <div class="entrada-num" id="num">000</div>
+  </div>
+</div>
 
 <header class="topo" id="topo">
-  <div class="envoltorio">
-    <a class="logo" href="#inicio" aria-label="othiagops, voltar ao início"><img src="img/othiagops-completa-azul-branco.svg" alt="othiagops" width="180" height="22"></a>
-    <nav aria-label="Principal">
-      <a class="link" href="#servicos">Serviços</a>
-      <a class="link" href="#trabalhos">Trabalhos</a>
-      <a class="link" href="#sobre">Sobre</a>
-      <a class="botao botao-inverso" href="#contato">Fale comigo</a>
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="othiagops, voltar ao início"><img src="img/othiagops-completa-azul-branco.svg" alt="othiagops" width="180" height="22"></a>
+    <nav class="menu" aria-label="Principal">
+      <a class="lnk" href="#trabalhos">Trabalhos</a>
+      <a class="lnk" href="#sobre">Sobre</a>
+      <a class="lnk" href="#contato">Contato</a>
+      <a class="btn btn-azul btn-p" href="mailto:othiagops@gmail.com">Fale comigo</a>
     </nav>
   </div>
 </header>
 
-<main id="inicio">
-  <!-- ABERTURA -->
-  <section class="abertura" aria-label="Apresentação">
-    <div class="envoltorio">
-      <div>
-        <p class="olho revela"><img src="img/othiagops-simbolo-azul.svg" alt="" width="34" height="14">Portfólio · São Paulo</p>
-        <h1 class="nome revela"><span>Thiago</span><span>Silva</span></h1>
-        <p class="frase revela">Profissional de marketing que transforma temas complexos em <strong>comunicação simples, visual e que gera negócio.</strong></p>
-        <p class="especialidades revela">Social media • Marketing • Design • UI/UX</p>
-        <div class="acoes revela">
-          <a class="botao botao-principal" href="#trabalhos">Ver trabalhos <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.004 9.414l-8.607 8.607-1.414-1.414L14.589 8H7.004V6h11v11h-2V9.414z"/></svg></a>
-          <a class="botao botao-fio" href="#contato">Entre em contato</a>
-        </div>
-      </div>
-      <a class="vitrine revela" id="vitrine" href="#" aria-label="Projeto em destaque">
-        <div class="vitrine-legenda"><div><div class="t" id="vitrine-titulo"></div><div class="c" id="vitrine-tipo"></div></div><div class="k" id="vitrine-contador"></div></div>
-        <div class="vitrine-barra"><i id="vitrine-barra"></i></div>
-      </a>
+<main>
+<section class="abertura" id="inicio">
+  <div class="brilho" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <p class="olho fade"><img src="img/othiagops-simbolo-azul.svg" alt="" width="34" height="14">Thiago Silva · Portfólio · São Paulo</p>
+    <h1 class="titulo-gigante">
+      <span class="linha"><span>Social media,</span></span>
+      <span class="linha"><span>marketing</span></span>
+      <span class="linha"><span>e <span class="azul">design.</span></span></span>
+    </h1>
+    <div class="abertura-base">
+      <p class="oi fade d1"><img src="img/thiago.jpg" alt="Foto do Thiago" width="52" height="52"><span>Oi, eu sou o <b>Thiago</b>. Sou publicitário e crio marcas, conteúdos e interfaces que fazem as pessoas pararem o scroll.</span></p>
+      <div class="atalhos fade d2" id="atalhos"></div>
     </div>
-    <div class="rolar" aria-hidden="true"><i></i>Role para ver</div>
-  </section>
+  </div>
+</section>
 
-  <!-- NÚMEROS -->
-  <section class="numeros" aria-label="Em números">
-    <div class="envoltorio" id="numeros"></div>
-  </section>
+<div class="faixa" aria-hidden="true"><div class="faixa-trilho" id="faixa"></div></div>
 
-  <!-- SERVIÇOS -->
-  <section class="secao" id="servicos">
-    <div class="envoltorio">
-      <div class="cabeca revela">
-        <span class="capitulo">01</span>
-        <h2>O que eu faço</h2>
-        <p>Toque numa área para ver só os projetos dela.</p>
-      </div>
-      <ul class="servicos" id="lista-servicos"></ul>
+<section class="secao" id="trabalhos">
+  <div class="wrap">
+    <div class="cab rv">
+      <div><span class="num">01 / Trabalhos selecionados</span><h2>Projetos que<br>eu mais gosto.</h2></div>
+      <p>Toque em um projeto para ver a história completa, com todas as peças.</p>
     </div>
-  </section>
+    <div class="obras" id="obras"></div>
+  </div>
+</section>
 
-  <!-- DESTAQUES -->
-  <section class="secao" id="destaques">
-    <div class="envoltorio">
-      <div class="cabeca revela">
-        <span class="capitulo">02</span>
-        <h2>Projetos em destaque</h2>
-        <div class="trilho-controles">
-          <button class="seta" id="seta-esq" aria-label="Destaques anteriores"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.828 11H20v2H7.828l5.364 5.364-1.414 1.414L4 12l7.778-7.778 1.414 1.414z"/></svg></button>
-          <button class="seta" id="seta-dir" aria-label="Próximos destaques"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"/></svg></button>
-        </div>
-      </div>
+<section class="secao" id="mais" style="padding-top:0">
+  <div class="wrap">
+    <div class="cab rv">
+      <div><span class="num">02 / Mais projetos</span><h2>Marcas, posts<br>e embalagens.</h2></div>
     </div>
-    <div class="trilho-envoltorio revela"><div class="trilho" id="trilho"></div></div>
-  </section>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
 
-  <!-- TODOS OS TRABALHOS -->
-  <section class="secao" id="trabalhos">
-    <div class="envoltorio">
-      <div class="cabeca revela">
-        <span class="capitulo">03</span>
-        <h2>Todos os trabalhos</h2>
-        <p id="contagem"></p>
-      </div>
-      <div class="filtros revela" id="filtros" role="group" aria-label="Filtrar por área"></div>
-      <div class="grade" id="grade"></div>
+<section class="secao" id="arquivo" style="padding-top:0">
+  <div class="wrap">
+    <div class="cab rv">
+      <div><span class="num">03 / Arquivo</span><h2>Estudos de UI<br>e primeiros passos.</h2></div>
+      <p>Redesigns que fiz para treinar interface, e alguns dos meus primeiros trabalhos.</p>
     </div>
-  </section>
+    <ul class="arquivo" id="lista-arquivo"></ul>
+  </div>
+  <div class="espiar" id="espiar" aria-hidden="true"><img alt=""></div>
+</section>
 
-  <!-- SOBRE -->
-  <section class="secao" id="sobre">
-    <div class="envoltorio">
-      <div class="cabeca revela">
-        <span class="capitulo">04</span>
-        <h2>Sobre mim</h2>
-      </div>
-      <div class="sobre-grade">
-        <p class="sobre-lead revela">Sou estudante de Publicidade e Propaganda na Belas Artes, com experiência em criação, social media e design.</p>
-        <div class="sobre-texto revela">
-          <p>Gosto de pegar um tema difícil e deixar ele claro, bonito e fácil de entender. É isso que eu levo para posts, identidades visuais, sites e campanhas.</p>
-          <p>Fora do trabalho, sou apaixonado por design gráfico, games, carros, moda e cultura hip-hop, e muito disso aparece nos meus projetos.</p>
-          <dl class="fatos">
-            <div class="fato"><dt>Formação</dt><dd>Publicidade e Propaganda, Belas Artes</dd></div>
-            <div class="fato"><dt>Especialidades</dt><dd>Social media, identidade visual, UI/UX, conteúdo</dd></div>
-            <div class="fato"><dt>Ferramentas</dt><dd>Figma, Adobe, Canva</dd></div>
-            <div class="fato"><dt>Base</dt><dd>São Paulo, Brasil</dd></div>
-          </dl>
-          <div class="padrao" aria-hidden="true"></div>
-        </div>
-      </div>
+<section class="secao" id="sobre" style="padding-top:clamp(40px,6vh,80px)">
+  <div class="wrap sobre">
+    <div class="retrato rv">
+      <div class="brilho" aria-hidden="true"></div>
+      <div class="retrato-foto mascara"><img src="img/thiago.jpg" alt="Thiago Silva, de blazer preto, com luzes azuis e verdes desfocadas ao fundo" width="1079" height="1179" loading="lazy"></div>
+      <div class="retrato-leg"><span>Thiago Silva</span><span>São Paulo, SP</span></div>
     </div>
-  </section>
+    <div>
+      <span class="num rv" style="font:500 15px 'Kanit';color:var(--azul-claro);letter-spacing:.06em;display:block;margin-bottom:16px">04 / Sobre mim</span>
+      <h2 class="rv">Prazer,<br>Thiago.</h2>
+      <p class="grande rv">Sou publicitário, apaixonado por design gráfico, carros, games, moda e cultura hip-hop. Gosto de unir estratégia e estética para criar coisas que as pessoas lembram.</p>
+      <p class="txt rv">Tenho experiência com criação, social media e design, do conteúdo B2B ao branding. Hoje trabalho com marketing na Nova8 Cybersecurity, e fora dela sigo criando marcas, posts e interfaces.</p>
+      <ul class="faco rv">
+        <li><span class="n">01</span><div><h3>Social media</h3><p>Planejamento, posts e carrosséis com identidade, do calendário à publicação.</p></div></li>
+        <li><span class="n">02</span><div><h3>Identidade visual</h3><p>Logotipo, paleta, tipografia e aplicações que fazem a marca ser reconhecida.</p></div></li>
+        <li><span class="n">03</span><div><h3>Direção de arte</h3><p>Conceito e linguagem visual para campanhas, coleções e lançamentos.</p></div></li>
+        <li><span class="n">04</span><div><h3>UI design</h3><p>Sites, landing pages e protótipos no Figma, com foco em clareza.</p></div></li>
+      </ul>
+      <dl class="ficha rv">
+        <div><dt>Formação</dt><dd>Publicidade e Propaganda<br>Belas Artes de São Paulo</dd></div>
+        <div><dt>Ferramentas</dt><dd>Figma, Adobe<br>e Canva</dd></div>
+        <div><dt>Base</dt><dd>São Paulo, Brasil</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-  <!-- CONTATO -->
-  <section class="contato" id="contato">
-    <div class="envoltorio">
-      <h2 class="revela">Entre em contato comigo!</h2>
-      <p class="revela">Tem um projeto, uma vaga ou uma ideia? Todos os meus contatos e redes estão num lugar só.</p>
-      <div class="acoes revela">
-        <a class="botao botao-inverso" href="https://beacons.ai/othiagops" target="_blank" rel="noopener">Ver meus contatos <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.004 9.414l-8.607 8.607-1.414-1.414L14.589 8H7.004V6h11v11h-2V9.414z"/></svg></a>
-      </div>
+<section class="contato" id="contato">
+  <div class="brilho" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <span class="rv" style="font:500 15px 'Kanit';color:var(--azul-claro);letter-spacing:.06em;display:block;margin-bottom:22px">05 / Contato</span>
+    <h2 class="rv">Entre em<br>contato <span class="azul">comigo!</span></h2>
+    <div class="contato-acoes rv">
+      <a class="btn btn-branco btn-email" href="mailto:othiagops@gmail.com" id="btn-email"></a>
+      <button class="btn btn-linha copiar" id="copiar" type="button"></button>
     </div>
-  </section>
+    <div class="redes rv" id="redes"></div>
+    <footer class="rodape">
+      <span>© 2026 Thiago Silva · othiagops</span>
+      <a href="#inicio">Voltar ao topo</a>
+    </footer>
+  </div>
+</section>
 </main>
 
-<footer class="rodape">
-  <div class="envoltorio">
-    <img src="img/othiagops-completa-azul-branco.svg" alt="othiagops" width="148" height="18">
-    <span>© <span id="ano"></span> Thiago Silva. Todos os direitos reservados.</span>
-    <a href="#inicio">Voltar ao topo ↑</a>
-  </div>
-</footer>
-
-<!-- Página de cada projeto (abre por cima, com link próprio: #projeto-nome) -->
-<article class="projeto" id="projeto" aria-hidden="true" aria-labelledby="projeto-titulo">
-  <div class="projeto-topo">
-    <div class="envoltorio">
-      <button class="voltar" id="fechar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.828 11H20v2H7.828l5.364 5.364-1.414 1.414L4 12l7.778-7.778 1.414 1.414z"/></svg>Todos os trabalhos</button>
-      <img src="img/othiagops-simbolo-azul.svg" alt="" width="48" height="20" style="height:20px;width:auto">
-    </div>
-  </div>
-  <div id="projeto-conteudo"></div>
-</article>
+<div class="projeto" id="projeto" role="dialog" aria-modal="true" aria-label="Projeto" tabindex="-1"></div>
 
 <script>
-/* =====================================================================
-   PROJETOS
-   Para adicionar um projeto novo, copie um bloco { ... }, cole no topo
-   da lista e troque os textos. Coloque as imagens na pasta img/.
-   - slug: nome curto, sem espaço nem acento (vira o link do projeto)
-   - categorias: use as mesmas da lista AREAS logo abaixo
-   - destaque: true para aparecer em "Projetos em destaque"
-   - descricao: cada item é um parágrafo. Um item que é lista vira tópicos.
-   - imagens: fotos extras do projeto (opcional)
-   ===================================================================== */
+/* =========================================================
+   COMO ADICIONAR UM PROJETO NOVO
+   1. Coloque as imagens em img/p/ (JPG, com 1400 px de largura ou mais).
+   2. Copie um bloco de PROJETOS abaixo e troque os textos.
+      grupo: "destaque" (lista grande), "mais" (grade) ou "arquivo" (lista simples).
+   3. galeria: cada item é { img:"arquivo", larg:"cheia" | "meia" | "terco" },
+      { video:"media/arquivo.mp4", poster:"..." }, { rolagem:"arquivo" } (página longa)
+      ou { sub:"Título", texto:"opcional" } para abrir um novo bloco.
+   ========================================================= */
+const DIM = {"capsula-1":[1097,1095],"capsula-2":[1097,1095],"capsula-3":[1097,1095],"capsula-4":[1097,1095],"disney-1":[915,420],"domgiolo-1":[1410,792],"eurecar-tcc-24":[1280,720],"eurecar-tcc-32":[1280,720],"eurecar-tcc-40":[1280,720],"eurecar23-1":[1410,792],"eurecar23-2":[1410,792],"eurecar23-3":[1410,792],"evotech-1":[1410,792],"evotech-2":[1410,792],"ginar-1":[1410,792],"ginar-2":[1410,308],"ginar-3":[1410,792],"ginar-4":[1410,792],"ginar-5":[1410,792],"ginar-6":[1410,792],"ginar-7":[1410,792],"ginas-1":[1410,792],"ginas-2":[1410,792],"idnty-1":[1387,866],"idnty-2":[1389,865],"idnty-3":[1387,866],"idnty-4":[1389,865],"inspiracoes-1":[1406,792],"nike-1":[915,393],"nova8-1":[1024,3340],"nova8-capa":[1024,640],"porsche-1":[915,392],"porsche-2":[924,1242],"porsche-3":[915,880],"posters-1":[945,1271],"posters-10":[933,1287],"posters-11":[933,1287],"posters-2":[933,1287],"posters-3":[933,1287],"posters-4":[933,1287],"posters-5":[933,1287],"posters-6":[933,1287],"posters-7":[933,1287],"posters-8":[933,1287],"posters-9":[933,1287],"posters-capa":[1600,1000],"progaming-1":[898,419],"socieats-1":[1406,718],"tesla-1":[915,420]};
+const ICO = {"instagram-line":"M12.001 9C10.3436 9 9.00098 10.3431 9.00098 12C9.00098 13.6573 10.3441 15 12.001 15C13.6583 15 15.001 13.6569 15.001 12C15.001 10.3427 13.6579 9 12.001 9ZM12.001 7C14.7614 7 17.001 9.2371 17.001 12C17.001 14.7605 14.7639 17 12.001 17C9.24051 17 7.00098 14.7629 7.00098 12C7.00098 9.23953 9.23808 7 12.001 7ZM18.501 6.74915C18.501 7.43926 17.9402 7.99917 17.251 7.99917C16.5609 7.99917 16.001 7.4384 16.001 6.74915C16.001 6.0599 16.5617 5.5 17.251 5.5C17.9393 5.49913 18.501 6.0599 18.501 6.74915ZM12.001 4C9.5265 4 9.12318 4.00655 7.97227 4.0578C7.18815 4.09461 6.66253 4.20007 6.17416 4.38967C5.74016 4.55799 5.42709 4.75898 5.09352 5.09255C4.75867 5.4274 4.55804 5.73963 4.3904 6.17383C4.20036 6.66332 4.09493 7.18811 4.05878 7.97115C4.00703 9.0752 4.00098 9.46105 4.00098 12C4.00098 14.4745 4.00753 14.8778 4.05877 16.0286C4.0956 16.8124 4.2012 17.3388 4.39034 17.826C4.5591 18.2606 4.7605 18.5744 5.09246 18.9064C5.42863 19.2421 5.74179 19.4434 6.17187 19.6094C6.66619 19.8005 7.19148 19.9061 7.97212 19.9422C9.07618 19.9939 9.46203 20 12.001 20C14.4755 20 14.8788 19.9934 16.0296 19.9422C16.8117 19.9055 17.3385 19.7996 17.827 19.6106C18.2604 19.4423 18.5752 19.2402 18.9074 18.9085C19.2436 18.5718 19.4445 18.2594 19.6107 17.8283C19.8013 17.3358 19.9071 16.8098 19.9432 16.0289C19.9949 14.9248 20.001 14.5389 20.001 12C20.001 9.52552 19.9944 9.12221 19.9432 7.97137C19.9064 7.18906 19.8005 6.66149 19.6113 6.17318C19.4434 5.74038 19.2417 5.42635 18.9084 5.09255C18.573 4.75715 18.2616 4.55693 17.8271 4.38942C17.338 4.19954 16.8124 4.09396 16.0298 4.05781C14.9258 4.00605 14.5399 4 12.001 4ZM12.001 2C14.7176 2 15.0568 2.01 16.1235 2.06C17.1876 2.10917 17.9135 2.2775 18.551 2.525C19.2101 2.77917 19.7668 3.1225 20.3226 3.67833C20.8776 4.23417 21.221 4.7925 21.476 5.45C21.7226 6.08667 21.891 6.81333 21.941 7.8775C21.9885 8.94417 22.001 9.28333 22.001 12C22.001 14.7167 21.991 15.0558 21.941 16.1225C21.8918 17.1867 21.7226 17.9125 21.476 18.55C21.2218 19.2092 20.8776 19.7658 20.3226 20.3217C19.7668 20.8767 19.2076 21.22 18.551 21.475C17.9135 21.7217 17.1876 21.89 16.1235 21.94C15.0568 21.9875 14.7176 22 12.001 22C9.28431 22 8.94514 21.99 7.87848 21.94C6.81431 21.8908 6.08931 21.7217 5.45098 21.475C4.79264 21.2208 4.23514 20.8767 3.67931 20.3217C3.12348 19.7658 2.78098 19.2067 2.52598 18.55C2.27848 17.9125 2.11098 17.1867 2.06098 16.1225C2.01348 15.0558 2.00098 14.7167 2.00098 12C2.00098 9.28333 2.01098 8.94417 2.06098 7.8775C2.11014 6.8125 2.27848 6.0875 2.52598 5.45C2.78014 4.79167 3.12348 4.23417 3.67931 3.67833C4.23514 3.1225 4.79348 2.78 5.45098 2.525C6.08848 2.2775 6.81348 2.11 7.87848 2.06C8.94514 2.0125 9.28431 2 12.001 2Z","linkedin-box-line":"M4.00098 3H20.001C20.5533 3 21.001 3.44772 21.001 4V20C21.001 20.5523 20.5533 21 20.001 21H4.00098C3.44869 21 3.00098 20.5523 3.00098 20V4C3.00098 3.44772 3.44869 3 4.00098 3ZM5.00098 5V19H19.001V5H5.00098ZM7.50098 9C6.67255 9 6.00098 8.32843 6.00098 7.5C6.00098 6.67157 6.67255 6 7.50098 6C8.3294 6 9.00098 6.67157 9.00098 7.5C9.00098 8.32843 8.3294 9 7.50098 9ZM6.50098 10H8.50098V17.5H6.50098V10ZM12.001 10.4295C12.5854 9.86534 13.2665 9.5 14.001 9.5C16.072 9.5 17.501 11.1789 17.501 13.25V17.5H15.501V13.25C15.501 12.2835 14.7175 11.5 13.751 11.5C12.7845 11.5 12.001 12.2835 12.001 13.25V17.5H10.001V10H12.001V10.4295Z","behance-line":"M7.5 11C8.60457 11 9.5 10.1046 9.5 9C9.5 7.89543 8.60457 7 7.5 7H3V11H7.5ZM8.5 13H3V17H8.5C9.60457 17 10.5 16.1046 10.5 15C10.5 13.8954 9.60457 13 8.5 13ZM10.5632 11.5725C11.7239 12.2726 12.5 13.5457 12.5 15C12.5 17.2091 10.7091 19 8.5 19H1V5H7.5C9.70914 5 11.5 6.79086 11.5 9C11.5 9.97964 11.1478 10.877 10.5632 11.5725ZM15.5 6H21V7.5H15.5V6ZM23 14.5H15.5V14.75C15.5 16.2688 16.7312 17.5 18.25 17.5C19.3187 17.5 20.245 16.8904 20.7001 16H22.8338C22.2851 18.0169 20.4407 19.5 18.25 19.5C15.6266 19.5 13.5 17.3734 13.5 14.75V13.25C13.5 10.6266 15.6266 8.5 18.25 8.5C20.8734 8.5 23 10.6266 23 13.25V14.5ZM20.8965 12.5C20.57 11.3457 19.5088 10.5 18.25 10.5C16.9912 10.5 15.93 11.3457 15.6035 12.5H20.8965Z","mail-line":"M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z","arrow-right-up-line":"M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z","arrow-down-line":"M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z","arrow-left-line":"M7.82843 10.9999H20V12.9999H7.82843L13.1924 18.3638L11.7782 19.778L4 11.9999L11.7782 4.22168L13.1924 5.63589L7.82843 10.9999Z","arrow-right-line":"M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z","file-copy-line":"M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z","check-line":"M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"};
+const ico = (n,c='ico') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[n]}"/></svg>`;
+
+const REDES = [
+  {nome:"Instagram", user:"@othiagops", url:"https://instagram.com/othiagops", icone:"instagram-line"},
+  {nome:"LinkedIn", user:"in/othiagops", url:"https://www.linkedin.com/in/othiagops", icone:"linkedin-box-line"},
+  {nome:"Behance", user:"othiagops", url:"https://www.behance.net/othiagops", icone:"behance-line"},
+  {nome:"E-mail", user:"othiagops@gmail.com", url:"mailto:othiagops@gmail.com", icone:"mail-line"}
+];
+const AREAS = ["Social media","Direção de arte","Identidade visual","UI design","Marketing","Branding"];
+
 const PROJETOS = [
   {
-    slug: "nova8-trabalhe-conosco",
-    titulo: "Remake da página Trabalhe Conosco",
-    cliente: "Nova8",
-    ano: "",
-    categorias: ["UI/UX e web"],
-    tipo: "Redesign de página · UI",
-    capa: "img/nova8.jpg",
-    destaque: true,
-    descricao: [
-      "Desenvolvimento conceitual de redesign da página Trabalhe Conosco da Nova8, com foco em aprimorar a comunicação institucional, a experiência do usuário e o alinhamento visual com a identidade da empresa.",
-      "A proposta foi criar uma página mais funcional, atraente e que transmitisse os pilares da Nova8: inovação, confiança, ética e protagonismo. Todo o layout, a estrutura visual e os componentes foram desenhados do zero, priorizando uma hierarquia clara, navegação intuitiva e comunicação direta.",
-      "O design foi desenvolvido inteiramente no Figma, utilizando princípios de UI, consistência de grid, contraste e aplicação da identidade visual da marca.",
-      { titulo: "Objetivos do projeto", lista: [
-        "Tornar a navegação mais fluida e agradável",
-        "Destacar a cultura da empresa, seus valores e diferenciais",
-        "Facilitar o acesso às vagas e ao banco de talentos",
-        "Reforçar a Nova8 como empregadora de referência no mercado de cibersegurança"
-      ]}
+    slug:"eurecar", grupo:"destaque", titulo:"Eurecar", ano:"2026",
+    cliente:"TCC · Publicidade e Propaganda, Belas Artes",
+    tipo:"Direção de criação · Marca · Produto",
+    resumo:"Nosso TCC, aprovado com nota 10: uma plataforma que recomenda carros a partir da sua rotina, e não da marca ou do modelo.",
+    tags:["Direção de criação","Identidade visual","Campanha","Protótipo"],
+    capa:"eurecar-tcc-24", video:"media/eurecar-tcc.mp4", poster:"media/eurecar-tcc-poster.jpg",
+    papel:"Direção de criação, identidade visual, direção de arte da campanha e protótipo",
+    descricao:[
+      {lead:"A Eurecar nasceu no primeiro semestre da faculdade e, quatro anos depois, virou o nosso TCC, apresentado e aprovado com nota 10."},
+      "Sou apaixonado por carros e sempre me intrigou como as pessoas escolhem um, principalmente quem não conhece o mercado. Como começar uma busca filtrando por marca e modelo se você ainda nem sabe qual carro combina com a sua vida?",
+      "Daí veio a Eurecar: uma plataforma de recomendação de carros usados e seminovos que começa pela pessoa. Você conta sua rotina, seu orçamento e suas prioridades, e ela recomenda os veículos mais compatíveis, explicando o porquê de cada sugestão.",
+      {titulo:"O meu papel", texto:"Fiquei com a direção de criação: identidade visual da marca, direção de arte da campanha e protótipo da plataforma. Também participei da pesquisa e do diagnóstico de mercado, do posicionamento, do naming, do planejamento estratégico, do conceito criativo, da redação publicitária e do planejamento de mídia."},
+      {titulo:"O desafio", texto:"Conciliamos duas jornadas: acesso direto ao catálogo para quem já sabe o que procura e uma experiência de descoberta para quem ainda precisa de orientação. Depois de testar o protótipo com cinco pessoas, refinamos a navegação e a forma de apresentar as informações."},
+      "O que eu mais gosto nessa história é que a ideia nos acompanhou a graduação inteira. Cada disciplina, professor e projeto deixou alguma coisa que levamos para a banca, em novembro de 2026."
     ],
-    entregas: ["Layout", "Componentes", "Figma"],
-    imagens: []
+    entregas:["Direção de criação","Identidade visual","Direção de arte","Protótipo"],
+    galeria:[
+      {video:"media/eurecar-tcc.mp4", poster:"media/eurecar-tcc-poster.jpg", legenda:"Motion de apresentação da Eurecar"},
+      {img:"eurecar-tcc-32", larg:"meia"},{img:"eurecar-tcc-40", larg:"meia"},
+      {sub:"A primeira versão, em 2023", texto:"Onde tudo começou: a primeira marca e o primeiro protótipo do site e do app, feitos no início da faculdade."},
+      {img:"eurecar23-1", larg:"cheia"},
+      {img:"eurecar23-2", larg:"meia"},{img:"eurecar23-3", larg:"meia"}
+    ]
   },
   {
-    slug: "idnty",
-    titulo: "IDNTY",
-    cliente: "IDNTY Co (marca conceitual)",
-    ano: "2025",
-    categorias: ["Identidade visual", "Design gráfico"],
-    tipo: "Marca e coleção streetwear",
-    capa: "img/idnty.jpg",
-    destaque: true,
-    descricao: [
-      "Projeto conceitual desenvolvido para uma marca fictícia chamada IDNTY Co, que explora temas como identidade, autenticidade e protagonismo.",
-      "A proposta foi criar uma coleção de streetwear com estética minimalista, urbana e com uma pegada disruptiva, utilizando elementos gráficos que representam individualidade, expressão pessoal e movimento.",
-      { titulo: "O desenvolvimento incluiu", lista: [
-        "Criação de logotipo e identidade visual",
-        "Direção de arte para a coleção",
-        "Design de estampas para hoodies e materiais gráficos",
-        "Conceito visual aplicado em mockups de produtos e peças digitais"
-      ]},
-      "Frases e composições como \"Be Your Own Protagonist\" e \"Night Storm\" reforçam o posicionamento da marca, estimulando autenticidade e protagonismo na vida real.",
-      "O foco foi o desenvolvimento de identidade de marca, direção de arte e design aplicado, alinhando estética contemporânea, moda e comunicação visual."
-    ],
-    entregas: ["Logotipo", "Direção de arte", "Estampas", "Mockups"],
-    imagens: []
+    slug:"nova8-trabalhe-conosco", grupo:"destaque", titulo:"Nova8 · Trabalhe Conosco", ano:"",
+    cliente:"Nova8 Cybersecurity", tipo:"Redesign de página · UI",
+    resumo:"Redesign conceitual da página de carreiras da Nova8, desenhado do zero no Figma para valorizar a cultura da empresa.",
+    tags:["UI design","Figma","Institucional"], capa:"nova8-capa",
+    descricao:"nova8-trabalhe-conosco",
+    galeria:[{rolagem:"nova8-1", legenda:"Página completa. Role dentro da tela para ver tudo."}]
   },
   {
-    slug: "posters-de-carros",
-    titulo: "Posters de carros",
-    cliente: "Projeto pessoal",
-    ano: "2023",
-    categorias: ["Design gráfico"],
-    tipo: "Posters e wallpapers",
-    capa: "img/posters.jpg",
-    destaque: true,
-    descricao: [
-      "Criei posters de carros para aprimorar minhas habilidades em design. Além de funcionarem como arte gráfica, também podem ser usados como wallpapers."
-    ],
-    entregas: ["Posters", "Wallpapers"],
-    imagens: []
+    slug:"idnty", grupo:"destaque", titulo:"IDNTY", ano:"2025",
+    cliente:"IDNTY Co · marca conceitual", tipo:"Marca e coleção streetwear",
+    resumo:"Marca e coleção de streetwear sobre identidade e protagonismo, do logotipo às estampas dos moletons.",
+    tags:["Branding","Direção de arte","Estampas"], capa:"idnty-1", descricao:"idnty",
+    galeria:[{img:"idnty-1",larg:"cheia"},{img:"idnty-2",larg:"meia"},{img:"idnty-3",larg:"meia"},{img:"idnty-4",larg:"cheia"}]
   },
   {
-    slug: "gina-organizer-rebranding",
-    titulo: "Gina Organizer · Rebranding",
-    cliente: "Personal Organizer Gina",
-    ano: "2023",
-    categorias: ["Identidade visual"],
-    tipo: "Rebranding",
-    capa: "img/gina-rebranding.jpg",
-    destaque: true,
-    descricao: [
-      "Redesign que fez parte do rebranding da marca Gina Organizer, da personal organizer Regina Silva.",
-      "Busquei um conceito mais humanizado, com cores mais neutras e profissionais, sem sair do ar organizado e sem se limitar a duas cores como a marca antiga, o que abriu espaço para mais aplicações e usos."
-    ],
-    entregas: ["Logotipo", "Paleta", "Aplicações"],
-    imagens: []
+    slug:"gina-organizer-rebranding", grupo:"destaque", titulo:"Gina Organizer", ano:"2023",
+    cliente:"Personal Organizer Gina", tipo:"Rebranding",
+    resumo:"Rebranding mais humano e profissional para uma personal organizer, com paleta neutra e um sistema de ícones próprio.",
+    tags:["Rebranding","Paleta","Ícones","Aplicações"], capa:"ginar-1", descricao:"gina-organizer-rebranding",
+    galeria:[{img:"ginar-1",larg:"cheia"},{img:"ginar-2",larg:"cheia"},{img:"ginar-3",larg:"meia"},{img:"ginar-4",larg:"meia"},{img:"ginar-5",larg:"cheia"},{img:"ginar-6",larg:"meia"},{img:"ginar-7",larg:"meia"}]
   },
   {
-    slug: "eurecar",
-    titulo: "Eurecar",
-    cliente: "Projeto universitário · Belas Artes",
-    ano: "2023",
-    categorias: ["Identidade visual", "UI/UX e web"],
-    tipo: "Identidade visual e UI/UX",
-    capa: "img/eurecar.jpg",
-    destaque: true,
-    descricao: [
-      "A Eurecar foi um projeto de marketing no qual fiquei responsável pela identidade visual. Também desenvolvi a UI/UX do protótipo do site e do aplicativo."
-    ],
-    entregas: ["Identidade visual", "Protótipo do site", "Protótipo do app"],
-    imagens: []
+    slug:"posters-de-carros", grupo:"destaque", titulo:"Posters de carros", ano:"2023",
+    cliente:"Projeto pessoal", tipo:"Posters e wallpapers",
+    resumo:"Uma série de posters dos carros que eu amo, pensada para virar quadro ou wallpaper.",
+    tags:["Composição","Tipografia","Tratamento de imagem"], capa:"posters-capa", descricao:"posters-de-carros",
+    galeria:[1,2,3,4,5,6,7,8,9,10,11].map(i=>({img:"posters-"+i,larg:"terco"}))
   },
   {
-    slug: "gina-organizer-social-media",
-    titulo: "Gina Organizer · Social media",
-    cliente: "Personal Organizer Gina",
-    ano: "2023",
-    categorias: ["Social media", "Identidade visual"],
-    tipo: "Social media",
-    capa: "img/gina-social.jpg",
-    destaque: true,
-    descricao: [
-      "Fiquei responsável pela criação de toda a identidade visual, além de atuar como social media da Gina Organizer.",
-      "Aqui no portfólio estão só alguns posts para exemplificar. Para ver mais, é só entrar no Instagram da Gina."
-    ],
-    entregas: ["Identidade visual", "Posts", "Gestão do perfil"],
-    link: { texto: "Ver o Instagram da Gina", url: "https://www.instagram.com/personalorganizergina/" },
-    imagens: []
+    slug:"gina-organizer-social-media", grupo:"destaque", titulo:"Gina · Social media", ano:"2023",
+    cliente:"Personal Organizer Gina", tipo:"Social media",
+    resumo:"Identidade e gestão do Instagram da Gina Organizer: datas comemorativas, carrosséis e conteúdo educativo.",
+    tags:["Social media","Carrosséis","Conteúdo"], capa:"ginas-1", descricao:"gina-organizer-social-media",
+    link:{texto:"Ver o Instagram da Gina", url:"https://www.instagram.com/personalorganizergina/"},
+    galeria:[{img:"ginas-1",larg:"cheia"},{img:"ginas-2",larg:"cheia"}]
   },
   {
-    slug: "capsula-clube-de-criacao",
-    titulo: "Divulgação Clube de Criação",
-    cliente: "Agência Cápsula · Belas Artes",
-    ano: "2023",
-    categorias: ["Social media", "Design gráfico"],
-    tipo: "Post para Instagram",
-    capa: "img/capsula.jpg",
-    destaque: false,
-    descricao: [
-      "Criei um post para o Instagram da agência experimental da Belas Artes, para divulgar as inscrições do concurso para se tornar embaixador do Clube de Criação.",
-      "A peça foi feita com a identidade visual da Agência Cápsula."
-    ],
-    entregas: ["Post"],
-    imagens: []
+    slug:"capsula-clube-de-criacao", grupo:"mais", titulo:"Clube de Criação", ano:"2023",
+    cliente:"Agência Cápsula · Belas Artes", tipo:"Carrossel para Instagram", capa:"capsula-1", descricao:"capsula-clube-de-criacao",
+    galeria:[{img:"capsula-1",larg:"meia"},{img:"capsula-2",larg:"meia"},{img:"capsula-3",larg:"meia"},{img:"capsula-4",larg:"meia"}]
   },
   {
-    slug: "inspiracoes",
-    titulo: "Inspirações",
-    cliente: "Projeto universitário · Belas Artes",
-    ano: "",
-    categorias: ["Design gráfico"],
-    tipo: "Apresentação",
-    capa: "img/inspiracoes.jpg",
-    destaque: false,
-    descricao: [
-      "Slides feitos para mostrar minhas inspirações. Foi um dos meus primeiros trabalhos de criação na faculdade."
-    ],
-    entregas: ["Slides"],
-    imagens: []
+    slug:"evotech", grupo:"mais", titulo:"Evotech", ano:"",
+    cliente:"Projeto conceitual", tipo:"Identidade e embalagens", capa:"evotech-1", descricao:"evotech",
+    galeria:[{img:"evotech-1",larg:"cheia"},{img:"evotech-2",larg:"cheia"}]
   },
   {
-    slug: "evotech",
-    titulo: "Evotech",
-    cliente: "Projeto conceitual",
-    ano: "",
-    categorias: ["Identidade visual", "Embalagem"],
-    tipo: "Identidade e embalagem",
-    capa: "img/evotech.jpg",
-    destaque: false,
-    descricao: [
-      "Projeto feito para testar aplicações da identidade visual em caixas de produto, mantendo a mesma linguagem em todas as peças."
-    ],
-    entregas: ["Identidade visual", "Embalagens"],
-    imagens: []
+    slug:"dom-giolo", grupo:"mais", titulo:"Dom Giolo", ano:"",
+    cliente:"Projeto conceitual", tipo:"Redesign e caixa de pizza", capa:"domgiolo-1", descricao:"dom-giolo",
+    galeria:[{img:"domgiolo-1",larg:"cheia"}]
   },
   {
-    slug: "dom-giolo",
-    titulo: "Dom Giolo · Redesign experimental",
-    cliente: "Projeto conceitual",
-    ano: "",
-    categorias: ["Identidade visual", "Embalagem"],
-    tipo: "Redesign e embalagem",
-    capa: "img/dom-giolo.jpg",
-    destaque: false,
-    descricao: [
-      "Redesign experimental para uma pizzaria local. O principal objetivo era testar aplicações da marca em caixas de pizza."
-    ],
-    entregas: ["Logotipo", "Caixas de pizza"],
-    imagens: []
+    slug:"inspiracoes", grupo:"mais", titulo:"Inspirações", ano:"",
+    cliente:"Projeto universitário · Belas Artes", tipo:"Apresentação", capa:"inspiracoes-1", descricao:"inspiracoes",
+    galeria:[{img:"inspiracoes-1",larg:"cheia"}]
   },
-  {
-    slug: "porsche",
-    titulo: "Porsche · Redesign do site",
-    cliente: "Projeto conceitual",
-    ano: "",
-    categorias: ["UI/UX e web"],
-    tipo: "Redesign de site",
-    capa: "img/porsche.jpg",
-    destaque: false,
-    descricao: [
-      "Mais um redesign de website, dessa vez da Porsche, para deixar o site mais minimalista e treinar minhas habilidades.",
-      "Todas as imagens foram retiradas do site oficial da Porsche nos Estados Unidos."
-    ],
-    entregas: ["Layout de site"],
-    imagens: []
-  },
-  {
-    slug: "disney-plus",
-    titulo: "Disney+ · Redesign",
-    cliente: "Projeto conceitual",
-    ano: "",
-    categorias: ["UI/UX e web"],
-    tipo: "Redesign de site",
-    capa: "img/disney.jpg",
-    destaque: false,
-    descricao: [
-      "Mais um teste de UI/UX, em que busquei fazer um redesign do site da Disney+, de novo com um ar minimalista e amigável."
-    ],
-    entregas: ["Layout de site"],
-    imagens: []
-  },
-  {
-    slug: "tesla",
-    titulo: "Tesla · Conceito de landing page",
-    cliente: "Projeto conceitual",
-    ano: "",
-    categorias: ["UI/UX e web"],
-    tipo: "Landing page",
-    capa: "img/tesla.jpg",
-    destaque: false,
-    descricao: [
-      "Conceito de redesign para a landing page do site da Tesla, feito para testar e treinar habilidades."
-    ],
-    entregas: ["Landing page"],
-    imagens: []
-  },
-  {
-    slug: "progaming-megastore",
-    titulo: "Progaming Megastore",
-    cliente: "Projeto conceitual",
-    ano: "",
-    categorias: ["UI/UX e web"],
-    tipo: "Redesign de loja online",
-    capa: "img/progaming.jpg",
-    destaque: false,
-    descricao: [
-      "Redesign experimental para a loja Progaming Megastore, buscando deixar o site mais moderno e minimalista."
-    ],
-    entregas: ["Layout de e-commerce"],
-    imagens: []
-  },
-  {
-    slug: "nike",
-    titulo: "Nike · Landing page",
-    cliente: "Projeto conceitual",
-    ano: "",
-    categorias: ["UI/UX e web"],
-    tipo: "Landing page",
-    capa: "img/nike.jpg",
-    destaque: false,
-    descricao: [
-      "Um projeto mais simples, com o objetivo de fazer uma landing page minimalista e interessante. Foi totalmente experimental e o meu primeiro teste de UI/UX design."
-    ],
-    entregas: ["Landing page"],
-    imagens: []
-  },
-  {
-    slug: "socieats",
-    titulo: "Socieats",
-    cliente: "Projeto empreendedor escolar · Escola Mais",
-    ano: "2021",
-    categorias: ["Identidade visual"],
-    tipo: "Identidade visual e apresentação",
-    capa: "img/socieats.jpg",
-    destaque: false,
-    descricao: [
-      "A Socieats foi um projeto escolar empreendedor. O objetivo era criar um negócio ligado às ODS 2030 da ONU, então criamos uma hamburgueria que ajudasse ONGs.",
-      "Fiquei responsável por toda a identidade visual e pela montagem dos slides, um dos meus primeiros slides 100% autorais."
-    ],
-    entregas: ["Identidade visual", "Slides"],
-    imagens: []
-  },
-  {
-    slug: "bitcoin-redesign",
-    titulo: "Bitcoin · Redesign",
-    cliente: "Curso Mestre das Marcas",
-    ano: "",
-    categorias: ["Identidade visual"],
-    tipo: "Redesign de marca",
-    capa: "img/bitcoin.jpg",
-    destaque: false,
-    descricao: [
-      "Um dos meus primeiros projetos de redesign, feito para o curso Mestre das Marcas, do designer Pedro Panetto. Foi feito inteiramente pelo celular."
-    ],
-    entregas: ["Redesign de logotipo"],
-    imagens: []
-  }
+  {slug:"porsche", grupo:"arquivo", titulo:"Porsche · Redesign do site", ano:"", cliente:"Projeto conceitual", tipo:"Redesign de site", capa:"porsche-1", descricao:"porsche",
+    galeria:[{img:"porsche-1",larg:"cheia"},{img:"porsche-2",larg:"cheia"},{img:"porsche-3",larg:"cheia"}]},
+  {slug:"disney-plus", grupo:"arquivo", titulo:"Disney+ · Redesign", ano:"", cliente:"Projeto conceitual", tipo:"Redesign de site", capa:"disney-1", descricao:"disney-plus", galeria:[{img:"disney-1",larg:"cheia"}]},
+  {slug:"tesla", grupo:"arquivo", titulo:"Tesla · Landing page", ano:"", cliente:"Projeto conceitual", tipo:"Landing page", capa:"tesla-1", descricao:"tesla", galeria:[{img:"tesla-1",larg:"cheia"}]},
+  {slug:"progaming-megastore", grupo:"arquivo", titulo:"Progaming Megastore", ano:"", cliente:"Projeto conceitual", tipo:"Redesign de e-commerce", capa:"progaming-1", descricao:"progaming-megastore", galeria:[{img:"progaming-1",larg:"cheia"}]},
+  {slug:"nike", grupo:"arquivo", titulo:"Nike · Landing page", ano:"", cliente:"Projeto conceitual", tipo:"Meu primeiro estudo de UI", capa:"nike-1", descricao:"nike", galeria:[{img:"nike-1",larg:"cheia"}]},
+  {slug:"socieats", grupo:"arquivo", titulo:"Socieats", ano:"2021", cliente:"Projeto empreendedor escolar · Escola Mais", tipo:"Identidade e apresentação", capa:"socieats-1", descricao:"socieats", galeria:[{img:"socieats-1",larg:"cheia"}]}
 ];
+const TEXTOS = {"nova8-trabalhe-conosco":{"descricao":["Desenvolvimento conceitual de redesign da página Trabalhe Conosco da Nova8, com foco em aprimorar a comunicação institucional, a experiência do usuário e o alinhamento visual com a identidade da empresa.","A proposta foi criar uma página mais funcional, atraente e que transmitisse os pilares da Nova8: inovação, confiança, ética e protagonismo. Todo o layout, a estrutura visual e os componentes foram desenhados do zero, priorizando uma hierarquia clara, navegação intuitiva e comunicação direta.","O design foi desenvolvido inteiramente no Figma, utilizando princípios de UI, consistência de grid, contraste e aplicação da identidade visual da marca.",{"titulo":"Objetivos do projeto","lista":["Tornar a navegação mais fluida e agradável","Destacar a cultura da empresa, seus valores e diferenciais","Facilitar o acesso às vagas e ao banco de talentos","Reforçar a Nova8 como empregadora de referência no mercado de cibersegurança"]}],"entregas":["Layout","Componentes","Figma"],"link":null},"idnty":{"descricao":["Projeto conceitual desenvolvido para uma marca fictícia chamada IDNTY Co, que explora temas como identidade, autenticidade e protagonismo.","A proposta foi criar uma coleção de streetwear com estética minimalista, urbana e com uma pegada disruptiva, utilizando elementos gráficos que representam individualidade, expressão pessoal e movimento.",{"titulo":"O desenvolvimento incluiu","lista":["Criação de logotipo e identidade visual","Direção de arte para a coleção","Design de estampas para hoodies e materiais gráficos","Conceito visual aplicado em mockups de produtos e peças digitais"]},"Frases e composições como \"Be Your Own Protagonist\" e \"Night Storm\" reforçam o posicionamento da marca, estimulando autenticidade e protagonismo na vida real.","O foco foi o desenvolvimento de identidade de marca, direção de arte e design aplicado, alinhando estética contemporânea, moda e comunicação visual."],"entregas":["Logotipo","Direção de arte","Estampas","Mockups"],"link":null},"posters-de-carros":{"descricao":["Criei posters de carros para aprimorar minhas habilidades em design. Além de funcionarem como arte gráfica, também podem ser usados como wallpapers."],"entregas":["Posters","Wallpapers"],"link":null},"gina-organizer-rebranding":{"descricao":["Redesign que fez parte do rebranding da marca Gina Organizer, da personal organizer Regina Silva.","Busquei um conceito mais humanizado, com cores mais neutras e profissionais, sem sair do ar organizado e sem se limitar a duas cores como a marca antiga, o que abriu espaço para mais aplicações e usos."],"entregas":["Logotipo","Paleta","Aplicações"],"link":null},"gina-organizer-social-media":{"descricao":["Fiquei responsável pela criação de toda a identidade visual, além de atuar como social media da Gina Organizer.","Aqui no portfólio estão só alguns posts para exemplificar. Para ver mais, é só entrar no Instagram da Gina."],"entregas":["Identidade visual","Posts","Gestão do perfil"],"link":{"texto":"Ver o Instagram da Gina","url":"https://www.instagram.com/personalorganizergina/"}},"capsula-clube-de-criacao":{"descricao":["Criei um post para o Instagram da agência experimental da Belas Artes, para divulgar as inscrições do concurso para se tornar embaixador do Clube de Criação.","A peça foi feita com a identidade visual da Agência Cápsula."],"entregas":["Post"],"link":null},"inspiracoes":{"descricao":["Slides feitos para mostrar minhas inspirações. Foi um dos meus primeiros trabalhos de criação na faculdade."],"entregas":["Slides"],"link":null},"evotech":{"descricao":["Projeto feito para testar aplicações da identidade visual em caixas de produto, mantendo a mesma linguagem em todas as peças."],"entregas":["Identidade visual","Embalagens"],"link":null},"dom-giolo":{"descricao":["Redesign experimental para uma pizzaria local. O principal objetivo era testar aplicações da marca em caixas de pizza."],"entregas":["Logotipo","Caixas de pizza"],"link":null},"porsche":{"descricao":["Mais um redesign de website, dessa vez da Porsche, para deixar o site mais minimalista e treinar minhas habilidades.","Todas as imagens foram retiradas do site oficial da Porsche nos Estados Unidos."],"entregas":["Layout de site"],"link":null},"disney-plus":{"descricao":["Mais um teste de UI/UX, em que busquei fazer um redesign do site da Disney+, de novo com um ar minimalista e amigável."],"entregas":["Layout de site"],"link":null},"tesla":{"descricao":["Conceito de redesign para a landing page do site da Tesla, feito para testar e treinar habilidades."],"entregas":["Landing page"],"link":null},"progaming-megastore":{"descricao":["Redesign experimental para a loja Progaming Megastore, buscando deixar o site mais moderno e minimalista."],"entregas":["Layout de e-commerce"],"link":null},"nike":{"descricao":["Um projeto mais simples, com o objetivo de fazer uma landing page minimalista e interessante. Foi totalmente experimental e o meu primeiro teste de UI/UX design."],"entregas":["Landing page"],"link":null},"socieats":{"descricao":["A Socieats foi um projeto escolar empreendedor. O objetivo era criar um negócio ligado às ODS 2030 da ONU, então criamos uma hamburgueria que ajudasse ONGs.","Fiquei responsável por toda a identidade visual e pela montagem dos slides, um dos meus primeiros slides 100% autorais."],"entregas":["Identidade visual","Slides"],"link":null}};
 
-/* Áreas que aparecem em "O que eu faço" e nos filtros */
-const AREAS = [
-  { nome: "Social media", texto: "Posts, conteúdo e gestão de perfis com identidade forte." },
-  { nome: "Identidade visual", texto: "Marcas, rebrandings e sistemas visuais do zero." },
-  { nome: "UI/UX e web", texto: "Sites, landing pages e protótipos de app no Figma." },
-  { nome: "Design gráfico", texto: "Posters, peças para campanhas e apresentações." },
-  { nome: "Embalagem", texto: "Aplicação de marca em caixas e produtos." }
-];
-
-/* ======================= daqui para baixo, o site se monta sozinho ======================= */
+/* ---------- utilidades ---------- */
 const $ = s => document.querySelector(s);
-const seta = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.004 9.414l-8.607 8.607-1.414-1.414L14.589 8H7.004V6h11v11h-2V9.414z"/></svg>';
-const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const legenda = p => [p.tipo, p.ano].filter(Boolean).join(" · ");
-const doisDigitos = n => String(n).padStart(2, "0");
+const src = n => "img/p/"+n+".jpg";
+const dim = n => DIM[n] ? `width="${DIM[n][0]}" height="${DIM[n][1]}"` : "";
+const imgTag = (n,alt,extra='') => `<img src="${src(n)}" ${dim(n)} alt="${alt}" loading="lazy" decoding="async" ${extra}>`;
+const meta = p => [p.cliente,p.ano].filter(Boolean).join(" · ");
+const porSlug = s => PROJETOS.find(p=>p.slug===s);
 
-$("#ano").textContent = new Date().getFullYear();
+/* ---------- topo, atalhos, faixa, contato ---------- */
+$("#atalhos").innerHTML = REDES.map(r=>`<a class="chip" href="${r.url}" ${r.url.startsWith('http')?'target="_blank" rel="noopener"':''}>${ico(r.icone)}${r.nome}</a>`).join("") +
+  `<a class="chip" href="#trabalhos">${ico('arrow-down-line')}Ver trabalhos</a>`;
+const faixaUm = AREAS.map(a=>`<span>${a}<img src="img/othiagops-simbolo-azul.svg" alt="" width="44" height="18"></span>`).join("");
+$("#faixa").innerHTML = faixaUm+faixaUm;
+$("#btn-email").innerHTML = ico('mail-line')+"othiagops@gmail.com";
+const textoCopiar = ico('file-copy-line')+"Copiar e-mail";
+$("#copiar").innerHTML = textoCopiar;
+$("#copiar").addEventListener("click", async e=>{
+  try{await navigator.clipboard.writeText("othiagops@gmail.com");e.currentTarget.innerHTML=ico('check-line')+"E-mail copiado";setTimeout(()=>$("#copiar").innerHTML=textoCopiar,2200)}catch(_){location.href="mailto:othiagops@gmail.com"}
+});
+$("#redes").innerHTML = REDES.map(r=>`<a href="${r.url}" ${r.url.startsWith('http')?'target="_blank" rel="noopener"':''}><span class="rede-esq">${ico(r.icone)}<span><b>${r.nome}</b><small>${r.user}</small></span></span>${ico('arrow-right-up-line','ico seta')}</a>`).join("");
 
-/* números */
-const anos = PROJETOS.map(p => +p.ano).filter(Boolean);
-$("#numeros").innerHTML = [
-  [PROJETOS.length, "projetos no portfólio"],
-  [new Set(PROJETOS.flatMap(p => p.categorias)).size, "áreas de atuação"],
-  [anos.length ? Math.min(...anos) : "—", "criando desde"],
-  ["PP", "Publicidade e Propaganda na Belas Artes"]
-].map(([n, t]) => `<div class="numero revela"><b>${n}</b><span>${t}</span></div>`).join("");
+/* ---------- listas ---------- */
+const destaques = PROJETOS.filter(p=>p.grupo==="destaque");
+$("#obras").innerHTML = destaques.map((p,i)=>`
+  <article class="obra" data-slug="${p.slug}">
+    <a class="obra-midia mascara" href="#projeto-${p.slug}" aria-label="Ver projeto ${p.titulo}">
+      <div class="moldura">${p.video
+        ? `<video src="${p.video}" poster="${p.poster}" muted loop playsinline preload="none" data-auto></video>`
+        : imgTag(p.capa,"")}</div>
+      ${p.video?'<span class="selo-video"><i></i>Vídeo</span>':''}
+    </a>
+    <div class="obra-info rv">
+      <span class="obra-n">${String(i+1).padStart(2,"0")}</span>
+      <h3 class="obra-t">${p.titulo}</h3>
+      <p class="obra-meta">${meta(p)}</p>
+      <p class="obra-resumo">${p.resumo}</p>
+      <ul class="tags">${p.tags.map(t=>`<li>${t}</li>`).join("")}</ul>
+      <a class="ver" href="#projeto-${p.slug}">Ver projeto ${ico('arrow-right-line')}</a>
+    </div>
+  </article>`).join("");
 
-/* serviços */
-$("#lista-servicos").innerHTML = AREAS.map((a, i) => {
-  const q = PROJETOS.filter(p => p.categorias.includes(a.nome)).length;
-  return `<li class="servico revela"><button data-area="${esc(a.nome)}"><span class="i">${doisDigitos(i + 1)}</span><span class="t">${esc(a.nome)}</span><span class="d">${esc(a.texto)}</span><span class="q">${q} ${q === 1 ? "projeto" : "projetos"}</span>${seta}</button></li>`;
-}).join("");
-document.querySelectorAll(".servico button").forEach(b => b.addEventListener("click", () => {
-  filtrar(b.dataset.area);
-  $("#trabalhos").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-}));
-
-/* destaques */
-const destaques = PROJETOS.filter(p => p.destaque);
-$("#trilho").innerHTML = destaques.map((p, i) => `
-  <a class="destaque" href="#projeto-${p.slug}">
-    <div class="foto"><img src="${p.capa}" alt="${esc(p.titulo)}" loading="lazy"></div>
-    <div class="meta"><span class="num">${doisDigitos(i + 1)}</span><div><h3>${esc(p.titulo)}</h3><div class="tipo">${esc(legenda(p))}</div></div><span class="ir">${seta}</span></div>
+$("#grade").innerHTML = PROJETOS.filter(p=>p.grupo==="mais").map(p=>`
+  <a class="card rv" href="#projeto-${p.slug}">
+    <div class="card-midia">${imgTag(p.capa,"")}</div>
+    <div class="card-rodape"><div><h3>${p.titulo}</h3><p>${p.tipo}</p></div>${ico('arrow-right-up-line')}</div>
   </a>`).join("");
-const trilho = $("#trilho");
-const passo = () => trilho.querySelector(".destaque").offsetWidth + 20;
-$("#seta-esq").onclick = () => trilho.scrollBy({ left: -passo(), behavior: "smooth" });
-$("#seta-dir").onclick = () => trilho.scrollBy({ left: passo(), behavior: "smooth" });
-const atualizaSetas = () => {
-  $("#seta-esq").disabled = trilho.scrollLeft < 8;
-  $("#seta-dir").disabled = trilho.scrollLeft + trilho.clientWidth > trilho.scrollWidth - 8;
-};
-trilho.addEventListener("scroll", atualizaSetas, { passive: true }); atualizaSetas();
 
-/* índice com filtros */
-$("#grade").innerHTML = PROJETOS.map(p => `
-  <a class="cartao revela" href="#projeto-${p.slug}" data-cats="${esc(p.categorias.join("|"))}">
-    <div class="foto"><img src="${p.capa}" alt="${esc(p.titulo)}" loading="lazy"></div>
-    <h3>${esc(p.titulo)}</h3><div class="tipo">${esc(legenda(p))}</div>
-  </a>`).join("");
-const nomesFiltro = ["Todos", ...AREAS.map(a => a.nome)];
-$("#filtros").innerHTML = nomesFiltro.map(n => {
-  const q = n === "Todos" ? PROJETOS.length : PROJETOS.filter(p => p.categorias.includes(n)).length;
-  return `<button class="pilula" data-f="${esc(n)}" aria-pressed="${n === "Todos"}">${esc(n)} <span class="n">${q}</span></button>`;
-}).join("");
-function filtrar(area) {
-  let q = 0;
-  document.querySelectorAll(".cartao").forEach(c => {
-    const ok = area === "Todos" || c.dataset.cats.split("|").includes(area);
-    c.classList.toggle("some", !ok); if (ok) { q++; c.classList.add("visivel"); }
+$("#lista-arquivo").innerHTML = PROJETOS.filter(p=>p.grupo==="arquivo").map(p=>`
+  <li class="rv"><a href="#projeto-${p.slug}" data-capa="${src(p.capa)}">
+    <span class="ano">${p.ano||"Estudo"}</span><span class="nome">${p.titulo}</span><span class="tipo">${p.tipo}</span>${ico('arrow-right-up-line')}
+  </a></li>`).join("");
+
+/* espiar no arquivo */
+const espiar=$("#espiar"), espiarImg=espiar.querySelector("img");
+document.querySelectorAll("#lista-arquivo a").forEach(a=>{
+  a.addEventListener("mouseenter",()=>{espiarImg.src=a.dataset.capa;espiar.classList.add("on")});
+  a.addEventListener("mouseleave",()=>espiar.classList.remove("on"));
+});
+addEventListener("mousemove",e=>{if(espiar.classList.contains("on")){espiar.style.left=(e.clientX+190)+"px";espiar.style.top=e.clientY+"px"}},{passive:true});
+
+/* ---------- revelar ao rolar ---------- */
+function observar(raiz){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visto");io.unobserve(e.target)}}),{root:raiz||null,rootMargin:"0px 0px -8% 0px",threshold:.08});
+  (raiz||document).querySelectorAll(".rv:not(.visto),.mascara:not(.visto)").forEach(el=>io.observe(el));
+}
+/* vídeos tocam só quando visíveis */
+const ioVideo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload="auto";v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
+document.querySelectorAll("video[data-auto]").forEach(v=>ioVideo.observe(v));
+
+/* topo some ao descer, volta ao subir */
+let ultimo=0;
+addEventListener("scroll",()=>{const y=scrollY,t=$("#topo");t.classList.toggle("solido",y>40);t.classList.toggle("escondido",y>ultimo&&y>500);ultimo=y},{passive:true});
+
+/* ---------- entrada ---------- */
+function comecar(){document.body.classList.add("pronto");observar()}
+(function entrada(){
+  const html=document.documentElement;
+  if(html.classList.contains("sem-entrada")){comecar();return}
+  html.classList.add("travado");
+  const num=$("#num"),barra=$("#barra"),t0=performance.now(),dur=1500;
+  (function passo(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);num.textContent=String(Math.round(e*100)).padStart(3,"0");barra.style.transform=`scaleX(${e})`;
+    if(k<1)requestAnimationFrame(passo);else setTimeout(()=>{$("#entrada").classList.add("sai");html.classList.remove("travado");sessionStorage.setItem("othiagops-entrou","1");setTimeout(comecar,250)},200)})(t0);
+})();
+
+/* ---------- página do projeto ---------- */
+const painel=$("#projeto");
+function textoHTML(p){
+  const d=Array.isArray(p.descricao)?p.descricao:(TEXTOS[p.descricao]||{}).descricao||[];
+  return d.map(b=>{
+    if(typeof b==="string")return `<p>${b}</p>`;
+    if(b.lead)return `<p class="lead">${b.lead}</p>`;
+    let h=b.titulo?`<h3>${b.titulo}</h3>`:"";
+    if(b.texto)h+=`<p>${b.texto}</p>`;
+    if(b.lista)h+=`<ul>${b.lista.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+    return h;
+  }).join("");
+}
+function galeriaHTML(p){
+  let out="",fila=[],tipoFila="";
+  const solta=()=>{if(!fila.length)return;const c=tipoFila==="terco"?"c3":tipoFila==="meia"?"c2":"";out+=`<div class="g-linha ${c}">${fila.join("")}</div>`;fila=[];tipoFila=""};
+  (p.galeria||[]).forEach(g=>{
+    if(g.sub){solta();out+=`<h3 class="g-sub rv">${g.sub}</h3>${g.texto?`<p class="rv">${g.texto}</p>`:""}`;return}
+    if(g.video){solta();out+=`<div class="g-item rv"><video src="${g.video}" poster="${g.poster||""}" controls playsinline preload="metadata" aria-label="${g.legenda||"Vídeo"}"></video></div>`;return}
+    if(g.rolagem){solta();out+=`<div class="rolagem rv"><div class="rolagem-barra"><i></i><i></i><i></i></div><div class="rolagem-tela" tabindex="0" aria-label="Página completa, role para ver">${imgTag(g.rolagem,"Página completa do projeto "+p.titulo)}</div>${g.legenda?`<small>${g.legenda}</small>`:""}</div>`;return}
+    const l=g.larg||"cheia";
+    if(l==="cheia"){solta();out+=`<div class="g-item mascara">${imgTag(g.img,"Peça do projeto "+p.titulo)}</div>`;return}
+    if(tipoFila&&tipoFila!==l)solta();
+    tipoFila=l;fila.push(`<div class="g-item mascara">${imgTag(g.img,"Peça do projeto "+p.titulo)}</div>`);
+    if((l==="meia"&&fila.length===2)||(l==="terco"&&fila.length===3))solta();
   });
-  document.querySelectorAll("#filtros .pilula").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === area));
-  $("#contagem").textContent = area === "Todos" ? `${q} projetos de social media, marca, web e design.` : `${q} ${q === 1 ? "projeto" : "projetos"} em ${area.toLowerCase()}.`;
+  solta();return out;
 }
-document.querySelectorAll("#filtros .pilula").forEach(b => b.addEventListener("click", () => filtrar(b.dataset.f)));
-filtrar("Todos");
-
-/* vitrine da abertura */
-const vit = $("#vitrine");
-vit.insertAdjacentHTML("afterbegin", destaques.map((p, i) => `<img src="${p.capa}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join(""));
-const fotosVit = vit.querySelectorAll("img"); let iv = 0, timer;
-function mostraVitrine(i) {
-  fotosVit.forEach((f, k) => f.classList.toggle("ativa", k === i));
-  const p = destaques[i];
-  $("#vitrine-titulo").textContent = p.titulo;
-  $("#vitrine-tipo").textContent = p.tipo;
-  $("#vitrine-contador").textContent = `${doisDigitos(i + 1)} / ${doisDigitos(destaques.length)}`;
-  vit.href = `#projeto-${p.slug}`; vit.setAttribute("aria-label", `Abrir ${p.titulo}`);
-  const barra = $("#vitrine-barra"); barra.classList.remove("anda"); void barra.offsetWidth; barra.classList.add("anda");
-}
-function rodaVitrine() { clearInterval(timer); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; timer = setInterval(() => { iv = (iv + 1) % destaques.length; mostraVitrine(iv); }, 3600); }
-mostraVitrine(0); rodaVitrine();
-vit.addEventListener("mouseenter", () => clearInterval(timer));
-vit.addEventListener("mouseleave", rodaVitrine);
-
-/* topo muda ao rolar */
-const topo = $("#topo");
-addEventListener("scroll", () => topo.classList.toggle("rolou", scrollY > 24), { passive: true });
-
-/* revelar ao rolar */
-const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
-document.querySelectorAll(".revela").forEach((el, i) => { el.style.transitionDelay = (el.closest(".abertura") ? i * 70 : 0) + "ms"; obs.observe(el); });
-
-/* página do projeto */
-const painel = $("#projeto"), conteudo = $("#projeto-conteudo");
-function blocoTexto(d) {
-  if (typeof d === "string") return `<p>${esc(d)}</p>`;
-  return `${d.titulo ? `<h3>${esc(d.titulo)}</h3>` : ""}<ul>${d.lista.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
-}
-function abreProjeto(slug) {
-  const i = PROJETOS.findIndex(p => p.slug === slug);
-  if (i < 0) return fechaProjeto(true);
-  const p = PROJETOS[i], ant = PROJETOS[(i - 1 + PROJETOS.length) % PROJETOS.length], prox = PROJETOS[(i + 1) % PROJETOS.length];
-  conteudo.innerHTML = `
-    <header class="projeto-cabeca"><div class="envoltorio">
-      <div class="tipo">${esc(p.categorias.join(" · "))}</div>
-      <h1 id="projeto-titulo">${esc(p.titulo)}</h1>
-    </div></header>
-    <div class="envoltorio">
-      <div class="projeto-capa"><img src="${p.capa}" alt="${esc(p.titulo)}"></div>
-      <div class="projeto-corpo">
-        <dl class="ficha">
-          <div><dt>Cliente</dt><dd>${esc(p.cliente)}</dd></div>
-          ${p.ano ? `<div><dt>Ano</dt><dd>${esc(p.ano)}</dd></div>` : ""}
-          <div><dt>Tipo</dt><dd>${esc(p.tipo)}</dd></div>
-          ${p.entregas && p.entregas.length ? `<div><dt>Entregas</dt><dd>${esc(p.entregas.join(", "))}</dd></div>` : ""}
-          ${p.link ? `<a class="botao botao-principal" href="${esc(p.link.url)}" target="_blank" rel="noopener">${esc(p.link.texto)} ${seta}</a>` : ""}
+function abrir(slug){
+  const p=porSlug(slug);if(!p)return fechar(true);
+  const i=PROJETOS.indexOf(p),prox=PROJETOS[(i+1)%PROJETOS.length];
+  const t=TEXTOS[p.descricao]||{};
+  const entregas=(p.entregas||t.entregas||[]).join(", ");
+  const link=p.link||t.link;
+  painel.innerHTML=`
+    <div class="p-topo"><div class="wrap">
+      <button class="p-voltar" id="p-fechar" type="button">${ico('arrow-left-line')}Voltar</button>
+      <img src="img/othiagops-simbolo-azul.svg" alt="othiagops" width="44" height="18">
+    </div></div>
+    <div class="wrap">
+      <header class="p-cab">
+        <p class="p-tipo rv">${p.tipo}</p>
+        <h1 class="p-titulo rv">${p.titulo}</h1>
+        <dl class="p-ficha rv">
+          <div><dt>Cliente</dt><dd>${p.cliente}</dd></div>
+          <div><dt>Ano</dt><dd>${p.ano||"Estudo pessoal"}</dd></div>
+          ${p.papel?`<div><dt>Meu papel</dt><dd>${p.papel}</dd></div>`:""}
+          ${entregas?`<div><dt>Entregas</dt><dd>${entregas}</dd></div>`:""}
         </dl>
-        <div class="texto-projeto">${p.descricao.map(blocoTexto).join("")}</div>
+      </header>
+      <div class="p-corpo">
+        <h2 class="rv">Sobre o projeto</h2>
+        <div class="p-texto rv">${textoHTML(p)}${link?`<a class="btn btn-linha p-link" href="${link.url}" target="_blank" rel="noopener">${link.texto} ${ico('arrow-right-up-line')}</a>`:""}</div>
       </div>
-      ${p.imagens && p.imagens.length ? `<div class="galeria">${p.imagens.map((src, k) => `<img src="${src}" alt="${esc(p.titulo)}, imagem ${k + 1}" loading="lazy" class="${k % 3 === 0 ? "larga" : ""}">`).join("")}</div>` : ""}
-      <nav class="proximos" aria-label="Outros projetos">
-        <a href="#projeto-${ant.slug}"><small>← Anterior</small><strong>${esc(ant.titulo)}</strong></a>
-        <a href="#projeto-${prox.slug}"><small>Próximo →</small><strong>${esc(prox.titulo)}</strong></a>
-      </nav>
+      <div class="galeria">${galeriaHTML(p)}</div>
+      <a class="proximo" href="#projeto-${prox.slug}"><small>Próximo projeto</small><b>${prox.titulo} ${ico('arrow-right-line')}</b></a>
     </div>`;
-  painel.scrollTop = 0;
-  painel.classList.add("aberto"); painel.setAttribute("aria-hidden", "false");
-  document.body.classList.add("travado");
-  document.title = `${p.titulo} · Thiago Silva`;
-  $("#fechar").focus({ preventScroll: true });
+  painel.scrollTop=0;
+  document.documentElement.classList.add("travado");
+  painel.classList.add("aberto");
+  document.title=p.titulo+" · othiagops";
+  $("#p-fechar").addEventListener("click",()=>fechar());
+  setTimeout(()=>observar(painel),60);
+  painel.focus({preventScroll:true});
 }
-let ultimoScroll = 0;
-function fechaProjeto(trocaHash) {
-  painel.classList.remove("aberto"); painel.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("travado");
-  document.title = "Thiago Silva · Portfólio";
-  if (trocaHash && location.hash.startsWith("#projeto-")) history.replaceState(null, "", location.pathname + location.search + "#trabalhos");
+let prof=0;
+function fechar(semHistorico){
+  painel.classList.remove("aberto");
+  document.documentElement.classList.remove("travado");
+  document.title="Thiago Silva · othiagops · Social media, marketing e design";
+  painel.querySelectorAll("video").forEach(v=>v.pause());
+  if(semHistorico)return;
+  if(prof>0){const n=prof;prof=0;history.go(-n)}else history.replaceState(null,"",location.pathname+"#trabalhos");
 }
-function rota() {
-  const m = location.hash.match(/^#projeto-([\w-]+)/);
-  if (m) { if (!painel.classList.contains("aberto")) ultimoScroll = scrollY; abreProjeto(m[1]); }
-  else if (painel.classList.contains("aberto")) { fechaProjeto(false); scrollTo(0, ultimoScroll); }
+function rota(){
+  const m=location.hash.match(/^#projeto-(.+)$/);
+  if(m)abrir(decodeURIComponent(m[1]));else{prof=0;if(painel.classList.contains("aberto"))fechar(true)}
 }
-$("#fechar").onclick = () => { fechaProjeto(true); scrollTo(0, ultimoScroll); };
-addEventListener("keydown", e => { if (e.key === "Escape" && painel.classList.contains("aberto")) $("#fechar").click(); });
-addEventListener("hashchange", rota);
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#projeto-"]');
+  if(a){prof++;return}
+  const o=e.target.closest(".obra");if(o){prof++;location.hash="projeto-"+o.dataset.slug}
+});
+addEventListener("hashchange",rota);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&painel.classList.contains("aberto"))fechar()});
 rota();
 </script>
 </body>
