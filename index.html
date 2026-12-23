@@ -492,7 +492,7 @@ const AREAS = ["Branding","Eventos","IA aplicada ao marketing","Design","Marketi
 
 const PROJETOS = [
   {
-    slug:"eurecar", grupo:"destaque", titulo:"Eurecar", ano:"2026",
+    slug:"eurecar", grupo:"destaque", titulo:"Eurecar", ano:"2026", data:"Ano todo de 2026",
     cliente:"TCC · Publicidade e Propaganda, Belas Artes",
     tipo:"Direção de criação · Marca · Produto",
     resumo:"Nosso TCC, aprovado com nota 10: uma plataforma que recomenda carros a partir da sua rotina, e não da marca ou do modelo.",
@@ -526,7 +526,7 @@ const PROJETOS = [
     ]
   },
   {
-    slug:"nova8e10", grupo:"destaque", titulo:"Nova8é10", ano:"2026",
+    slug:"nova8e10", grupo:"destaque", titulo:"Nova8é10", ano:"2026", data:"Ano todo de 2026",
     cliente:"Nova8 Cybersecurity", tipo:"Campanha institucional · 10 anos",
     resumo:"A campanha dos 10 anos da Nova8, que idealizei e acompanhei da primeira ideia ao encerramento, ao longo de 2026.",
     tags:["Conceito criativo","Campanha","Press kit","Site"], capa:"nova8e10-video",
@@ -545,7 +545,7 @@ const PROJETOS = [
     ]
   },
   {
-    slug:"mind-the-sec-2026", grupo:"destaque", titulo:"Mind The Sec 2026", ano:"2026",
+    slug:"mind-the-sec-2026", grupo:"destaque", titulo:"Mind The Sec 2026", ano:"2026", data:"Setembro de 2026",
     cliente:"Nova8 Cybersecurity", tipo:"Evento · Ativação de marca",
     resumo:"Minha terceira edição do Mind The Sec: mais de 3 mil pessoas no estande da Nova8 e uma campanha de adoção de patinhos de borracha.",
     tags:["Eventos","Ativação de marca","Campanha","Geração de leads"], capa:"mts26-estande",
@@ -589,7 +589,7 @@ const PROJETOS = [
     ]
   },
   {
-    slug:"evento-de-canais-2026", grupo:"destaque", titulo:"Evento de Canais 2026", ano:"2026",
+    slug:"evento-de-canais-2026", grupo:"destaque", titulo:"Evento de Canais 2026", ano:"2026", data:"Março de 2026",
     cliente:"Nova8 Cybersecurity", tipo:"Evento corporativo · Marketing de canais",
     resumo:"A segunda edição do nosso kick-off anual com fabricantes, revendas e parceiros, que organizei com o time no ano dos 10 anos da Nova8.",
     tags:["Eventos","Marketing B2B","Produção","Experiência"], capa:"canais26-trofeus",
@@ -625,7 +625,7 @@ const PROJETOS = [
     galeria:[{img:"idnty-1",larg:"cheia"},{img:"idnty-2",larg:"meia"},{img:"idnty-3",larg:"meia"},{img:"idnty-4",larg:"cheia"}]
   },
   {
-    slug:"mind-the-sec-2025", grupo:"mais", titulo:"Mind The Sec 2025", ano:"2025",
+    slug:"mind-the-sec-2025", grupo:"mais", titulo:"Mind The Sec 2025", ano:"2025", data:"Setembro de 2025",
     cliente:"Nova8 Cybersecurity", tipo:"Evento · Experiência de marca",
     resumo:"Minha segunda edição do Mind The Sec, ainda como estagiário: game, concurso cultural e uma pesquisa que virou o material Cibersegurança 2026.",
     tags:["Eventos","Experiência de marca","Social media","Pesquisa"], capa:"mts25-equipe",
@@ -647,7 +647,7 @@ const PROJETOS = [
     ]
   },
   {
-    slug:"mind-the-sec-2024", grupo:"mais", titulo:"Mind The Sec 2024", ano:"2024",
+    slug:"mind-the-sec-2024", grupo:"mais", titulo:"Mind The Sec 2024", ano:"2024", data:"Setembro de 2024",
     cliente:"Nova8 Cybersecurity", tipo:"Evento · Ativações de marca",
     resumo:"Minha primeira edição do Mind The Sec, como estagiário: o martelo de força da Checkmarx e o lançamento da Upwind no Brasil.",
     tags:["Eventos","Ativação de marca","Social media"], capa:"mts24-equipe",
@@ -743,7 +743,8 @@ const $ = s => document.querySelector(s);
 const src = n => "img/p/"+n+".jpg";
 const dim = n => DIM[n] ? `width="${DIM[n][0]}" height="${DIM[n][1]}"` : "";
 const imgTag = (n,alt,extra='') => `<img src="${src(n)}" ${dim(n)} alt="${alt}" loading="lazy" decoding="async" ${extra}>`;
-const meta = p => [p.cliente,p.ano].filter(Boolean).join(" · ");
+const quando = p => p.data||p.ano||"";
+const meta = p => [p.cliente,quando(p)].filter(Boolean).join(" · ");
 const porSlug = s => PROJETOS.find(p=>p.slug===s);
 
 /* ---------- topo, atalhos, faixa, contato ---------- */
@@ -809,7 +810,7 @@ $("#obras").innerHTML = destaques.map((p,i)=>`
 $("#grade").innerHTML = PROJETOS.filter(p=>p.grupo==="mais").map(p=>`
   <a class="card rv" href="#projeto-${p.slug}">
     <div class="card-midia">${capaHTML(p)}</div>
-    <div class="card-rodape"><div><h3>${p.titulo}</h3><p>${p.tipo}</p></div>${ico('arrow-right-up-line')}</div>
+    <div class="card-rodape"><div><h3>${p.titulo}</h3><p>${[p.tipo,quando(p)].filter(Boolean).join(" · ")}</p></div>${ico('arrow-right-up-line')}</div>
   </a>`).join("");
 
 $("#lista-arquivo").innerHTML = PROJETOS.filter(p=>p.grupo==="arquivo").map(p=>`
@@ -903,7 +904,7 @@ function abrir(slug){
         <h1 class="p-titulo rv">${p.titulo}</h1>
         <dl class="p-ficha rv">
           <div><dt>Cliente</dt><dd>${p.cliente}</dd></div>
-          ${p.ano?`<div><dt>Ano</dt><dd>${p.ano}</dd></div>`:""}
+          ${quando(p)?`<div><dt>${p.data?"Data":"Ano"}</dt><dd>${quando(p)}</dd></div>`:""}
           ${p.papel?`<div><dt>Meu papel</dt><dd>${p.papel}</dd></div>`:""}
           ${entregas?`<div><dt>Entregas</dt><dd>${entregas}</dd></div>`:""}
           ${p.equipe?`<div><dt>Equipe</dt><dd>${p.equipe}</dd></div>`:""}
