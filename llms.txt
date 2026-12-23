@@ -51,11 +51,11 @@
 
 ## Arquivo: estudos de UI e primeiros trabalhos
 
-- [Porsche · Redesign do site](https://othiagops.github.io/projeto-porsche): Estudo de UI: um redesign mais minimalista do site da Porsche, com a página completa para rolar. (Redesign de site, 2020–2023)
-- [Disney+ · Redesign](https://othiagops.github.io/projeto-disney-plus): Estudo de UI: redesign do site da Disney+, com visual minimalista e amigável. (Redesign de site, 2020–2023)
-- [Tesla · Landing page](https://othiagops.github.io/projeto-tesla): Estudo de UI: conceito de redesign para a landing page da Tesla. (Landing page, 2020–2023)
-- [Progaming Megastore](https://othiagops.github.io/projeto-progaming-megastore): Estudo de UI: redesign do e-commerce da Progaming Megastore, mais moderno e minimalista. (Redesign de e-commerce, 2020–2023)
-- [Nike · Landing page](https://othiagops.github.io/projeto-nike): Meu primeiro estudo de UI: uma landing page minimalista para a Nike. (Meu primeiro estudo de UI, 2020–2023)
+- [Porsche · Redesign do site](https://othiagops.github.io/projeto-porsche): Estudo de UI: um redesign mais minimalista do site da Porsche, com a página completa para rolar. (Redesign de site, Entre 2020 e 2023)
+- [Disney+ · Redesign](https://othiagops.github.io/projeto-disney-plus): Estudo de UI: redesign do site da Disney+, com visual minimalista e amigável. (Redesign de site, Entre 2020 e 2023)
+- [Tesla · Landing page](https://othiagops.github.io/projeto-tesla): Estudo de UI: conceito de redesign para a landing page da Tesla. (Landing page, Entre 2020 e 2023)
+- [Progaming Megastore](https://othiagops.github.io/projeto-progaming-megastore): Estudo de UI: redesign do e-commerce da Progaming Megastore, mais moderno e minimalista. (Redesign de e-commerce, Entre 2020 e 2023)
+- [Nike · Landing page](https://othiagops.github.io/projeto-nike): Meu primeiro estudo de UI: uma landing page minimalista para a Nike. (Meu primeiro estudo de UI, Entre 2020 e 2023)
 - [Socieats](https://othiagops.github.io/projeto-socieats): Projeto empreendedor da escola: uma hamburgueria ligada aos ODS da ONU, em que fiz a identidade visual e os slides. (Identidade e apresentação, 2021)
 
 ## In English
@@ -97,9 +97,9 @@ Thiago Silva (othiagops) is a Junior Marketing Analyst at Nova8 Cybersecurity, a
 
 ### Archive: UI studies and early work
 
-- [Porsche · Website redesign](https://othiagops.github.io/en/projeto-porsche): UI study: a more minimal redesign of the Porsche website, shown as a full page you can scroll. (Website redesign, 2020–2023)
-- [Disney+ · Redesign](https://othiagops.github.io/en/projeto-disney-plus): UI study: a minimal, friendly redesign of the Disney+ website. (Website redesign, 2020–2023)
-- [Tesla · Landing page](https://othiagops.github.io/en/projeto-tesla): UI study: a redesign concept for the Tesla landing page. (Landing page, 2020–2023)
-- [Progaming Megastore](https://othiagops.github.io/en/projeto-progaming-megastore): UI study: a more modern, minimal redesign of the Progaming Megastore online store. (E-commerce redesign, 2020–2023)
-- [Nike · Landing page](https://othiagops.github.io/en/projeto-nike): My first UI study: a minimal landing page for Nike. (My first UI study, 2020–2023)
+- [Porsche · Website redesign](https://othiagops.github.io/en/projeto-porsche): UI study: a more minimal redesign of the Porsche website, shown as a full page you can scroll. (Website redesign, Between 2020 and 2023)
+- [Disney+ · Redesign](https://othiagops.github.io/en/projeto-disney-plus): UI study: a minimal, friendly redesign of the Disney+ website. (Website redesign, Between 2020 and 2023)
+- [Tesla · Landing page](https://othiagops.github.io/en/projeto-tesla): UI study: a redesign concept for the Tesla landing page. (Landing page, Between 2020 and 2023)
+- [Progaming Megastore](https://othiagops.github.io/en/projeto-progaming-megastore): UI study: a more modern, minimal redesign of the Progaming Megastore online store. (E-commerce redesign, Between 2020 and 2023)
+- [Nike · Landing page](https://othiagops.github.io/en/projeto-nike): My first UI study: a minimal landing page for Nike. (My first UI study, Between 2020 and 2023)
 - [Socieats](https://othiagops.github.io/en/projeto-socieats): A school entrepreneurship project: a burger place tied to the UN Sustainable Development Goals, where I did the visual identity and the slides. (Identity and presentation, 2021)
