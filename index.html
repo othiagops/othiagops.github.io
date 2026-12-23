@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CW5twC4dfsEL4h1/BoyeL82ARgcwtj1gkuRNM8WxXAg=' 'sha256-VEzkI9vYGmrcV0+zRSSZt9525YhFxUv2e6jjd467Z70='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CW5twC4dfsEL4h1/BoyeL82ARgcwtj1gkuRNM8WxXAg=' 'sha256-cBwTOlSWnFlkFvQqeR3nFGP4xXeEjv+NrW1k9AUGn1Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thiago Silva · othiagops · Branding, eventos, IA e design</title>
@@ -1277,7 +1277,25 @@ if(/^#projeto-/.test(location.hash)){
 }else if(tipoNav==="reload"||tipoNav==="back_forward"){
   history.replaceState({n:0},"",location.href);
 }
+// F5 com a página já aberta volta ao mesmo ponto (na home e dentro do projeto). Uma visita nova, ou a aba
+// fechada e aberta de novo, começa do início: o ponto fica só no sessionStorage desta aba.
+const POS="othiagops-pos";
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+let posGuardada=null;
+if(tipoNav==="reload"){try{posGuardada=JSON.parse(sessionStorage.getItem(POS)||"null")}catch(e){}}
+function guardaPos(){try{sessionStorage.setItem(POS,JSON.stringify({y:Math.round(scrollY),p:painel.classList.contains("aberto")?Math.round(painel.scrollTop):0,s:painel.classList.contains("aberto")?atual:""}))}catch(e){}}
+let tGuarda=0;const agGuarda=()=>{clearTimeout(tGuarda);tGuarda=setTimeout(guardaPos,150)};
+addEventListener("scroll",agGuarda,{passive:true});painel.addEventListener("scroll",agGuarda,{passive:true});
+addEventListener("pagehide",guardaPos);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")guardaPos()});
+if(posGuardada&&/^#projeto-/.test(location.hash))painel.style.transition="none";
 rota();
+if(posGuardada){
+  const pos=posGuardada,raiz=document.documentElement;
+  const vai=()=>{raiz.style.scrollBehavior="auto";scrollTo(0,pos.y||0);
+    if(pos.s&&pos.s===atual)painel.scrollTop=pos.p||0;raiz.style.scrollBehavior=""};
+  vai();requestAnimationFrame(vai);addEventListener("load",()=>{vai();setTimeout(vai,120);painel.style.transition=""});
+}else painel.style.transition="";
 
 // Tema claro e escuro: abre no escuro e lembra a escolha da pessoa.
 (function(){
