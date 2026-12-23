@@ -93,6 +93,8 @@ html.sem-entrada .entrada{display:none}
 .pronto .fade{opacity:1;transform:none}
 .pronto .fade.d1{transition-delay:.35s}.pronto .fade.d2{transition-delay:.45s}.pronto .fade.d3{transition-delay:.55s}
 @media (max-width:860px){.abertura-base{grid-template-columns:1fr;gap:24px}.atalhos{justify-content:flex-start}}
+@media (max-width:760px){.titulo-gigante{font-size:clamp(50px,15vw,110px)}}
+.obra-midia.contem img{object-fit:contain;background:#0c0c0c}
 
 /* ---------- Faixa ---------- */
 .faixa{border-top:1px solid var(--fio);border-bottom:1px solid var(--fio);overflow:hidden;padding:22px 0;white-space:nowrap}
@@ -265,6 +267,7 @@ section{position:relative}
 .proximo b .ico{width:.6em;height:.6em;transition:transform .5s var(--ease)}
 .proximo:hover b{color:var(--azul-claro)}
 .proximo:hover b .ico{transform:translateX(12px) rotate(-45deg)}
+@media (max-width:760px){.p-titulo{font-size:clamp(48px,13vw,100px)}}
 @media (max-width:860px){.p-ficha{grid-template-columns:1fr 1fr}.p-corpo{grid-template-columns:1fr}.g-linha.c3{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.g-linha.c2{grid-template-columns:1fr}}
 
@@ -437,7 +440,6 @@ const PROJETOS = [
       {titulo:"O desafio", texto:"Conciliamos duas jornadas: acesso direto ao catálogo para quem já sabe o que procura e uma experiência de descoberta para quem ainda precisa de orientação. Depois de testar o protótipo com cinco pessoas, refinamos a navegação e a forma de apresentar as informações."},
       "O que eu mais gosto nessa história é que a ideia nos acompanhou a graduação inteira. Cada disciplina, professor e projeto deixou alguma coisa que levamos para a banca, em novembro de 2026."
     ],
-    entregas:["Direção de criação","Identidade visual","Direção de arte","Protótipo"],
     galeria:[
       {video:"media/eurecar-tcc.mp4", poster:"media/eurecar-tcc-poster.jpg", legenda:"Motion de apresentação da Eurecar"},
       {img:"eurecar-tcc-32", larg:"meia"},{img:"eurecar-tcc-40", larg:"meia"},
@@ -472,7 +474,7 @@ const PROJETOS = [
     slug:"posters-de-carros", grupo:"destaque", titulo:"Posters de carros", ano:"2023",
     cliente:"Projeto pessoal", tipo:"Posters e wallpapers",
     resumo:"Uma série de posters dos carros que eu amo, pensada para virar quadro ou wallpaper.",
-    tags:["Composição","Tipografia","Tratamento de imagem"], capa:"posters-capa", descricao:"posters-de-carros",
+    tags:["Composição","Tipografia","Tratamento de imagem"], capa:"posters-capa", contem:true, descricao:"posters-de-carros",
     galeria:[1,2,3,4,5,6,7,8,9,10,11].map(i=>({img:"posters-"+i,larg:"terco"}))
   },
   {
@@ -538,7 +540,7 @@ $("#redes").innerHTML = REDES.map(r=>`<a href="${r.url}" ${r.url.startsWith('htt
 const destaques = PROJETOS.filter(p=>p.grupo==="destaque");
 $("#obras").innerHTML = destaques.map((p,i)=>`
   <article class="obra" data-slug="${p.slug}">
-    <a class="obra-midia mascara${p.video?' tem-video':''}" href="#projeto-${p.slug}" aria-label="Ver projeto ${p.titulo}">
+    <a class="obra-midia mascara${p.video?' tem-video':''}${p.contem?' contem':''}" href="#projeto-${p.slug}" aria-label="Ver projeto ${p.titulo}">
       <div class="moldura">${p.video
         ? `<video src="${p.video}" poster="${p.poster}" muted loop playsinline preload="none" data-auto></video>`
         : imgTag(p.capa,"")}</div>
@@ -575,7 +577,7 @@ addEventListener("mousemove",e=>{if(espiar.classList.contains("on")){espiar.styl
 
 /* ---------- revelar ao rolar ---------- */
 function observar(raiz){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visto");io.unobserve(e.target)}}),{root:raiz||null,rootMargin:"0px 0px -8% 0px",threshold:.08});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visto");io.unobserve(e.target)}}),{root:raiz||null,rootMargin:"0px 0px -6% 0px",threshold:0});
   (raiz||document).querySelectorAll(".rv:not(.visto),.mascara:not(.visto)").forEach(el=>io.observe(el));
 }
 /* vídeos tocam só quando visíveis */
