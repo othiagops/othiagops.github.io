@@ -142,6 +142,8 @@ function fonteIngles() {
   const relativo = v => v && !/^(#|\/|[a-z]+:|\.\.\/|projeto-)/i.test(v);
   for (const el of d.querySelectorAll("[src],[href],[poster]"))
     for (const a of ["src", "href", "poster"]) { const v = el.getAttribute(a); if (relativo(v)) el.setAttribute(a, "../" + v); }
+  // links com versão própria em inglês (ex.: o currículo em PDF)
+  for (const el of d.querySelectorAll("[data-en-href]")) { el.setAttribute("href", el.getAttribute("data-en-href")); el.removeAttribute("data-en-href"); }
   for (const st of d.querySelectorAll("style"))
     st.textContent = st.textContent.replace(/url\((?!["']?(?:data:|https?:|#|\/|\.\.\/))(["']?)/g, "url($1../");
   // dicionário usado pelo script principal
@@ -307,6 +309,9 @@ function gera(lang, base, r) {
       imgTipo: "image/jpeg", imgAlt: T.altProjeto(semTags(p.titulo)), tipo: "article", ld }));
     pg = pg.replace(/<html\b[^>]*>/, `<html lang="${I.html}"${I.raiz ? ` data-raiz="${I.raiz}"` : ""} class="sem-entrada" data-projeto="${p.slug}">`);
     pg = injeta(pg, "projeto", r.paineis[p.slug]);
+    // na página do projeto, o único título principal (h1) é o do projeto; o da home vira um bloco comum
+    pg = pg.replace(/<h1 class="titulo-gigante">([\s\S]*?)<\/h1>/, '<div class="titulo-gigante">$1</div>');
+    if ((pg.replace(/<script\b[\s\S]*?<\/script>/g, "").match(/<h1\b/g) || []).length !== 1) { console.error(`projeto-${p.slug}: era para ter um só h1`); process.exit(1); }
     fs.writeFileSync(`${I.dir}projeto-${p.slug}.html`, pg);
   }
   return porSlug;

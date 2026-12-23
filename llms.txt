@@ -21,13 +21,13 @@
 
 ## Projetos em destaque
 
-- [Eurecar](https://othiagops.github.io/projeto-eurecar): Nosso TCC, aprovado com nota 10: uma plataforma que recomenda carros a partir da sua rotina, e não da marca ou do modelo. (Direção de criação · Marca · Produto, Ano todo de 2026)
-- [Nova8é10](https://othiagops.github.io/projeto-nova8e10): A campanha dos 10 anos da Nova8, que idealizei e acompanhei da primeira ideia ao encerramento, ao longo de 2026. (Campanha institucional · 10 anos, Ano todo de 2026)
+- [Eurecar](https://othiagops.github.io/projeto-eurecar): Nosso TCC, aprovado com nota 10: uma plataforma que recomenda carros a partir da sua rotina, e não da marca ou do modelo. (Direção de criação · Marca · Produto, 2026)
+- [Nova8é10](https://othiagops.github.io/projeto-nova8e10): A campanha dos 10 anos da Nova8, que idealizei e acompanhei da primeira ideia ao encerramento, ao longo de 2026. (Campanha institucional · 10 anos, 2026)
 - [Mind The Sec 2026](https://othiagops.github.io/projeto-mind-the-sec-2026): Minha terceira edição do Mind The Sec: mais de 3 mil pessoas no estande da Nova8 e uma campanha de adoção de patinhos de borracha. (Evento · Ativação de marca, Setembro de 2026)
 - [Evento de Canais 2026](https://othiagops.github.io/projeto-evento-de-canais-2026): A segunda edição do nosso kick-off anual com fabricantes, revendas e parceiros, que organizei com o time durante as comemorações dos 10 anos da Nova8. (Evento corporativo · Marketing de canais, Março de 2026)
 - [Cypher Wrld](https://othiagops.github.io/projeto-cypher-wrld): Um evento de cultura hip-hop criado do zero, que liderei na faculdade: batalhas de rima, dança, moda e cerca de 293 pessoas, com fila na porta. (Evento cultural · Produção, 6 de junho de 2024)
 - [IDNTY](https://othiagops.github.io/projeto-idnty): Marca e coleção de streetwear sobre identidade e protagonismo, do logotipo às estampas dos moletons. (Marca e coleção streetwear, 2024)
-- [Gina Organizer](https://othiagops.github.io/projeto-gina-organizer): Da primeira identidade, em 2022, ao rebranding no fim de 2023: ajudei a construir a marca do zero, da criação do Instagram aos 75 mil seguidores. (Identidade visual · Social media · Rebranding, De fevereiro de 2022 ao fim de 2023)
+- [Gina Organizer](https://othiagops.github.io/projeto-gina-organizer): Da primeira identidade, em 2022, ao rebranding no fim de 2023: ajudei a construir a marca, da criação do Instagram aos 75 mil seguidores. (Identidade visual · Social media · Rebranding, De fevereiro de 2022 ao fim de 2023)
 
 ## Mais projetos
 
@@ -44,19 +44,19 @@
 - [Dengo Chocolates](https://othiagops.github.io/projeto-dengo-chocolates): Um estande conceitual para a Dengo, criado principalmente na disciplina de Merchandising em Ponto de Vendas: como alguém reconhece e vive uma marca dentro de um espaço. (Estande conceitual · Brand experience, Agosto a novembro de 2024)
 - [Mind The Sec 2024](https://othiagops.github.io/projeto-mind-the-sec-2024): Minha primeira edição do Mind The Sec, como estagiário: o martelo de força da Checkmarx e o lançamento da Upwind no Brasil. (Evento · Ativações de marca, Setembro de 2024)
 - [Pôsteres de carros](https://othiagops.github.io/projeto-posters-de-carros): Uma série de pôsteres dos carros que eu amo, pensada para virar quadro ou wallpaper. (Pôsteres e wallpapers, 2023)
-- [Clube de Criação](https://othiagops.github.io/projeto-capsula-clube-de-criacao):  (Carrossel para Instagram, 2023)
-- [Evotech](https://othiagops.github.io/projeto-evotech):  (Identidade e embalagens, 2023)
-- [Inspirações](https://othiagops.github.io/projeto-inspiracoes):  (Apresentação · meu primeiro trabalho na faculdade, 2023)
-- [Dom Giolo](https://othiagops.github.io/projeto-dom-giolo):  (Redesign e caixa de pizza, 2022)
+- [Clube de Criação](https://othiagops.github.io/projeto-capsula-clube-de-criacao): Post para o Instagram da Agência Cápsula, da Belas Artes, divulgando as inscrições para embaixador do Clube de Criação. (Carrossel para Instagram, 2023)
+- [Evotech](https://othiagops.github.io/projeto-evotech): Projeto conceitual de identidade visual aplicada a caixas de produto, com a mesma linguagem em todas as peças. (Identidade e embalagens, 2023)
+- [Inspirações](https://othiagops.github.io/projeto-inspiracoes): Meu primeiro trabalho de criação na faculdade: slides com as minhas referências em música, design, moda, tecnologia, fotografia e publicidade. (Apresentação · meu primeiro trabalho na faculdade, 2023)
+- [Dom Giolo](https://othiagops.github.io/projeto-dom-giolo): Redesign experimental para uma pizzaria local, com foco em aplicar a marca nas caixas de pizza. (Redesign e caixa de pizza, 2022)
 
 ## Arquivo: estudos de UI e primeiros trabalhos
 
-- [Porsche · Redesign do site](https://othiagops.github.io/projeto-porsche):  (Redesign de site)
-- [Disney+ · Redesign](https://othiagops.github.io/projeto-disney-plus):  (Redesign de site)
-- [Tesla · Landing page](https://othiagops.github.io/projeto-tesla):  (Landing page)
-- [Progaming Megastore](https://othiagops.github.io/projeto-progaming-megastore):  (Redesign de e-commerce)
-- [Nike · Landing page](https://othiagops.github.io/projeto-nike):  (Meu primeiro estudo de UI)
-- [Socieats](https://othiagops.github.io/projeto-socieats):  (Identidade e apresentação, 2021)
+- [Porsche · Redesign do site](https://othiagops.github.io/projeto-porsche): Estudo de UI: um redesign mais minimalista do site da Porsche, com a página completa para rolar. (Redesign de site)
+- [Disney+ · Redesign](https://othiagops.github.io/projeto-disney-plus): Estudo de UI: redesign do site da Disney+, com visual minimalista e amigável. (Redesign de site)
+- [Tesla · Landing page](https://othiagops.github.io/projeto-tesla): Estudo de UI: conceito de redesign para a landing page da Tesla. (Landing page)
+- [Progaming Megastore](https://othiagops.github.io/projeto-progaming-megastore): Estudo de UI: redesign do e-commerce da Progaming Megastore, mais moderno e minimalista. (Redesign de e-commerce)
+- [Nike · Landing page](https://othiagops.github.io/projeto-nike): Meu primeiro estudo de UI: uma landing page minimalista para a Nike. (Meu primeiro estudo de UI)
+- [Socieats](https://othiagops.github.io/projeto-socieats): Projeto empreendedor da escola: uma hamburgueria ligada aos ODS da ONU, em que fiz a identidade visual e os slides. (Identidade e apresentação, 2021)
 
 ## In English
 
@@ -67,13 +67,13 @@ Thiago Silva (othiagops) is a Junior Marketing Analyst at Nova8 Cybersecurity, a
 
 ### Featured projects
 
-- [Eurecar](https://othiagops.github.io/en/projeto-eurecar): Our final college project, which got a perfect 10: a platform that recommends cars based on your routine, not on brand or model. (Creative direction · Brand · Product, All of 2026)
-- [Nova8é10](https://othiagops.github.io/en/projeto-nova8e10): Nova8's 10th anniversary campaign, which I came up with and followed from the first idea to wrap-up, throughout 2026. (Brand campaign · 10th anniversary, All of 2026)
+- [Eurecar](https://othiagops.github.io/en/projeto-eurecar): Our final college project, graded 10/10: a platform that recommends cars based on your routine, not on brand or model. (Creative direction · Brand · Product, 2026)
+- [Nova8é10](https://othiagops.github.io/en/projeto-nova8e10): Nova8's 10th anniversary campaign, which I came up with and followed from the first idea to wrap-up, throughout 2026. (Brand campaign · 10th anniversary, 2026)
 - [Mind The Sec 2026](https://othiagops.github.io/en/projeto-mind-the-sec-2026): My third Mind The Sec: more than 3,000 people at Nova8's booth and a rubber duck adoption campaign. (Event · Brand activation, September 2026)
 - [Channel Partner Event 2026](https://othiagops.github.io/en/projeto-evento-de-canais-2026): The second edition of our annual kick-off with vendors, resellers and partners, which I organized with the team during Nova8's 10th anniversary celebrations. (Corporate event · Channel marketing, March 2026)
 - [Cypher Wrld](https://othiagops.github.io/en/projeto-cypher-wrld): A hip-hop culture event built from scratch that I led in college: rap battles, dance, fashion and about 293 people, with a line out the door. (Cultural event · Production, June 6, 2024)
 - [IDNTY](https://othiagops.github.io/en/projeto-idnty): A streetwear brand and collection about identity and taking the lead in your own story, from the logo to the hoodie prints. (Streetwear brand and collection, 2024)
-- [Gina Organizer](https://othiagops.github.io/en/projeto-gina-organizer): From the first identity in 2022 to the rebrand in late 2023: I helped build the brand from scratch, from creating the Instagram account to 75k followers. (Visual identity · Social media · Rebranding, From February 2022 to late 2023)
+- [Gina Organizer](https://othiagops.github.io/en/projeto-gina-organizer): From the first identity in 2022 to the rebrand in late 2023: I helped build the brand, from creating the Instagram account to 75k followers. (Visual identity · Social media · Rebranding, From February 2022 to late 2023)
 
 ### More projects
 
@@ -90,16 +90,16 @@ Thiago Silva (othiagops) is a Junior Marketing Analyst at Nova8 Cybersecurity, a
 - [Dengo Chocolates](https://othiagops.github.io/en/projeto-dengo-chocolates): A concept booth for Dengo, created mainly for the Point-of-Sale Merchandising class: how someone recognizes and experiences a brand inside a space. (Concept booth · Brand experience, August to November 2024)
 - [Mind The Sec 2024](https://othiagops.github.io/en/projeto-mind-the-sec-2024): My first Mind The Sec, as an intern: the Checkmarx strength hammer and Upwind's launch in Brazil. (Event · Brand activations, September 2024)
 - [Car posters](https://othiagops.github.io/en/projeto-posters-de-carros): A series of posters of cars I love, made to be framed or used as wallpapers. (Posters and wallpapers, 2023)
-- [Clube de Criação](https://othiagops.github.io/en/projeto-capsula-clube-de-criacao):  (Instagram carousel, 2023)
-- [Evotech](https://othiagops.github.io/en/projeto-evotech):  (Identity and packaging, 2023)
-- [Inspirations](https://othiagops.github.io/en/projeto-inspiracoes):  (Presentation · my first project in college, 2023)
-- [Dom Giolo](https://othiagops.github.io/en/projeto-dom-giolo):  (Redesign and pizza box, 2022)
+- [Clube de Criação](https://othiagops.github.io/en/projeto-capsula-clube-de-criacao): An Instagram post for Agência Cápsula, the student agency at Belas Artes, promoting sign-ups to become a Clube de Criação ambassador. (Instagram carousel, 2023)
+- [Evotech](https://othiagops.github.io/en/projeto-evotech): A concept project applying a visual identity to product boxes, with the same visual language across every piece. (Identity and packaging, 2023)
+- [Inspirations](https://othiagops.github.io/en/projeto-inspiracoes): My first creative project in college: slides with my references in music, design, fashion, technology, photography and advertising. (Presentation · my first project in college, 2023)
+- [Dom Giolo](https://othiagops.github.io/en/projeto-dom-giolo): An experimental redesign for a local pizzeria, focused on bringing the brand to its pizza boxes. (Redesign and pizza box, 2022)
 
 ### Archive: UI studies and early work
 
-- [Porsche · Website redesign](https://othiagops.github.io/en/projeto-porsche):  (Website redesign)
-- [Disney+ · Redesign](https://othiagops.github.io/en/projeto-disney-plus):  (Website redesign)
-- [Tesla · Landing page](https://othiagops.github.io/en/projeto-tesla):  (Landing page)
-- [Progaming Megastore](https://othiagops.github.io/en/projeto-progaming-megastore):  (E-commerce redesign)
-- [Nike · Landing page](https://othiagops.github.io/en/projeto-nike):  (My first UI study)
-- [Socieats](https://othiagops.github.io/en/projeto-socieats):  (Identity and presentation, 2021)
+- [Porsche · Website redesign](https://othiagops.github.io/en/projeto-porsche): UI study: a more minimal redesign of the Porsche website, shown as a full page you can scroll. (Website redesign)
+- [Disney+ · Redesign](https://othiagops.github.io/en/projeto-disney-plus): UI study: a minimal, friendly redesign of the Disney+ website. (Website redesign)
+- [Tesla · Landing page](https://othiagops.github.io/en/projeto-tesla): UI study: a redesign concept for the Tesla landing page. (Landing page)
+- [Progaming Megastore](https://othiagops.github.io/en/projeto-progaming-megastore): UI study: a more modern, minimal redesign of the Progaming Megastore online store. (E-commerce redesign)
+- [Nike · Landing page](https://othiagops.github.io/en/projeto-nike): My first UI study: a minimal landing page for Nike. (My first UI study)
+- [Socieats](https://othiagops.github.io/en/projeto-socieats): A school entrepreneurship project: a burger place tied to the UN Sustainable Development Goals, where I did the visual identity and the slides. (Identity and presentation, 2021)
