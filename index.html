@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thiago Silva · othiagops · Social media, marketing e design</title>
-<meta name="description" content="Portfólio de Thiago Silva (othiagops): social media, marketing, direção de arte, identidade visual e UI design. São Paulo.">
+<title>Thiago Silva · othiagops · Branding, eventos e IA</title>
+<meta name="description" content="Portfólio de Thiago Silva (othiagops), Analista de Marketing Jr. na Nova8: branding, eventos e IA aplicada ao marketing. São Paulo.">
 <meta name="theme-color" content="#000000">
 <meta name="claude:search" content="portfólio othiagops Thiago Silva social media marketing design">
 <meta property="og:title" content="Thiago Silva · othiagops">
-<meta property="og:description" content="Social media, marketing e design. Veja meus trabalhos e fale comigo.">
+<meta property="og:description" content="Branding, eventos e IA. Veja meus trabalhos e fale comigo.">
 <meta property="og:image" content="img/p/eurecar-tcc-24.jpg">
 <link rel="icon" href="img/othiagops-simbolo-azul.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Kanit-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,7 +77,7 @@ html.sem-entrada .entrada{display:none}
 .olho{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--suave);letter-spacing:.02em;margin:0 0 clamp(18px,3vh,32px)}
 .olho img{width:34px;height:auto}
 .titulo-gigante{font:700 clamp(54px,11.2vw,184px)/.9 "Kanit";letter-spacing:-.035em;margin:0;text-transform:none}
-.linha{display:block;overflow:hidden;padding-bottom:.04em}
+.linha{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.1em}
 .linha>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
 .pronto .linha>span{transform:none}
 .linha:nth-child(2)>span{transition-delay:.08s}.linha:nth-child(3)>span{transition-delay:.16s}
@@ -125,6 +125,8 @@ section{position:relative}
 .obra:nth-child(even) .obra-midia{grid-column:5/13;order:2}
 .obra:nth-child(even) .obra-info{grid-column:1/5;order:1}
 .obra-midia img,.obra-midia video{width:100%;height:100%;object-fit:cover}
+.obra-midia.tem-video{aspect-ratio:16/9;box-shadow:inset 0 0 0 1px var(--fio)}
+.obra-midia.tem-video video{position:relative;z-index:-1}
 .obra-midia .moldura{position:absolute;inset:0;transition:transform 1.2s var(--ease)}
 .obra:hover .obra-midia .moldura{transform:scale(1.035)}
 .obra-info{grid-column:9/13;padding-bottom:6px}
@@ -188,7 +190,9 @@ section{position:relative}
 .faco .n{font:500 14px "Kanit";color:var(--azul-claro);padding-top:4px}
 .faco h3{font:700 22px/1.2 "Kanit";margin:0 0 4px}
 .faco p{margin:0;color:var(--suave);font-size:15px}
-.ficha{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.ficha{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 24px;margin-top:44px}
+.faco-tit{font:500 15px "Kanit";color:var(--suave);letter-spacing:.04em;margin:48px 0 0}
+.faco-tit+.faco{margin-top:16px}
 .ficha dt{font-size:13px;color:var(--suave);margin-bottom:6px}
 .ficha dd{margin:0;font-size:15px}
 @media (max-width:900px){.sobre{grid-template-columns:1fr}.retrato{position:relative;top:0;max-width:440px}.ficha{grid-template-columns:1fr 1fr}}
@@ -299,14 +303,14 @@ section{position:relative}
 <section class="abertura" id="inicio">
   <div class="brilho" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
-    <p class="olho fade"><img src="img/othiagops-simbolo-azul.svg" alt="" width="34" height="14">Thiago Silva · Portfólio · São Paulo</p>
+    <p class="olho fade"><img src="img/othiagops-simbolo-azul.svg" alt="" width="34" height="14">Thiago Silva · Marketing · São Paulo</p>
     <h1 class="titulo-gigante">
-      <span class="linha"><span>Social media,</span></span>
-      <span class="linha"><span>marketing</span></span>
-      <span class="linha"><span>e <span class="azul">design.</span></span></span>
+      <span class="linha"><span>Branding,</span></span>
+      <span class="linha"><span>eventos</span></span>
+      <span class="linha"><span>e <span class="azul">IA.</span></span></span>
     </h1>
     <div class="abertura-base">
-      <p class="oi fade d1"><img src="img/thiago.jpg" alt="Foto do Thiago" width="52" height="52"><span>Oi, eu sou o <b>Thiago</b>. Sou publicitário e crio marcas, conteúdos e interfaces que fazem as pessoas pararem o scroll.</span></p>
+      <p class="oi fade d1"><img src="img/thiago.jpg" alt="Foto do Thiago" width="52" height="52"><span>Oi, eu sou o <b>Thiago</b>. Sou Analista de Marketing Jr. na Nova8, com foco em branding, eventos e IA aplicada ao marketing.</span></p>
       <div class="atalhos fade d2" id="atalhos"></div>
     </div>
   </div>
@@ -354,18 +358,21 @@ section{position:relative}
     <div>
       <span class="num rv" style="font:500 15px 'Kanit';color:var(--azul-claro);letter-spacing:.06em;display:block;margin-bottom:16px">04 / Sobre mim</span>
       <h2 class="rv">Prazer,<br>Thiago.</h2>
-      <p class="grande rv">Sou publicitário, apaixonado por design gráfico, carros, games, moda e cultura hip-hop. Gosto de unir estratégia e estética para criar coisas que as pessoas lembram.</p>
-      <p class="txt rv">Tenho experiência com criação, social media e design, do conteúdo B2B ao branding. Hoje trabalho com marketing na Nova8 Cybersecurity, e fora dela sigo criando marcas, posts e interfaces.</p>
+      <p class="grande rv">Sou Analista de Marketing Jr. na Nova8, distribuidora de soluções de cibersegurança, onde atuo com marketing B2B, branding e eventos. Sou formado em Publicidade e Propaganda pela Belas Artes de São Paulo.</p>
+      <p class="txt rv">Gosto de estudar o mercado, buscar referências e imaginar como uma ideia pode ganhar forma em uma campanha ou na experiência de quem visita nosso estande. Na Nova8, participo do planejamento estratégico, elaboro briefings e trabalho com nossa agência, fabricantes e canais, em português e inglês.</p>
+      <p class="txt rv">Comecei como freelancer em design e marketing digital e ajudei a construir do zero a Gina Organizer, que chegou a 75 mil seguidores. Minha paixão por carros deu origem à Eurecar, nosso TCC aprovado com nota 10.</p>
+      <h3 class="faco-tit rv">Na Nova8</h3>
       <ul class="faco rv">
-        <li><span class="n">01</span><div><h3>Social media</h3><p>Planejamento, posts e carrosséis com identidade, do calendário à publicação.</p></div></li>
-        <li><span class="n">02</span><div><h3>Identidade visual</h3><p>Logotipo, paleta, tipografia e aplicações que fazem a marca ser reconhecida.</p></div></li>
-        <li><span class="n">03</span><div><h3>Direção de arte</h3><p>Conceito e linguagem visual para campanhas, coleções e lançamentos.</p></div></li>
-        <li><span class="n">04</span><div><h3>UI design</h3><p>Sites, landing pages e protótipos no Figma, com foco em clareza.</p></div></li>
+        <li><span class="n">01</span><div><h3>Nova8é10</h3><p>Idealizei a campanha institucional pelos 10 anos da empresa, em 2026, e participei do planejamento ao encerramento: materiais, press kits e gravações com uma produtora parceira.</p></div></li>
+        <li><span class="n">02</span><div><h3>Mind The Sec</h3><p>Na minha terceira edição, mais de 3 mil pessoas passaram pelo nosso estande. Cuidei da organização, da comunicação antes, durante e depois, e do relacionamento com parceiros. Quem passou por lá pôde adotar um patinho de borracha, o "patinho que responde" do nosso Centro de Excelência.</p></div></li>
+        <li><span class="n">03</span><div><h3>Evento de Canais</h3><p>Organizei de ponta a ponta o nosso kick-off anual: fornecedores, cronograma, montagem, operação e desmontagem.</p></div></li>
+        <li><span class="n">04</span><div><h3>Rotina de marketing</h3><p>Geração de demanda, e-mail marketing e landing pages no RD Station, site em WordPress e Elementor, blogposts, SEO, AEO e GEO.</p></div></li>
       </ul>
       <dl class="ficha rv">
         <div><dt>Formação</dt><dd>Publicidade e Propaganda<br>Belas Artes de São Paulo</dd></div>
-        <div><dt>Ferramentas</dt><dd>Figma, Adobe<br>e Canva</dd></div>
-        <div><dt>Base</dt><dd>São Paulo, Brasil</dd></div>
+        <div><dt>Ferramentas</dt><dd>Canva, Figma, Illustrator e Photoshop</dd></div>
+        <div><dt>IA</dt><dd>LLMs, agentes e automações com Claude, GPT e Gemini</dd></div>
+        <div><dt>Idiomas</dt><dd>Português e inglês</dd></div>
       </dl>
     </div>
   </div>
@@ -401,7 +408,7 @@ section{position:relative}
       { video:"media/arquivo.mp4", poster:"..." }, { rolagem:"arquivo" } (página longa)
       ou { sub:"Título", texto:"opcional" } para abrir um novo bloco.
    ========================================================= */
-const DIM = {"capsula-1":[1097,1095],"capsula-2":[1097,1095],"capsula-3":[1097,1095],"capsula-4":[1097,1095],"disney-1":[915,420],"domgiolo-1":[1410,792],"eurecar-tcc-24":[1280,720],"eurecar-tcc-32":[1280,720],"eurecar-tcc-40":[1280,720],"eurecar23-1":[1410,792],"eurecar23-2":[1410,792],"eurecar23-3":[1410,792],"evotech-1":[1410,792],"evotech-2":[1410,792],"ginar-1":[1410,792],"ginar-2":[1410,308],"ginar-3":[1410,792],"ginar-4":[1410,792],"ginar-5":[1410,792],"ginar-6":[1410,792],"ginar-7":[1410,792],"ginas-1":[1410,792],"ginas-2":[1410,792],"idnty-1":[1387,866],"idnty-2":[1389,865],"idnty-3":[1387,866],"idnty-4":[1389,865],"inspiracoes-1":[1406,792],"nike-1":[915,393],"nova8-1":[1024,3340],"nova8-capa":[1024,640],"porsche-1":[915,392],"porsche-2":[924,1242],"porsche-3":[915,880],"posters-1":[945,1271],"posters-10":[933,1287],"posters-11":[933,1287],"posters-2":[933,1287],"posters-3":[933,1287],"posters-4":[933,1287],"posters-5":[933,1287],"posters-6":[933,1287],"posters-7":[933,1287],"posters-8":[933,1287],"posters-9":[933,1287],"posters-capa":[1600,1000],"progaming-1":[898,419],"socieats-1":[1406,718],"tesla-1":[915,420]};
+const DIM = {"capsula-1":[1097,1095],"capsula-2":[1097,1095],"capsula-3":[1097,1095],"capsula-4":[1097,1095],"disney-1":[915,420],"domgiolo-1":[1410,792],"eurecar-tcc-24":[1280,720],"eurecar-tcc-32":[1280,720],"eurecar-tcc-40":[1280,720],"eurecar23-1":[1410,792],"eurecar23-2":[1410,792],"eurecar23-3":[1410,792],"evotech-1":[1410,792],"evotech-2":[1410,792],"ginar-1":[1410,792],"ginar-2":[1410,308],"ginar-3":[1410,792],"ginar-4":[1410,792],"ginar-5":[1410,792],"ginar-6":[1410,792],"ginar-7":[1410,792],"ginas-1":[1410,792],"ginas-2":[1410,792],"idnty-1":[1387,866],"idnty-2":[1389,865],"idnty-3":[1387,866],"idnty-4":[1389,865],"inspiracoes-1":[1406,792],"nike-1":[915,393],"nova8-1":[1024,3340],"nova8-capa":[1024,640],"porsche-1":[915,392],"porsche-2":[924,1242],"porsche-3":[915,880],"posters-1":[941,1271],"posters-10":[929,1254],"posters-11":[929,1254],"posters-2":[929,1254],"posters-3":[929,1254],"posters-4":[929,1254],"posters-5":[929,1254],"posters-6":[929,1254],"posters-7":[929,1254],"posters-8":[929,1254],"posters-9":[929,1254],"posters-capa":[1600,1000],"progaming-1":[898,419],"socieats-1":[1406,718],"tesla-1":[915,420]};
 const ICO = {"instagram-line":"M12.001 9C10.3436 9 9.00098 10.3431 9.00098 12C9.00098 13.6573 10.3441 15 12.001 15C13.6583 15 15.001 13.6569 15.001 12C15.001 10.3427 13.6579 9 12.001 9ZM12.001 7C14.7614 7 17.001 9.2371 17.001 12C17.001 14.7605 14.7639 17 12.001 17C9.24051 17 7.00098 14.7629 7.00098 12C7.00098 9.23953 9.23808 7 12.001 7ZM18.501 6.74915C18.501 7.43926 17.9402 7.99917 17.251 7.99917C16.5609 7.99917 16.001 7.4384 16.001 6.74915C16.001 6.0599 16.5617 5.5 17.251 5.5C17.9393 5.49913 18.501 6.0599 18.501 6.74915ZM12.001 4C9.5265 4 9.12318 4.00655 7.97227 4.0578C7.18815 4.09461 6.66253 4.20007 6.17416 4.38967C5.74016 4.55799 5.42709 4.75898 5.09352 5.09255C4.75867 5.4274 4.55804 5.73963 4.3904 6.17383C4.20036 6.66332 4.09493 7.18811 4.05878 7.97115C4.00703 9.0752 4.00098 9.46105 4.00098 12C4.00098 14.4745 4.00753 14.8778 4.05877 16.0286C4.0956 16.8124 4.2012 17.3388 4.39034 17.826C4.5591 18.2606 4.7605 18.5744 5.09246 18.9064C5.42863 19.2421 5.74179 19.4434 6.17187 19.6094C6.66619 19.8005 7.19148 19.9061 7.97212 19.9422C9.07618 19.9939 9.46203 20 12.001 20C14.4755 20 14.8788 19.9934 16.0296 19.9422C16.8117 19.9055 17.3385 19.7996 17.827 19.6106C18.2604 19.4423 18.5752 19.2402 18.9074 18.9085C19.2436 18.5718 19.4445 18.2594 19.6107 17.8283C19.8013 17.3358 19.9071 16.8098 19.9432 16.0289C19.9949 14.9248 20.001 14.5389 20.001 12C20.001 9.52552 19.9944 9.12221 19.9432 7.97137C19.9064 7.18906 19.8005 6.66149 19.6113 6.17318C19.4434 5.74038 19.2417 5.42635 18.9084 5.09255C18.573 4.75715 18.2616 4.55693 17.8271 4.38942C17.338 4.19954 16.8124 4.09396 16.0298 4.05781C14.9258 4.00605 14.5399 4 12.001 4ZM12.001 2C14.7176 2 15.0568 2.01 16.1235 2.06C17.1876 2.10917 17.9135 2.2775 18.551 2.525C19.2101 2.77917 19.7668 3.1225 20.3226 3.67833C20.8776 4.23417 21.221 4.7925 21.476 5.45C21.7226 6.08667 21.891 6.81333 21.941 7.8775C21.9885 8.94417 22.001 9.28333 22.001 12C22.001 14.7167 21.991 15.0558 21.941 16.1225C21.8918 17.1867 21.7226 17.9125 21.476 18.55C21.2218 19.2092 20.8776 19.7658 20.3226 20.3217C19.7668 20.8767 19.2076 21.22 18.551 21.475C17.9135 21.7217 17.1876 21.89 16.1235 21.94C15.0568 21.9875 14.7176 22 12.001 22C9.28431 22 8.94514 21.99 7.87848 21.94C6.81431 21.8908 6.08931 21.7217 5.45098 21.475C4.79264 21.2208 4.23514 20.8767 3.67931 20.3217C3.12348 19.7658 2.78098 19.2067 2.52598 18.55C2.27848 17.9125 2.11098 17.1867 2.06098 16.1225C2.01348 15.0558 2.00098 14.7167 2.00098 12C2.00098 9.28333 2.01098 8.94417 2.06098 7.8775C2.11014 6.8125 2.27848 6.0875 2.52598 5.45C2.78014 4.79167 3.12348 4.23417 3.67931 3.67833C4.23514 3.1225 4.79348 2.78 5.45098 2.525C6.08848 2.2775 6.81348 2.11 7.87848 2.06C8.94514 2.0125 9.28431 2 12.001 2Z","linkedin-box-line":"M4.00098 3H20.001C20.5533 3 21.001 3.44772 21.001 4V20C21.001 20.5523 20.5533 21 20.001 21H4.00098C3.44869 21 3.00098 20.5523 3.00098 20V4C3.00098 3.44772 3.44869 3 4.00098 3ZM5.00098 5V19H19.001V5H5.00098ZM7.50098 9C6.67255 9 6.00098 8.32843 6.00098 7.5C6.00098 6.67157 6.67255 6 7.50098 6C8.3294 6 9.00098 6.67157 9.00098 7.5C9.00098 8.32843 8.3294 9 7.50098 9ZM6.50098 10H8.50098V17.5H6.50098V10ZM12.001 10.4295C12.5854 9.86534 13.2665 9.5 14.001 9.5C16.072 9.5 17.501 11.1789 17.501 13.25V17.5H15.501V13.25C15.501 12.2835 14.7175 11.5 13.751 11.5C12.7845 11.5 12.001 12.2835 12.001 13.25V17.5H10.001V10H12.001V10.4295Z","behance-line":"M7.5 11C8.60457 11 9.5 10.1046 9.5 9C9.5 7.89543 8.60457 7 7.5 7H3V11H7.5ZM8.5 13H3V17H8.5C9.60457 17 10.5 16.1046 10.5 15C10.5 13.8954 9.60457 13 8.5 13ZM10.5632 11.5725C11.7239 12.2726 12.5 13.5457 12.5 15C12.5 17.2091 10.7091 19 8.5 19H1V5H7.5C9.70914 5 11.5 6.79086 11.5 9C11.5 9.97964 11.1478 10.877 10.5632 11.5725ZM15.5 6H21V7.5H15.5V6ZM23 14.5H15.5V14.75C15.5 16.2688 16.7312 17.5 18.25 17.5C19.3187 17.5 20.245 16.8904 20.7001 16H22.8338C22.2851 18.0169 20.4407 19.5 18.25 19.5C15.6266 19.5 13.5 17.3734 13.5 14.75V13.25C13.5 10.6266 15.6266 8.5 18.25 8.5C20.8734 8.5 23 10.6266 23 13.25V14.5ZM20.8965 12.5C20.57 11.3457 19.5088 10.5 18.25 10.5C16.9912 10.5 15.93 11.3457 15.6035 12.5H20.8965Z","mail-line":"M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z","arrow-right-up-line":"M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z","arrow-down-line":"M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z","arrow-left-line":"M7.82843 10.9999H20V12.9999H7.82843L13.1924 18.3638L11.7782 19.778L4 11.9999L11.7782 4.22168L13.1924 5.63589L7.82843 10.9999Z","arrow-right-line":"M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z","file-copy-line":"M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z","check-line":"M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"};
 const ico = (n,c='ico') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[n]}"/></svg>`;
 
@@ -411,7 +418,7 @@ const REDES = [
   {nome:"Behance", user:"othiagops", url:"https://www.behance.net/othiagops", icone:"behance-line"},
   {nome:"E-mail", user:"othiagops@gmail.com", url:"mailto:othiagops@gmail.com", icone:"mail-line"}
 ];
-const AREAS = ["Social media","Direção de arte","Identidade visual","UI design","Marketing","Branding"];
+const AREAS = ["Branding","Eventos","IA aplicada ao marketing","Marketing B2B","Partner marketing","Social media","Direção de arte"];
 
 const PROJETOS = [
   {
@@ -442,7 +449,7 @@ const PROJETOS = [
   {
     slug:"nova8-trabalhe-conosco", grupo:"destaque", titulo:"Nova8 · Trabalhe Conosco", ano:"",
     cliente:"Nova8 Cybersecurity", tipo:"Redesign de página · UI",
-    resumo:"Redesign conceitual da página de carreiras da Nova8, desenhado do zero no Figma para valorizar a cultura da empresa.",
+    resumo:"Redesign da página Trabalhe Conosco da Nova8, feito no Figma para mostrar a cultura e os valores da empresa.",
     tags:["UI design","Figma","Institucional"], capa:"nova8-capa",
     descricao:"nova8-trabalhe-conosco",
     galeria:[{rolagem:"nova8-1", legenda:"Página completa. Role dentro da tela para ver tudo."}]
@@ -471,7 +478,7 @@ const PROJETOS = [
   {
     slug:"gina-organizer-social-media", grupo:"destaque", titulo:"Gina · Social media", ano:"2023",
     cliente:"Personal Organizer Gina", tipo:"Social media",
-    resumo:"Identidade e gestão do Instagram da Gina Organizer: datas comemorativas, carrosséis e conteúdo educativo.",
+    resumo:"Ajudei a construir do zero a Gina Organizer, marca que chegou a 75 mil seguidores. Aqui estão a identidade e o conteúdo do Instagram.",
     tags:["Social media","Carrosséis","Conteúdo"], capa:"ginas-1", descricao:"gina-organizer-social-media",
     link:{texto:"Ver o Instagram da Gina", url:"https://www.instagram.com/personalorganizergina/"},
     galeria:[{img:"ginas-1",larg:"cheia"},{img:"ginas-2",larg:"cheia"}]
@@ -531,7 +538,7 @@ $("#redes").innerHTML = REDES.map(r=>`<a href="${r.url}" ${r.url.startsWith('htt
 const destaques = PROJETOS.filter(p=>p.grupo==="destaque");
 $("#obras").innerHTML = destaques.map((p,i)=>`
   <article class="obra" data-slug="${p.slug}">
-    <a class="obra-midia mascara" href="#projeto-${p.slug}" aria-label="Ver projeto ${p.titulo}">
+    <a class="obra-midia mascara${p.video?' tem-video':''}" href="#projeto-${p.slug}" aria-label="Ver projeto ${p.titulo}">
       <div class="moldura">${p.video
         ? `<video src="${p.video}" poster="${p.poster}" muted loop playsinline preload="none" data-auto></video>`
         : imgTag(p.capa,"")}</div>
@@ -659,7 +666,7 @@ let prof=0;
 function fechar(semHistorico){
   painel.classList.remove("aberto");
   document.documentElement.classList.remove("travado");
-  document.title="Thiago Silva · othiagops · Social media, marketing e design";
+  document.title="Thiago Silva · othiagops · Branding, eventos e IA";
   painel.querySelectorAll("video").forEach(v=>v.pause());
   if(semHistorico)return;
   if(prof>0){const n=prof;prof=0;history.go(-n)}else history.replaceState(null,"",location.pathname+"#trabalhos");
