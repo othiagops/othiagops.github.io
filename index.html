@@ -609,7 +609,7 @@ const PROJETOS = [
     ]
   },
   {
-    slug:"nova8-trabalhe-conosco", grupo:"destaque", titulo:"Nova8 · Trabalhe Conosco", ano:"",
+    slug:"nova8-trabalhe-conosco", grupo:"destaque", titulo:"Nova8 · Trabalhe Conosco", ano:"2025",
     cliente:"Nova8 Cybersecurity", tipo:"Redesign de página · UI",
     resumo:"Redesign da página Trabalhe Conosco da Nova8, feito no Figma para mostrar a cultura e os valores da empresa.",
     tags:["UI design","Figma","Institucional"], capa:"nova8-capa",
@@ -709,18 +709,18 @@ const PROJETOS = [
     galeria:[{img:"capsula-1",larg:"meia"},{img:"capsula-2",larg:"meia"},{img:"capsula-3",larg:"meia"},{img:"capsula-4",larg:"meia"}]
   },
   {
-    slug:"evotech", grupo:"mais", titulo:"Evotech", ano:"",
+    slug:"evotech", grupo:"mais", titulo:"Evotech", ano:"2023",
     cliente:"Projeto conceitual", tipo:"Identidade e embalagens", capa:"evotech-1", descricao:"evotech",
     galeria:[{img:"evotech-1",larg:"cheia"},{img:"evotech-2",larg:"cheia"}]
   },
   {
-    slug:"dom-giolo", grupo:"mais", titulo:"Dom Giolo", ano:"",
+    slug:"dom-giolo", grupo:"mais", titulo:"Dom Giolo", ano:"2022",
     cliente:"Projeto conceitual", tipo:"Redesign e caixa de pizza", capa:"domgiolo-1", descricao:"dom-giolo",
     galeria:[{img:"domgiolo-1",larg:"cheia"}]
   },
   {
-    slug:"inspiracoes", grupo:"mais", titulo:"Inspirações", ano:"",
-    cliente:"Projeto universitário · Belas Artes", tipo:"Apresentação", capa:"inspiracoes-1", descricao:"inspiracoes",
+    slug:"inspiracoes", grupo:"mais", titulo:"Inspirações", ano:"2023",
+    cliente:"Projeto universitário · Belas Artes", tipo:"Apresentação · meu primeiro trabalho na faculdade", capa:"inspiracoes-1", descricao:"inspiracoes",
     galeria:[{img:"inspiracoes-1",larg:"cheia"}]
   },
   {slug:"porsche", grupo:"arquivo", titulo:"Porsche · Redesign do site", ano:"", cliente:"Projeto conceitual", tipo:"Redesign de site", capa:"porsche-1", descricao:"porsche",
@@ -731,9 +731,9 @@ const PROJETOS = [
   {slug:"nike", grupo:"arquivo", titulo:"Nike · Landing page", ano:"", cliente:"Projeto conceitual", tipo:"Meu primeiro estudo de UI", capa:"nike-1", descricao:"nike", galeria:[{img:"nike-1",larg:"cheia"}]},
   {slug:"socieats", grupo:"arquivo", titulo:"Socieats", ano:"2021", cliente:"Projeto empreendedor escolar · Escola Mais", tipo:"Identidade e apresentação", capa:"socieats-1", descricao:"socieats", galeria:[{img:"socieats-1",larg:"cheia"}]}
 ];
-// Ordem: do mais recente ao mais antigo; no mesmo ano, o de maior impacto primeiro; sem data, no fim do grupo.
-const ORDEM=["eurecar","nova8e10","mind-the-sec-2026","evento-de-canais-2026","idnty","cypher-wrld","gina-organizer-social-media","nova8-trabalhe-conosco",
-  "mind-the-sec-2025","mind-the-sec-2024","dengo-chocolates","gina-organizer-rebranding","posters-de-carros","capsula-clube-de-criacao","evotech","dom-giolo","inspiracoes"];
+// Ordem: do mais recente ao mais antigo; no mesmo ano, o de maior impacto primeiro.
+const ORDEM=["eurecar","nova8e10","mind-the-sec-2026","evento-de-canais-2026","idnty","nova8-trabalhe-conosco","cypher-wrld","gina-organizer-social-media",
+  "mind-the-sec-2025","mind-the-sec-2024","dengo-chocolates","gina-organizer-rebranding","posters-de-carros","capsula-clube-de-criacao","evotech","inspiracoes","dom-giolo"];
 PROJETOS.sort((a,b)=>{const i=ORDEM.indexOf(a.slug),j=ORDEM.indexOf(b.slug);return (i<0?999:i)-(j<0?999:j)});
 const TEXTOS = {"nova8-trabalhe-conosco":{"descricao":["Desenvolvimento conceitual de redesign da página Trabalhe Conosco da Nova8, com foco em aprimorar a comunicação institucional, a experiência do usuário e o alinhamento visual com a identidade da empresa.","A proposta foi criar uma página mais funcional, atraente e que transmitisse os pilares da Nova8: inovação, confiança, ética e protagonismo. Todo o layout, a estrutura visual e os componentes foram desenhados do zero, priorizando uma hierarquia clara, navegação intuitiva e comunicação direta.","O design foi desenvolvido inteiramente no Figma, utilizando princípios de UI, consistência de grid, contraste e aplicação da identidade visual da marca.",{"titulo":"Objetivos do projeto","lista":["Tornar a navegação mais fluida e agradável","Destacar a cultura da empresa, seus valores e diferenciais","Facilitar o acesso às vagas e ao banco de talentos","Reforçar a Nova8 como empregadora de referência no mercado de cibersegurança"]}],"entregas":["Layout","Componentes","Figma"],"link":null},"idnty":{"descricao":["Projeto conceitual desenvolvido para uma marca fictícia chamada IDNTY Co, que explora temas como identidade, autenticidade e protagonismo.","A proposta foi criar uma coleção de streetwear com estética minimalista, urbana e com uma pegada disruptiva, utilizando elementos gráficos que representam individualidade, expressão pessoal e movimento.",{"titulo":"O desenvolvimento incluiu","lista":["Criação de logotipo e identidade visual","Direção de arte para a coleção","Design de estampas para hoodies e materiais gráficos","Conceito visual aplicado em mockups de produtos e peças digitais"]},"Frases e composições como \"Be Your Own Protagonist\" e \"Night Storm\" reforçam o posicionamento da marca, estimulando autenticidade e protagonismo na vida real.","O foco foi o desenvolvimento de identidade de marca, direção de arte e design aplicado, alinhando estética contemporânea, moda e comunicação visual."],"entregas":["Logotipo","Direção de arte","Estampas","Mockups"],"link":null},"posters-de-carros":{"descricao":["Criei posters de carros para aprimorar minhas habilidades em design. Além de funcionarem como arte gráfica, também podem ser usados como wallpapers."],"entregas":["Posters","Wallpapers"],"link":null},"gina-organizer-rebranding":{"descricao":["Redesign que fez parte do rebranding da marca Gina Organizer, da personal organizer Regina Silva.","Busquei um conceito mais humanizado, com cores mais neutras e profissionais, sem sair do ar organizado e sem se limitar a duas cores como a marca antiga, o que abriu espaço para mais aplicações e usos."],"entregas":["Logotipo","Paleta","Aplicações"],"link":null},"gina-organizer-social-media":{"descricao":["Fiquei responsável pela criação de toda a identidade visual, além de atuar como social media da Gina Organizer.","Aqui no portfólio estão só alguns posts para exemplificar. Para ver mais, é só entrar no Instagram da Gina."],"entregas":["Identidade visual","Posts","Gestão do perfil"],"link":{"texto":"Ver o Instagram da Gina","url":"https://www.instagram.com/personalorganizergina/"}},"capsula-clube-de-criacao":{"descricao":["Criei um post para o Instagram da agência experimental da Belas Artes, para divulgar as inscrições do concurso para se tornar embaixador do Clube de Criação.","A peça foi feita com a identidade visual da Agência Cápsula."],"entregas":["Post"],"link":null},"inspiracoes":{"descricao":["Slides feitos para mostrar minhas inspirações. Foi um dos meus primeiros trabalhos de criação na faculdade."],"entregas":["Slides"],"link":null},"evotech":{"descricao":["Projeto feito para testar aplicações da identidade visual em caixas de produto, mantendo a mesma linguagem em todas as peças."],"entregas":["Identidade visual","Embalagens"],"link":null},"dom-giolo":{"descricao":["Redesign experimental para uma pizzaria local. O principal objetivo era testar aplicações da marca em caixas de pizza."],"entregas":["Logotipo","Caixas de pizza"],"link":null},"porsche":{"descricao":["Mais um redesign de website, dessa vez da Porsche, para deixar o site mais minimalista e treinar minhas habilidades.","Todas as imagens foram retiradas do site oficial da Porsche nos Estados Unidos."],"entregas":["Layout de site"],"link":null},"disney-plus":{"descricao":["Mais um teste de UI/UX, em que busquei fazer um redesign do site da Disney+, de novo com um ar minimalista e amigável."],"entregas":["Layout de site"],"link":null},"tesla":{"descricao":["Conceito de redesign para a landing page do site da Tesla, feito para testar e treinar habilidades."],"entregas":["Landing page"],"link":null},"progaming-megastore":{"descricao":["Redesign experimental para a loja Progaming Megastore, buscando deixar o site mais moderno e minimalista."],"entregas":["Layout de e-commerce"],"link":null},"nike":{"descricao":["Um projeto mais simples, com o objetivo de fazer uma landing page minimalista e interessante. Foi totalmente experimental e o meu primeiro teste de UI/UX design."],"entregas":["Landing page"],"link":null},"socieats":{"descricao":["A Socieats foi um projeto escolar empreendedor. O objetivo era criar um negócio ligado às ODS 2030 da ONU, então criamos uma hamburgueria que ajudasse ONGs.","Fiquei responsável por toda a identidade visual e pela montagem dos slides, um dos meus primeiros slides 100% autorais."],"entregas":["Identidade visual","Slides"],"link":null}};
 
