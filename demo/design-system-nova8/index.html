@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://othiagops.github.io data:; style-src 'unsafe-inline'; font-src 'self' https://othiagops.github.io; script-src 'sha256-G/yi0yKF7H3hJEgOBUY/rZ1r32yL9QUk1vzINm1Kufk='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://othiagops.github.io data:; style-src 'unsafe-inline'; font-src 'self' https://othiagops.github.io; script-src 'sha256-RQmxwMqjrynRQ93gVLDKNmkT2OLYpd9y1Swoks/62bQ='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Design system da Nova8 · demonstração</title>
@@ -47,7 +47,8 @@ h3{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;f
 .ct .grande{background:rgba(226,179,60,.14);border-color:rgba(226,179,60,.6)}
 .ct .nao{opacity:.6}
 .copiar{align-self:center;height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--brand);background:transparent;color:var(--brand);font:500 13px Roboto,sans-serif;cursor:pointer}
-.copiar:hover{background:var(--brand);color:var(--surface)}
+.copiar:hover,.copiar.ok{background:var(--brand);color:var(--surface)}
+.copiar{min-width:118px}
 .degrade{height:14px;border-radius:999px;background:linear-gradient(90deg,#00416b,#0086c0);margin-top:16px}
 .campo{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
 .campo input[type=text]{flex:1;min-width:200px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 12px;font:400 14px Roboto,sans-serif}
@@ -58,7 +59,7 @@ h3{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;f
 .esc .nm{font-size:12px;color:var(--muted);line-height:1.35}.esc .nm b{display:block;color:var(--ink);font-size:13px;font-weight:500}
 .esc .am{color:var(--brand);overflow-wrap:anywhere;transition:font-size .3s}
 .tam{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.tam input{accent-color:#0bd8d1}
+.tam input{accent-color:#0bd8d1;width:110px}
 .estados{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .botoes{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:20px;border-radius:15px;background:var(--alt)}
 .b{height:48px;padding:0 30px;border-radius:999px;font:700 16px/1 Roboto,sans-serif;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px solid transparent;transition:background .25s,color .25s,border-color .25s,transform .25s,opacity .25s}
@@ -138,8 +139,9 @@ function escolhe(k){sel=PAL[grupo][k];$(".sw",pal).forEach(function(b,j){b.setAt
  var h=sel[1],rw=ct(h,"#ffffff"),rp=ct(h,"#05426a"),fg=rw>=rp?"#ffffff":"#05426a";
  det.innerHTML='<div class="amostra" style="background:'+h+";color:"+fg+'">Aa</div><div class="txt"><b>'+esc(sel[0])+"</b> <code>"+h+"</code><p>"+esc(sel[2])+'</p><div class="ct">'+selo("Branco",rw)+selo("Azul-profundo",rp)+'</div></div><button type="button" class="copiar" id="copiar">Copiar HEX</button>'}
 function copia(t){var ok=false;try{var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(e){}
- if(ok){toast("Copiado: "+t);return}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("Copiado: "+t)},function(){toast(t)})}else toast(t)}
+ function feito(m){var c=document.getElementById("copiar");if(!c)return;c.textContent=m;c.classList.add("ok");clearTimeout(feito.t);feito.t=setTimeout(function(){c.textContent="Copiar HEX";c.classList.remove("ok")},1800)}
+ if(ok){feito("Copiado ✓");return}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){feito("Copiado ✓")},function(){feito(t)})}else feito(t)}
 abas.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;grupo=b.dataset.g;abasPal();mostraPal()});
 pal.addEventListener("click",function(e){var b=e.target.closest(".sw");if(b)escolhe(+b.dataset.k)});
 det.addEventListener("click",function(e){if(e.target.closest("#copiar"))copia(sel[1])});
@@ -152,7 +154,7 @@ function tipo(){var t=frase.value.trim(),n=+tela.value;telaN.textContent=["Compu
 frase.addEventListener("input",tipo);tela.addEventListener("input",tipo);tipo();
 var est=document.getElementById("estados"),bot=document.getElementById("botoes");
 est.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;bot.className="botoes "+b.dataset.f;$("button",est).forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})});
-bot.addEventListener("click",function(e){var b=e.target.closest(".b");if(b)toast("No site, este botão leva a uma página")});
+
 var raios=document.getElementById("raios"),cards=document.getElementById("cards");
 raios.innerHTML=RAIO.map(function(r){return '<button type="button" data-r="'+r[1]+'" aria-pressed="'+(r[1]===15)+'">'+r[0]+" · "+(r[1]===999?"pílula":r[1]+" px")+"</button>"}).join("");
 raios.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cards.style.setProperty("--r",Math.min(+b.dataset.r,60)+"px");$("button",raios).forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})});

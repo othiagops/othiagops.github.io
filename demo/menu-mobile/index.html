@@ -41,7 +41,8 @@ body{font-family:Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:c
 .tela.fechado #n8m-menu{transform:translateX(100%);visibility:hidden;transition:transform .45s cubic-bezier(.65,0,.35,1),visibility 0s .45s}
 #n8m-menu [hidden]{display:none!important}
 #n8m-menu .sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
-#n8m-menu .sub>div{overflow:hidden}
+#n8m-menu .sub>div{overflow:hidden;min-height:0;transition:padding .3s ease,border-width .3s ease}
+#n8m-menu .sub:not(.aberto)>div{padding-top:0!important;padding-bottom:0!important;border-bottom-width:0!important}
 #n8m-menu .sub.aberto{grid-template-rows:1fr}
 .dica{margin:14px 0 0;font:400 13px/1.4 Inter,system-ui,sans-serif;color:#8a8f98;text-align:center;padding:0 16px}
 </style>
