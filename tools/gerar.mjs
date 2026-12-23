@@ -323,11 +323,11 @@ const porSlugEN = gera("en", fonteEN, en);
 const xmlEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const entrada = (lang, slug, imgs, prio) => `  <url>
     <loc>${xmlEsc(urlDe(lang, slug))}</loc>
+    <lastmod>${HOJE}</lastmod>
+    <priority>${prio}</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="${xmlEsc(urlDe("pt", slug))}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${xmlEsc(urlDe("en", slug))}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(urlDe("pt", slug))}"/>
-    <lastmod>${HOJE}</lastmod>
-    <priority>${prio}</priority>
 ${imgs.map(i => `    <image:image><image:loc>${xmlEsc(i)}</image:loc></image:image>`).join("\n")}
   </url>`.replace(/\n\n/g, "\n");
 const entradas = [];
