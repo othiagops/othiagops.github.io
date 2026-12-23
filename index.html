@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiago Silva · Portfólio</title>
+<meta name="claude:search" content="Site de portfólio pessoal de um profissional de social media, marketing e design. A pessoa navega pelos serviços, vê projetos em destaque num trilho lateral, filtra todos os trabalhos por área e abre a página de cada projeto. Visual escuro, preto com brilho azul, tipografia Kanit e Inter.">
+<meta name="description" content="Portfólio de Thiago Silva (othiagops): social media, marketing e design. Identidade visual, UI/UX, conteúdo e direção de arte.">
+<meta property="og:title" content="Thiago Silva · Portfólio">
+<meta property="og:description" content="Social media, marketing e design que transformam ideias em comunicação simples, visual e que gera negócio.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/posters.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/othiagops-simbolo-azul.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Kanit";src:url(fonts/Kanit-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Kanit";src:url(fonts/Kanit-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{color-scheme:dark;
+  --azul:#0051ba; --azul-hover:#003e8e; --preto:#000; --branco:#fff;
+  --superficie:#191919; --texto-suave:#b3b3b3; --fio:#8c8c8c; --fio-leve:rgba(255,255,255,.16);
+  --titulo:"Kanit",system-ui,sans-serif; --corpo:"Inter",system-ui,sans-serif;
+  --raio:10px; --margem:clamp(20px,5vw,72px); --max:1440px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--preto);color:var(--branco);font-family:var(--corpo);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.travado{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--branco);outline-offset:2px}
+.envoltorio{max-width:var(--max);margin:0 auto;padding:0 var(--margem)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Botões e pílulas ---------- */
+.botao{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--raio);font-family:var(--titulo);font-weight:500;font-size:16px;transition:background .25s,color .25s,transform .25s var(--ease)}
+.botao svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.botao:hover svg{transform:translate(2px,-2px)}
+.botao-principal{background:var(--azul);color:var(--branco)}
+.botao-principal:hover{background:var(--azul-hover)}
+.botao-inverso{background:var(--branco);color:var(--preto)}
+.botao-inverso:hover{background:#e6e6e6}
+.botao-fio{border:1px solid var(--fio);color:var(--branco)}
+.botao-fio:hover{border-color:var(--branco)}
+.pilula{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:var(--raio);border:1px solid var(--fio-leve);font-family:var(--titulo);font-weight:500;font-size:14px;color:var(--texto-suave);transition:all .25s}
+.pilula:hover{color:var(--branco);border-color:var(--fio)}
+.pilula[aria-pressed="true"]{background:var(--branco);color:var(--preto);border-color:var(--branco)}
+.pilula .n{font-family:var(--corpo);font-size:14px;opacity:.7}
+
+/* ---------- Topo ---------- */
+.topo{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.topo.rolou{background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--fio-leve)}
+.topo .envoltorio{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.topo .logo img{height:22px;width:auto}
+.topo nav{display:flex;align-items:center;gap:6px}
+.topo nav a.link{padding:8px 14px;font-family:var(--titulo);font-weight:500;font-size:15px;color:var(--texto-suave);border-radius:var(--raio);transition:color .2s}
+.topo nav a.link:hover{color:var(--branco)}
+.topo .botao{height:42px;padding:0 18px;font-size:15px;margin-left:8px}
+
+/* ---------- Abertura ---------- */
+.abertura{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 72px;overflow:hidden;isolation:isolate}
+.abertura::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(70% 120% at 112% 50%,#0051baff 0%,#0051bae7 26%,#0051ba80 44%,#0051ba18 62%,#0051ba00 80%);
+  animation:respira 9s ease-in-out infinite alternate}
+@keyframes respira{from{opacity:.85;transform:translateX(2%)}to{opacity:1;transform:translateX(0)}}
+.abertura .envoltorio{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center;width:100%}
+.olho{display:flex;align-items:center;gap:12px;font-family:var(--titulo);font-weight:500;font-size:15px;color:var(--texto-suave);margin-bottom:28px}
+.olho img{height:14px;width:auto}
+.nome{font-family:var(--titulo);font-weight:700;font-size:clamp(64px,11vw,184px);line-height:.88;letter-spacing:-.02em}
+.nome span{display:block}
+.frase{max-width:520px;margin-top:28px;font-size:clamp(17px,1.5vw,20px);color:var(--texto-suave)}
+.frase strong{color:var(--branco);font-weight:500}
+.especialidades{margin-top:22px;font-family:var(--titulo);font-weight:500;font-size:15px;color:var(--branco);letter-spacing:.01em}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+
+/* vitrine que troca de projeto */
+.vitrine{position:relative;display:block;aspect-ratio:16/10;background:#0a0a0a;overflow:hidden;cursor:pointer}
+.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--ease),transform 3.6s linear}
+.vitrine img.ativa{opacity:1;transform:scale(1)}
+.vitrine::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.85))}
+.vitrine-legenda{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.vitrine-legenda .t{font-family:var(--titulo);font-weight:500;font-size:18px;line-height:1.2}
+.vitrine-legenda .c{font-size:14px;color:var(--texto-suave)}
+.vitrine-legenda .k{font-family:var(--titulo);font-weight:500;font-size:14px;color:var(--texto-suave);white-space:nowrap}
+.vitrine-barra{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:3;background:rgba(255,255,255,.12)}
+.vitrine-barra i{display:block;height:100%;width:0;background:var(--branco)}
+.vitrine-barra i.anda{animation:enche 3.6s linear forwards}
+@keyframes enche{to{width:100%}}
+.rolar{position:absolute;left:var(--margem);bottom:28px;font-size:14px;color:var(--texto-suave);display:flex;align-items:center;gap:10px}
+.rolar i{display:block;width:1px;height:28px;background:var(--fio);position:relative;overflow:hidden}
+.rolar i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--branco);animation:desce 1.8s var(--ease) infinite}
+@keyframes desce{to{top:100%}}
+
+/* ---------- Faixa de números ---------- */
+.numeros{border-top:1px solid var(--fio-leve);border-bottom:1px solid var(--fio-leve)}
+.numeros .envoltorio{display:grid;grid-template-columns:repeat(4,1fr)}
+.numero{padding:28px 0 28px 24px;border-left:1px solid var(--fio-leve)}
+.numero:first-child{border-left:0;padding-left:0}
+.numero b{display:block;font-family:var(--titulo);font-weight:700;font-size:clamp(32px,3.6vw,48px);line-height:1}
+.numero span{display:block;margin-top:8px;font-size:14px;color:var(--texto-suave)}
+
+/* ---------- Seções ---------- */
+.secao{padding:clamp(88px,11vw,150px) 0 0}
+.cabeca{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:20px 28px;margin-bottom:clamp(36px,5vw,60px)}
+.capitulo{font-family:var(--titulo);font-weight:700;font-size:clamp(64px,8vw,120px);line-height:.8;color:var(--azul)}
+.cabeca h2{font-family:var(--titulo);font-weight:700;font-size:clamp(34px,4.4vw,64px);line-height:1}
+.cabeca p{max-width:360px;font-size:15px;color:var(--texto-suave);text-align:left}
+
+/* serviços em linhas */
+.servicos{list-style:none;border-top:1px solid var(--fio-leve)}
+.servico{border-bottom:1px solid var(--fio-leve)}
+.servico button{position:relative;width:100%;display:grid;grid-template-columns:60px 1.1fr 1.4fr auto 28px;align-items:center;gap:24px;padding:26px 0;text-align:left;overflow:hidden;isolation:isolate}
+.servico button::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s var(--ease);
+  background:radial-gradient(40% 180% at 0% 50%,#0051ba99 0%,#0051ba3a 45%,#0051ba00 75%)}
+.servico button:hover::before,.servico button:focus-visible::before{opacity:1}
+.servico .i{font-family:var(--titulo);font-weight:500;font-size:15px;color:var(--texto-suave)}
+.servico .t{font-family:var(--titulo);font-weight:700;font-size:clamp(24px,2.6vw,36px);line-height:1.1;transition:transform .45s var(--ease)}
+.servico button:hover .t{transform:translateX(10px)}
+.servico .d{font-size:15px;color:var(--texto-suave)}
+.servico .q{font-family:var(--titulo);font-weight:500;font-size:14px;color:var(--texto-suave);white-space:nowrap}
+.servico svg{width:22px;height:22px;transition:transform .35s var(--ease)}
+.servico button:hover svg{transform:translate(3px,-3px)}
+
+/* destaques em trilho */
+.trilho-envoltorio{position:relative}
+.trilho{--lado:max(var(--margem),calc((100vw - var(--max))/2 + var(--margem)));display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,620px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--lado) 8px;scrollbar-width:none;scroll-padding:0 var(--lado)}
+.trilho::-webkit-scrollbar{display:none}
+.destaque{scroll-snap-align:start;display:block;cursor:pointer}
+.destaque .foto{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a0a0a}
+.destaque img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .6s}
+.destaque:hover img{transform:scale(1.045)}
+.destaque .num{flex:none;font-family:var(--titulo);font-weight:700;font-size:40px;line-height:.9;color:var(--azul);margin-right:4px}
+.destaque .meta>div{flex:1}
+.destaque .meta{display:flex;justify-content:space-between;gap:16px;padding-top:16px}
+.destaque h3{font-family:var(--titulo);font-weight:500;font-size:22px;line-height:1.2}
+.destaque .tipo{font-size:14px;color:var(--texto-suave);margin-top:4px}
+.destaque .ir{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--raio);border:1px solid var(--fio-leve);transition:all .3s}
+.destaque:hover .ir{background:var(--azul);border-color:var(--azul)}
+.destaque .ir svg{width:18px;height:18px}
+.trilho-controles{display:flex;gap:8px}
+.seta{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--raio);border:1px solid var(--fio);transition:all .25s}
+.seta:hover{background:var(--branco);color:var(--preto);border-color:var(--branco)}
+.seta:disabled{opacity:.3;pointer-events:none}
+.seta svg{width:20px;height:20px}
+
+/* índice */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 20px}
+.cartao{display:block;cursor:pointer}
+.cartao .foto{aspect-ratio:16/10;overflow:hidden;background:#0a0a0a}
+.cartao img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.cartao:hover img{transform:scale(1.05)}
+.cartao h3{margin-top:14px;font-family:var(--titulo);font-weight:500;font-size:19px;line-height:1.25}
+.cartao .tipo{margin-top:4px;font-size:14px;color:var(--texto-suave)}
+.cartao.some{display:none}
+.vazio{color:var(--texto-suave)}
+
+/* sobre */
+.sobre-grade{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.sobre-lead{font-family:var(--titulo);font-weight:500;font-size:clamp(24px,2.6vw,36px);line-height:1.25}
+.sobre-texto p{color:var(--texto-suave);font-size:17px}
+.sobre-texto p+p{margin-top:16px}
+.fatos{margin-top:32px;border-top:1px solid var(--fio-leve)}
+.fato{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--fio-leve);font-size:15px}
+.fato dt{color:var(--texto-suave)}
+.padrao{margin-top:40px;height:120px;background-image:url(img/othiagops-simbolo-azul.svg);background-size:56px auto;background-repeat:repeat;opacity:.55;filter:brightness(0) invert(1);-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 90%);mask-image:linear-gradient(90deg,#000 0%,transparent 90%)}
+
+/* contato */
+.contato{position:relative;margin-top:clamp(88px,11vw,150px);padding:clamp(96px,12vw,170px) 0;overflow:hidden;isolation:isolate}
+.contato::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 150% at 100% 125%,#0051baff 0%,#0051bae6 25%,#0051ba80 45%,#0051ba19 65%,#0051ba00 80%)}
+.contato h2{font-family:var(--titulo);font-weight:700;font-size:clamp(48px,8vw,128px);line-height:.92;max-width:11ch}
+.contato p{max-width:460px;margin-top:24px;font-size:18px;color:var(--texto-suave)}
+.contato .acoes{margin-top:40px}
+
+.rodape{border-top:1px solid var(--fio-leve)}
+.rodape .envoltorio{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;padding-bottom:28px;font-size:14px;color:var(--texto-suave)}
+.rodape img{height:18px;width:auto}
+.rodape a:hover{color:var(--branco)}
+
+/* ---------- Página do projeto ---------- */
+.projeto{position:fixed;inset:0;z-index:60;background:var(--preto);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(24px);transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s .45s;overscroll-behavior:contain}
+.projeto.aberto{visibility:visible;opacity:1;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.projeto-topo{position:sticky;top:0;z-index:2;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--fio-leve)}
+.projeto-topo .envoltorio{display:flex;justify-content:space-between;align-items:center;height:68px;gap:16px}
+.voltar{display:inline-flex;align-items:center;gap:8px;font-family:var(--titulo);font-weight:500;font-size:15px;color:var(--texto-suave)}
+.voltar:hover{color:var(--branco)}
+.voltar svg{width:18px;height:18px}
+.projeto-cabeca{position:relative;padding:clamp(48px,7vw,96px) 0 clamp(32px,4vw,56px);isolation:isolate}
+.projeto-cabeca::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 120% at 108% -20%,#0051badb 0%,#0051baa2 30%,#0051ba40 55%,#0051ba00 80%)}
+.projeto-cabeca .tipo{font-family:var(--titulo);font-weight:500;font-size:15px;color:var(--texto-suave)}
+.projeto-cabeca h1{margin-top:12px;font-family:var(--titulo);font-weight:700;font-size:clamp(38px,6vw,88px);line-height:.98;max-width:16ch}
+.projeto-capa{aspect-ratio:16/9;overflow:hidden;background:#0a0a0a}
+.projeto-capa img{width:100%;height:100%;object-fit:cover}
+.projeto-corpo{display:grid;grid-template-columns:320px 1fr;gap:clamp(32px,6vw,96px);padding:clamp(40px,6vw,80px) 0}
+.ficha{border-top:1px solid var(--fio-leve);align-self:start;position:sticky;top:100px}
+.ficha div{padding:14px 0;border-bottom:1px solid var(--fio-leve)}
+.ficha dt{font-size:14px;color:var(--texto-suave)}
+.ficha dd{margin-top:2px;font-family:var(--titulo);font-weight:500;font-size:17px}
+.ficha .botao{margin-top:20px}
+.texto-projeto p{font-size:18px;color:#e6e6e6;max-width:68ch}
+.texto-projeto p+p,.texto-projeto p+ul,.texto-projeto ul+p{margin-top:18px}
+.texto-projeto h3{margin-top:36px;font-family:var(--titulo);font-weight:500;font-size:20px}
+.texto-projeto ul{list-style:none;margin-top:14px;border-top:1px solid var(--fio-leve);max-width:68ch}
+.texto-projeto li{padding:12px 0 12px 28px;border-bottom:1px solid var(--fio-leve);position:relative;font-size:16px;color:#e6e6e6}
+.texto-projeto li::before{content:"";position:absolute;left:0;top:21px;width:12px;height:2px;background:var(--azul)}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:clamp(40px,6vw,80px)}
+.galeria img{width:100%;height:auto;background:#0a0a0a}
+.galeria img.larga{grid-column:1/-1}
+.proximos{border-top:1px solid var(--fio-leve);display:grid;grid-template-columns:1fr 1fr}
+.proximos a{display:block;padding:36px 0;transition:color .2s}
+.proximos a+a{text-align:right;border-left:1px solid var(--fio-leve);padding-left:24px}
+.proximos small{display:block;font-size:14px;color:var(--texto-suave)}
+.proximos strong{display:block;margin-top:6px;font-family:var(--titulo);font-weight:500;font-size:clamp(20px,2.2vw,28px);line-height:1.2}
+.proximos a:hover strong{color:var(--texto-suave)}
+
+/* ---------- Revelar ao rolar ---------- */
+.revela{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.revela.visivel{opacity:1;transform:none}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1080px){
+  .abertura .envoltorio{grid-template-columns:1fr}
+  .vitrine{max-width:720px}
+  .grade{grid-template-columns:repeat(2,1fr)}
+  .servico button{grid-template-columns:44px 1fr auto 24px}
+  .servico .d{display:none}
+  .projeto-corpo{grid-template-columns:1fr}
+  .ficha{position:static}
+}
+@media (max-width:760px){
+  .topo nav a.link{display:none}
+  .topo .envoltorio{height:64px}
+  .abertura{padding-top:104px;min-height:auto}
+  .abertura::before{background:radial-gradient(120% 70% at 110% 0%,#0051baff 0%,#0051bad0 25%,#0051ba70 45%,#0051ba14 65%,#0051ba00 80%)}
+  .rolar{display:none}
+  .numeros .envoltorio{grid-template-columns:1fr 1fr}
+  .numero{padding:22px 0 22px 18px}
+  .numero:nth-child(3){border-left:0;padding-left:0}
+  .numero:nth-child(n+3){border-top:1px solid var(--fio-leve)}
+  .cabeca{grid-template-columns:1fr;gap:12px}
+  .cabeca .trilho-controles{display:none}
+  .grade{grid-template-columns:1fr;gap:32px}
+  .servico button{grid-template-columns:1fr auto 22px;gap:14px;padding:22px 0}
+  .servico .i{display:none}
+  .sobre-grade{grid-template-columns:1fr}
+  .fato{grid-template-columns:110px 1fr}
+  .galeria{grid-template-columns:1fr}
+  .proximos{grid-template-columns:1fr}
+  .proximos a+a{text-align:left;border-left:0;border-top:1px solid var(--fio-leve);padding-left:0}
+  .destaque .num{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .revela{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <div class="envoltorio">
+    <a class="logo" href="#inicio" aria-label="othiagops, voltar ao início"><img src="img/othiagops-completa-azul-branco.svg" alt="othiagops" width="180" height="22"></a>
+    <nav aria-label="Principal">
+      <a class="link" href="#servicos">Serviços</a>
+      <a class="link" href="#trabalhos">Trabalhos</a>
+      <a class="link" href="#sobre">Sobre</a>
+      <a class="botao botao-inverso" href="#contato">Fale comigo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- ABERTURA -->
+  <section class="abertura" aria-label="Apresentação">
+    <div class="envoltorio">
+      <div>
+        <p class="olho revela"><img src="img/othiagops-simbolo-azul.svg" alt="" width="34" height="14">Portfólio · São Paulo</p>
+        <h1 class="nome revela"><span>Thiago</span><span>Silva</span></h1>
+        <p class="frase revela">Profissional de marketing que transforma temas complexos em <strong>comunicação simples, visual e que gera negócio.</strong></p>
+        <p class="especialidades revela">Social media • Marketing • Design • UI/UX</p>
+        <div class="acoes revela">
+          <a class="botao botao-principal" href="#trabalhos">Ver trabalhos <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.004 9.414l-8.607 8.607-1.414-1.414L14.589 8H7.004V6h11v11h-2V9.414z"/></svg></a>
+          <a class="botao botao-fio" href="#contato">Entre em contato</a>
+        </div>
+      </div>
+      <a class="vitrine revela" id="vitrine" href="#" aria-label="Projeto em destaque">
+        <div class="vitrine-legenda"><div><div class="t" id="vitrine-titulo"></div><div class="c" id="vitrine-tipo"></div></div><div class="k" id="vitrine-contador"></div></div>
+        <div class="vitrine-barra"><i id="vitrine-barra"></i></div>
+      </a>
+    </div>
+    <div class="rolar" aria-hidden="true"><i></i>Role para ver</div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="numeros" aria-label="Em números">
+    <div class="envoltorio" id="numeros"></div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="secao" id="servicos">
+    <div class="envoltorio">
+      <div class="cabeca revela">
+        <span class="capitulo">01</span>
+        <h2>O que eu faço</h2>
+        <p>Toque numa área para ver só os projetos dela.</p>
+      </div>
+      <ul class="servicos" id="lista-servicos"></ul>
+    </div>
+  </section>
+
+  <!-- DESTAQUES -->
+  <section class="secao" id="destaques">
+    <div class="envoltorio">
+      <div class="cabeca revela">
+        <span class="capitulo">02</span>
+        <h2>Projetos em destaque</h2>
+        <div class="trilho-controles">
+          <button class="seta" id="seta-esq" aria-label="Destaques anteriores"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.828 11H20v2H7.828l5.364 5.364-1.414 1.414L4 12l7.778-7.778 1.414 1.414z"/></svg></button>
+          <button class="seta" id="seta-dir" aria-label="Próximos destaques"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="trilho-envoltorio revela"><div class="trilho" id="trilho"></div></div>
+  </section>
+
+  <!-- TODOS OS TRABALHOS -->
+  <section class="secao" id="trabalhos">
+    <div class="envoltorio">
+      <div class="cabeca revela">
+        <span class="capitulo">03</span>
+        <h2>Todos os trabalhos</h2>
+        <p id="contagem"></p>
+      </div>
+      <div class="filtros revela" id="filtros" role="group" aria-label="Filtrar por área"></div>
+      <div class="grade" id="grade"></div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="secao" id="sobre">
+    <div class="envoltorio">
+      <div class="cabeca revela">
+        <span class="capitulo">04</span>
+        <h2>Sobre mim</h2>
+      </div>
+      <div class="sobre-grade">
+        <p class="sobre-lead revela">Sou estudante de Publicidade e Propaganda na Belas Artes, com experiência em criação, social media e design.</p>
+        <div class="sobre-texto revela">
+          <p>Gosto de pegar um tema difícil e deixar ele claro, bonito e fácil de entender. É isso que eu levo para posts, identidades visuais, sites e campanhas.</p>
+          <p>Fora do trabalho, sou apaixonado por design gráfico, games, carros, moda e cultura hip-hop, e muito disso aparece nos meus projetos.</p>
+          <dl class="fatos">
+            <div class="fato"><dt>Formação</dt><dd>Publicidade e Propaganda, Belas Artes</dd></div>
+            <div class="fato"><dt>Especialidades</dt><dd>Social media, identidade visual, UI/UX, conteúdo</dd></div>
+            <div class="fato"><dt>Ferramentas</dt><dd>Figma, Adobe, Canva</dd></div>
+            <div class="fato"><dt>Base</dt><dd>São Paulo, Brasil</dd></div>
+          </dl>
+          <div class="padrao" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato" id="contato">
+    <div class="envoltorio">
+      <h2 class="revela">Entre em contato comigo!</h2>
+      <p class="revela">Tem um projeto, uma vaga ou uma ideia? Todos os meus contatos e redes estão num lugar só.</p>
+      <div class="acoes revela">
+        <a class="botao botao-inverso" href="https://beacons.ai/othiagops" target="_blank" rel="noopener">Ver meus contatos <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.004 9.414l-8.607 8.607-1.414-1.414L14.589 8H7.004V6h11v11h-2V9.414z"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="envoltorio">
+    <img src="img/othiagops-completa-azul-branco.svg" alt="othiagops" width="148" height="18">
+    <span>© <span id="ano"></span> Thiago Silva. Todos os direitos reservados.</span>
+    <a href="#inicio">Voltar ao topo ↑</a>
+  </div>
+</footer>
+
+<!-- Página de cada projeto (abre por cima, com link próprio: #projeto-nome) -->
+<article class="projeto" id="projeto" aria-hidden="true" aria-labelledby="projeto-titulo">
+  <div class="projeto-topo">
+    <div class="envoltorio">
+      <button class="voltar" id="fechar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.828 11H20v2H7.828l5.364 5.364-1.414 1.414L4 12l7.778-7.778 1.414 1.414z"/></svg>Todos os trabalhos</button>
+      <img src="img/othiagops-simbolo-azul.svg" alt="" width="48" height="20" style="height:20px;width:auto">
+    </div>
+  </div>
+  <div id="projeto-conteudo"></div>
+</article>
+
+<script>
+/* =====================================================================
+   PROJETOS
+   Para adicionar um projeto novo, copie um bloco { ... }, cole no topo
+   da lista e troque os textos. Coloque as imagens na pasta img/.
+   - slug: nome curto, sem espaço nem acento (vira o link do projeto)
+   - categorias: use as mesmas da lista AREAS logo abaixo
+   - destaque: true para aparecer em "Projetos em destaque"
+   - descricao: cada item é um parágrafo. Um item que é lista vira tópicos.
+   - imagens: fotos extras do projeto (opcional)
+   ===================================================================== */
+const PROJETOS = [
+  {
+    slug: "nova8-trabalhe-conosco",
+    titulo: "Remake da página Trabalhe Conosco",
+    cliente: "Nova8",
+    ano: "",
+    categorias: ["UI/UX e web"],
+    tipo: "Redesign de página · UI",
+    capa: "img/nova8.jpg",
+    destaque: true,
+    descricao: [
+      "Desenvolvimento conceitual de redesign da página Trabalhe Conosco da Nova8, com foco em aprimorar a comunicação institucional, a experiência do usuário e o alinhamento visual com a identidade da empresa.",
+      "A proposta foi criar uma página mais funcional, atraente e que transmitisse os pilares da Nova8: inovação, confiança, ética e protagonismo. Todo o layout, a estrutura visual e os componentes foram desenhados do zero, priorizando uma hierarquia clara, navegação intuitiva e comunicação direta.",
+      "O design foi desenvolvido inteiramente no Figma, utilizando princípios de UI, consistência de grid, contraste e aplicação da identidade visual da marca.",
+      { titulo: "Objetivos do projeto", lista: [
+        "Tornar a navegação mais fluida e agradável",
+        "Destacar a cultura da empresa, seus valores e diferenciais",
+        "Facilitar o acesso às vagas e ao banco de talentos",
+        "Reforçar a Nova8 como empregadora de referência no mercado de cibersegurança"
+      ]}
+    ],
+    entregas: ["Layout", "Componentes", "Figma"],
+    imagens: []
+  },
+  {
+    slug: "idnty",
+    titulo: "IDNTY",
+    cliente: "IDNTY Co (marca conceitual)",
+    ano: "2025",
+    categorias: ["Identidade visual", "Design gráfico"],
+    tipo: "Marca e coleção streetwear",
+    capa: "img/idnty.jpg",
+    destaque: true,
+    descricao: [
+      "Projeto conceitual desenvolvido para uma marca fictícia chamada IDNTY Co, que explora temas como identidade, autenticidade e protagonismo.",
+      "A proposta foi criar uma coleção de streetwear com estética minimalista, urbana e com uma pegada disruptiva, utilizando elementos gráficos que representam individualidade, expressão pessoal e movimento.",
+      { titulo: "O desenvolvimento incluiu", lista: [
+        "Criação de logotipo e identidade visual",
+        "Direção de arte para a coleção",
+        "Design de estampas para hoodies e materiais gráficos",
+        "Conceito visual aplicado em mockups de produtos e peças digitais"
+      ]},
+      "Frases e composições como \"Be Your Own Protagonist\" e \"Night Storm\" reforçam o posicionamento da marca, estimulando autenticidade e protagonismo na vida real.",
+      "O foco foi o desenvolvimento de identidade de marca, direção de arte e design aplicado, alinhando estética contemporânea, moda e comunicação visual."
+    ],
+    entregas: ["Logotipo", "Direção de arte", "Estampas", "Mockups"],
+    imagens: []
+  },
+  {
+    slug: "posters-de-carros",
+    titulo: "Posters de carros",
+    cliente: "Projeto pessoal",
+    ano: "2023",
+    categorias: ["Design gráfico"],
+    tipo: "Posters e wallpapers",
+    capa: "img/posters.jpg",
+    destaque: true,
+    descricao: [
+      "Criei posters de carros para aprimorar minhas habilidades em design. Além de funcionarem como arte gráfica, também podem ser usados como wallpapers."
+    ],
+    entregas: ["Posters", "Wallpapers"],
+    imagens: []
+  },
+  {
+    slug: "gina-organizer-rebranding",
+    titulo: "Gina Organizer · Rebranding",
+    cliente: "Personal Organizer Gina",
+    ano: "2023",
+    categorias: ["Identidade visual"],
+    tipo: "Rebranding",
+    capa: "img/gina-rebranding.jpg",
+    destaque: true,
+    descricao: [
+      "Redesign que fez parte do rebranding da marca Gina Organizer, da personal organizer Regina Silva.",
+      "Busquei um conceito mais humanizado, com cores mais neutras e profissionais, sem sair do ar organizado e sem se limitar a duas cores como a marca antiga, o que abriu espaço para mais aplicações e usos."
+    ],
+    entregas: ["Logotipo", "Paleta", "Aplicações"],
+    imagens: []
+  },
+  {
+    slug: "eurecar",
+    titulo: "Eurecar",
+    cliente: "Projeto universitário · Belas Artes",
+    ano: "2023",
+    categorias: ["Identidade visual", "UI/UX e web"],
+    tipo: "Identidade visual e UI/UX",
+    capa: "img/eurecar.jpg",
+    destaque: true,
+    descricao: [
+      "A Eurecar foi um projeto de marketing no qual fiquei responsável pela identidade visual. Também desenvolvi a UI/UX do protótipo do site e do aplicativo."
+    ],
+    entregas: ["Identidade visual", "Protótipo do site", "Protótipo do app"],
+    imagens: []
+  },
+  {
+    slug: "gina-organizer-social-media",
+    titulo: "Gina Organizer · Social media",
+    cliente: "Personal Organizer Gina",
+    ano: "2023",
+    categorias: ["Social media", "Identidade visual"],
+    tipo: "Social media",
+    capa: "img/gina-social.jpg",
+    destaque: true,
+    descricao: [
+      "Fiquei responsável pela criação de toda a identidade visual, além de atuar como social media da Gina Organizer.",
+      "Aqui no portfólio estão só alguns posts para exemplificar. Para ver mais, é só entrar no Instagram da Gina."
+    ],
+    entregas: ["Identidade visual", "Posts", "Gestão do perfil"],
+    link: { texto: "Ver o Instagram da Gina", url: "https://www.instagram.com/personalorganizergina/" },
+    imagens: []
+  },
+  {
+    slug: "capsula-clube-de-criacao",
+    titulo: "Divulgação Clube de Criação",
+    cliente: "Agência Cápsula · Belas Artes",
+    ano: "2023",
+    categorias: ["Social media", "Design gráfico"],
+    tipo: "Post para Instagram",
+    capa: "img/capsula.jpg",
+    destaque: false,
+    descricao: [
+      "Criei um post para o Instagram da agência experimental da Belas Artes, para divulgar as inscrições do concurso para se tornar embaixador do Clube de Criação.",
+      "A peça foi feita com a identidade visual da Agência Cápsula."
+    ],
+    entregas: ["Post"],
+    imagens: []
+  },
+  {
+    slug: "inspiracoes",
+    titulo: "Inspirações",
+    cliente: "Projeto universitário · Belas Artes",
+    ano: "",
+    categorias: ["Design gráfico"],
+    tipo: "Apresentação",
+    capa: "img/inspiracoes.jpg",
+    destaque: false,
+    descricao: [
+      "Slides feitos para mostrar minhas inspirações. Foi um dos meus primeiros trabalhos de criação na faculdade."
+    ],
+    entregas: ["Slides"],
+    imagens: []
+  },
+  {
+    slug: "evotech",
+    titulo: "Evotech",
+    cliente: "Projeto conceitual",
+    ano: "",
+    categorias: ["Identidade visual", "Embalagem"],
+    tipo: "Identidade e embalagem",
+    capa: "img/evotech.jpg",
+    destaque: false,
+    descricao: [
+      "Projeto feito para testar aplicações da identidade visual em caixas de produto, mantendo a mesma linguagem em todas as peças."
+    ],
+    entregas: ["Identidade visual", "Embalagens"],
+    imagens: []
+  },
+  {
+    slug: "dom-giolo",
+    titulo: "Dom Giolo · Redesign experimental",
+    cliente: "Projeto conceitual",
+    ano: "",
+    categorias: ["Identidade visual", "Embalagem"],
+    tipo: "Redesign e embalagem",
+    capa: "img/dom-giolo.jpg",
+    destaque: false,
+    descricao: [
+      "Redesign experimental para uma pizzaria local. O principal objetivo era testar aplicações da marca em caixas de pizza."
+    ],
+    entregas: ["Logotipo", "Caixas de pizza"],
+    imagens: []
+  },
+  {
+    slug: "porsche",
+    titulo: "Porsche · Redesign do site",
+    cliente: "Projeto conceitual",
+    ano: "",
+    categorias: ["UI/UX e web"],
+    tipo: "Redesign de site",
+    capa: "img/porsche.jpg",
+    destaque: false,
+    descricao: [
+      "Mais um redesign de website, dessa vez da Porsche, para deixar o site mais minimalista e treinar minhas habilidades.",
+      "Todas as imagens foram retiradas do site oficial da Porsche nos Estados Unidos."
+    ],
+    entregas: ["Layout de site"],
+    imagens: []
+  },
+  {
+    slug: "disney-plus",
+    titulo: "Disney+ · Redesign",
+    cliente: "Projeto conceitual",
+    ano: "",
+    categorias: ["UI/UX e web"],
+    tipo: "Redesign de site",
+    capa: "img/disney.jpg",
+    destaque: false,
+    descricao: [
+      "Mais um teste de UI/UX, em que busquei fazer um redesign do site da Disney+, de novo com um ar minimalista e amigável."
+    ],
+    entregas: ["Layout de site"],
+    imagens: []
+  },
+  {
+    slug: "tesla",
+    titulo: "Tesla · Conceito de landing page",
+    cliente: "Projeto conceitual",
+    ano: "",
+    categorias: ["UI/UX e web"],
+    tipo: "Landing page",
+    capa: "img/tesla.jpg",
+    destaque: false,
+    descricao: [
+      "Conceito de redesign para a landing page do site da Tesla, feito para testar e treinar habilidades."
+    ],
+    entregas: ["Landing page"],
+    imagens: []
+  },
+  {
+    slug: "progaming-megastore",
+    titulo: "Progaming Megastore",
+    cliente: "Projeto conceitual",
+    ano: "",
+    categorias: ["UI/UX e web"],
+    tipo: "Redesign de loja online",
+    capa: "img/progaming.jpg",
+    destaque: false,
+    descricao: [
+      "Redesign experimental para a loja Progaming Megastore, buscando deixar o site mais moderno e minimalista."
+    ],
+    entregas: ["Layout de e-commerce"],
+    imagens: []
+  },
+  {
+    slug: "nike",
+    titulo: "Nike · Landing page",
+    cliente: "Projeto conceitual",
+    ano: "",
+    categorias: ["UI/UX e web"],
+    tipo: "Landing page",
+    capa: "img/nike.jpg",
+    destaque: false,
+    descricao: [
+      "Um projeto mais simples, com o objetivo de fazer uma landing page minimalista e interessante. Foi totalmente experimental e o meu primeiro teste de UI/UX design."
+    ],
+    entregas: ["Landing page"],
+    imagens: []
+  },
+  {
+    slug: "socieats",
+    titulo: "Socieats",
+    cliente: "Projeto empreendedor escolar · Escola Mais",
+    ano: "2021",
+    categorias: ["Identidade visual"],
+    tipo: "Identidade visual e apresentação",
+    capa: "img/socieats.jpg",
+    destaque: false,
+    descricao: [
+      "A Socieats foi um projeto escolar empreendedor. O objetivo era criar um negócio ligado às ODS 2030 da ONU, então criamos uma hamburgueria que ajudasse ONGs.",
+      "Fiquei responsável por toda a identidade visual e pela montagem dos slides, um dos meus primeiros slides 100% autorais."
+    ],
+    entregas: ["Identidade visual", "Slides"],
+    imagens: []
+  },
+  {
+    slug: "bitcoin-redesign",
+    titulo: "Bitcoin · Redesign",
+    cliente: "Curso Mestre das Marcas",
+    ano: "",
+    categorias: ["Identidade visual"],
+    tipo: "Redesign de marca",
+    capa: "img/bitcoin.jpg",
+    destaque: false,
+    descricao: [
+      "Um dos meus primeiros projetos de redesign, feito para o curso Mestre das Marcas, do designer Pedro Panetto. Foi feito inteiramente pelo celular."
+    ],
+    entregas: ["Redesign de logotipo"],
+    imagens: []
+  }
+];
+
+/* Áreas que aparecem em "O que eu faço" e nos filtros */
+const AREAS = [
+  { nome: "Social media", texto: "Posts, conteúdo e gestão de perfis com identidade forte." },
+  { nome: "Identidade visual", texto: "Marcas, rebrandings e sistemas visuais do zero." },
+  { nome: "UI/UX e web", texto: "Sites, landing pages e protótipos de app no Figma." },
+  { nome: "Design gráfico", texto: "Posters, peças para campanhas e apresentações." },
+  { nome: "Embalagem", texto: "Aplicação de marca em caixas e produtos." }
+];
+
+/* ======================= daqui para baixo, o site se monta sozinho ======================= */
+const $ = s => document.querySelector(s);
+const seta = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.004 9.414l-8.607 8.607-1.414-1.414L14.589 8H7.004V6h11v11h-2V9.414z"/></svg>';
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const legenda = p => [p.tipo, p.ano].filter(Boolean).join(" · ");
+const doisDigitos = n => String(n).padStart(2, "0");
+
+$("#ano").textContent = new Date().getFullYear();
+
+/* números */
+const anos = PROJETOS.map(p => +p.ano).filter(Boolean);
+$("#numeros").innerHTML = [
+  [PROJETOS.length, "projetos no portfólio"],
+  [new Set(PROJETOS.flatMap(p => p.categorias)).size, "áreas de atuação"],
+  [anos.length ? Math.min(...anos) : "—", "criando desde"],
+  ["PP", "Publicidade e Propaganda na Belas Artes"]
+].map(([n, t]) => `<div class="numero revela"><b>${n}</b><span>${t}</span></div>`).join("");
+
+/* serviços */
+$("#lista-servicos").innerHTML = AREAS.map((a, i) => {
+  const q = PROJETOS.filter(p => p.categorias.includes(a.nome)).length;
+  return `<li class="servico revela"><button data-area="${esc(a.nome)}"><span class="i">${doisDigitos(i + 1)}</span><span class="t">${esc(a.nome)}</span><span class="d">${esc(a.texto)}</span><span class="q">${q} ${q === 1 ? "projeto" : "projetos"}</span>${seta}</button></li>`;
+}).join("");
+document.querySelectorAll(".servico button").forEach(b => b.addEventListener("click", () => {
+  filtrar(b.dataset.area);
+  $("#trabalhos").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}));
+
+/* destaques */
+const destaques = PROJETOS.filter(p => p.destaque);
+$("#trilho").innerHTML = destaques.map((p, i) => `
+  <a class="destaque" href="#projeto-${p.slug}">
+    <div class="foto"><img src="${p.capa}" alt="${esc(p.titulo)}" loading="lazy"></div>
+    <div class="meta"><span class="num">${doisDigitos(i + 1)}</span><div><h3>${esc(p.titulo)}</h3><div class="tipo">${esc(legenda(p))}</div></div><span class="ir">${seta}</span></div>
+  </a>`).join("");
+const trilho = $("#trilho");
+const passo = () => trilho.querySelector(".destaque").offsetWidth + 20;
+$("#seta-esq").onclick = () => trilho.scrollBy({ left: -passo(), behavior: "smooth" });
+$("#seta-dir").onclick = () => trilho.scrollBy({ left: passo(), behavior: "smooth" });
+const atualizaSetas = () => {
+  $("#seta-esq").disabled = trilho.scrollLeft < 8;
+  $("#seta-dir").disabled = trilho.scrollLeft + trilho.clientWidth > trilho.scrollWidth - 8;
+};
+trilho.addEventListener("scroll", atualizaSetas, { passive: true }); atualizaSetas();
+
+/* índice com filtros */
+$("#grade").innerHTML = PROJETOS.map(p => `
+  <a class="cartao revela" href="#projeto-${p.slug}" data-cats="${esc(p.categorias.join("|"))}">
+    <div class="foto"><img src="${p.capa}" alt="${esc(p.titulo)}" loading="lazy"></div>
+    <h3>${esc(p.titulo)}</h3><div class="tipo">${esc(legenda(p))}</div>
+  </a>`).join("");
+const nomesFiltro = ["Todos", ...AREAS.map(a => a.nome)];
+$("#filtros").innerHTML = nomesFiltro.map(n => {
+  const q = n === "Todos" ? PROJETOS.length : PROJETOS.filter(p => p.categorias.includes(n)).length;
+  return `<button class="pilula" data-f="${esc(n)}" aria-pressed="${n === "Todos"}">${esc(n)} <span class="n">${q}</span></button>`;
+}).join("");
+function filtrar(area) {
+  let q = 0;
+  document.querySelectorAll(".cartao").forEach(c => {
+    const ok = area === "Todos" || c.dataset.cats.split("|").includes(area);
+    c.classList.toggle("some", !ok); if (ok) { q++; c.classList.add("visivel"); }
+  });
+  document.querySelectorAll("#filtros .pilula").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === area));
+  $("#contagem").textContent = area === "Todos" ? `${q} projetos de social media, marca, web e design.` : `${q} ${q === 1 ? "projeto" : "projetos"} em ${area.toLowerCase()}.`;
+}
+document.querySelectorAll("#filtros .pilula").forEach(b => b.addEventListener("click", () => filtrar(b.dataset.f)));
+filtrar("Todos");
+
+/* vitrine da abertura */
+const vit = $("#vitrine");
+vit.insertAdjacentHTML("afterbegin", destaques.map((p, i) => `<img src="${p.capa}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join(""));
+const fotosVit = vit.querySelectorAll("img"); let iv = 0, timer;
+function mostraVitrine(i) {
+  fotosVit.forEach((f, k) => f.classList.toggle("ativa", k === i));
+  const p = destaques[i];
+  $("#vitrine-titulo").textContent = p.titulo;
+  $("#vitrine-tipo").textContent = p.tipo;
+  $("#vitrine-contador").textContent = `${doisDigitos(i + 1)} / ${doisDigitos(destaques.length)}`;
+  vit.href = `#projeto-${p.slug}`; vit.setAttribute("aria-label", `Abrir ${p.titulo}`);
+  const barra = $("#vitrine-barra"); barra.classList.remove("anda"); void barra.offsetWidth; barra.classList.add("anda");
+}
+function rodaVitrine() { clearInterval(timer); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; timer = setInterval(() => { iv = (iv + 1) % destaques.length; mostraVitrine(iv); }, 3600); }
+mostraVitrine(0); rodaVitrine();
+vit.addEventListener("mouseenter", () => clearInterval(timer));
+vit.addEventListener("mouseleave", rodaVitrine);
+
+/* topo muda ao rolar */
+const topo = $("#topo");
+addEventListener("scroll", () => topo.classList.toggle("rolou", scrollY > 24), { passive: true });
+
+/* revelar ao rolar */
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+document.querySelectorAll(".revela").forEach((el, i) => { el.style.transitionDelay = (el.closest(".abertura") ? i * 70 : 0) + "ms"; obs.observe(el); });
+
+/* página do projeto */
+const painel = $("#projeto"), conteudo = $("#projeto-conteudo");
+function blocoTexto(d) {
+  if (typeof d === "string") return `<p>${esc(d)}</p>`;
+  return `${d.titulo ? `<h3>${esc(d.titulo)}</h3>` : ""}<ul>${d.lista.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+}
+function abreProjeto(slug) {
+  const i = PROJETOS.findIndex(p => p.slug === slug);
+  if (i < 0) return fechaProjeto(true);
+  const p = PROJETOS[i], ant = PROJETOS[(i - 1 + PROJETOS.length) % PROJETOS.length], prox = PROJETOS[(i + 1) % PROJETOS.length];
+  conteudo.innerHTML = `
+    <header class="projeto-cabeca"><div class="envoltorio">
+      <div class="tipo">${esc(p.categorias.join(" · "))}</div>
+      <h1 id="projeto-titulo">${esc(p.titulo)}</h1>
+    </div></header>
+    <div class="envoltorio">
+      <div class="projeto-capa"><img src="${p.capa}" alt="${esc(p.titulo)}"></div>
+      <div class="projeto-corpo">
+        <dl class="ficha">
+          <div><dt>Cliente</dt><dd>${esc(p.cliente)}</dd></div>
+          ${p.ano ? `<div><dt>Ano</dt><dd>${esc(p.ano)}</dd></div>` : ""}
+          <div><dt>Tipo</dt><dd>${esc(p.tipo)}</dd></div>
+          ${p.entregas && p.entregas.length ? `<div><dt>Entregas</dt><dd>${esc(p.entregas.join(", "))}</dd></div>` : ""}
+          ${p.link ? `<a class="botao botao-principal" href="${esc(p.link.url)}" target="_blank" rel="noopener">${esc(p.link.texto)} ${seta}</a>` : ""}
+        </dl>
+        <div class="texto-projeto">${p.descricao.map(blocoTexto).join("")}</div>
+      </div>
+      ${p.imagens && p.imagens.length ? `<div class="galeria">${p.imagens.map((src, k) => `<img src="${src}" alt="${esc(p.titulo)}, imagem ${k + 1}" loading="lazy" class="${k % 3 === 0 ? "larga" : ""}">`).join("")}</div>` : ""}
+      <nav class="proximos" aria-label="Outros projetos">
+        <a href="#projeto-${ant.slug}"><small>← Anterior</small><strong>${esc(ant.titulo)}</strong></a>
+        <a href="#projeto-${prox.slug}"><small>Próximo →</small><strong>${esc(prox.titulo)}</strong></a>
+      </nav>
+    </div>`;
+  painel.scrollTop = 0;
+  painel.classList.add("aberto"); painel.setAttribute("aria-hidden", "false");
+  document.body.classList.add("travado");
+  document.title = `${p.titulo} · Thiago Silva`;
+  $("#fechar").focus({ preventScroll: true });
+}
+let ultimoScroll = 0;
+function fechaProjeto(trocaHash) {
+  painel.classList.remove("aberto"); painel.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("travado");
+  document.title = "Thiago Silva · Portfólio";
+  if (trocaHash && location.hash.startsWith("#projeto-")) history.replaceState(null, "", location.pathname + location.search + "#trabalhos");
+}
+function rota() {
+  const m = location.hash.match(/^#projeto-([\w-]+)/);
+  if (m) { if (!painel.classList.contains("aberto")) ultimoScroll = scrollY; abreProjeto(m[1]); }
+  else if (painel.classList.contains("aberto")) { fechaProjeto(false); scrollTo(0, ultimoScroll); }
+}
+$("#fechar").onclick = () => { fechaProjeto(true); scrollTo(0, ultimoScroll); };
+addEventListener("keydown", e => { if (e.key === "Escape" && painel.classList.contains("aberto")) $("#fechar").click(); });
+addEventListener("hashchange", rota);
+rota();
+</script>
+</body>
+</html>
