@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="sem-entrada" data-projeto="infograficos-appsec">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjTJRbFkiFd7BK/D6LoQKL2RxiPzqV7r6HXIHnoW8n4=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-7hoE3CXIrwJgaQqhR0EhWRlHhCReAUECOg6wCMFwFGI=' 'sha256-xsvC2IniCKfF3zTN6ZgX6J3/esUCSNcF1pjmic7VL8U=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjTJRbFkiFd7BK/D6LoQKL2RxiPzqV7r6HXIHnoW8n4=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-7hoE3CXIrwJgaQqhR0EhWRlHhCReAUECOg6wCMFwFGI=' 'sha256-Vhi9tzHCzbw2cyY0lCFxCB8xWfBiKTGMslCdJj3472o=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <!-- Google tag (Analytics) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-095CH4632M"></script>
 <script>
@@ -215,6 +215,10 @@ section{position:relative}
 .est-item{flex:none;height:100%;aspect-ratio:420/567;margin-right:clamp(10px,1.2vw,16px);transition:transform .5s var(--ease),filter .5s var(--ease)}
 .esteira .est-item img{width:100%;height:100%;object-fit:cover;transform:none!important;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @keyframes esteira{to{transform:translate3d(-50%,0,0)}}
+.esteira{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.esteira.arrastando{cursor:grabbing}
+.esteira img{-webkit-user-drag:none;user-select:none}
+.est-js .est-trilha{animation:none}
 @media (hover:hover){.esteira:hover .est-trilha{animation-play-state:paused}.esteira:hover .est-item{filter:brightness(.5)}.esteira .est-item:hover{transform:scale(1.09);filter:none;position:relative;z-index:1}}
 @media (prefers-reduced-motion:reduce){.est-trilha{animation:none}}
 .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,3vw,48px) clamp(20px,2.4vw,40px)}
@@ -1428,30 +1432,39 @@ $("#atalhos").innerHTML = ATALHOS.map(r=>`<a class="chip" href="${r.url}" ${/^ht
   `<a class="chip" href="#trabalhos">${ico('arrow-down-line')}${tr("Ver trabalhos")}</a>`;
 const faixaUm = AREAS.map(a=>`<span>${a}<img src="${R}img/othiagops-simbolo-azul.svg" alt="" width="44" height="18"></span>`).join("");
 $("#faixa").innerHTML = faixaUm+faixaUm;
-/* faixa: anda sozinha, mas dá para arrastar, deslizar e girar com a roda do mouse */
-(function(){
-  const caixa=$(".faixa"),trilho=$("#faixa");
-  const calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let x=0,vel=0,meio=1,arrastando=false,ultX=0,ultT=0,pausa=0,visivel=true,ant=performance.now();
-  const medir=()=>{meio=trilho.scrollWidth/2||1};medir();addEventListener("resize",medir);
+/* carrosséis (faixa de palavras e esteiras dos cards): andam sozinhos, mas dá para arrastar com o mouse,
+   deslizar com o dedo e girar com a roda do mouse. Um arrasto não conta como clique no card. */
+const calmoMov=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CARROSSEIS=[];
+function carrossel(caixa,trilho,velAuto,pausaNoMouse){
+  const c={x:0,vel:0,meio:1,arrastando:false,mexeu:0,ultX:0,ultT:0,pausa:0,visivel:true,sobre:false,bloqueia:0};
+  const medir=()=>{c.meio=trilho.scrollWidth/2||1};medir();addEventListener("resize",medir);
   if(document.fonts)document.fonts.ready.then(medir);
-  new IntersectionObserver(es=>{visivel=es[0].isIntersecting}).observe(caixa);
-  const ajusta=()=>{x=((x%meio)+meio)%meio;trilho.style.transform=`translate3d(${-x}px,0,0)`};
-  (function passo(t){
-    const dt=Math.min(64,t-ant);ant=t;
-    if(visivel&&!arrastando){
-      if(Math.abs(vel)>.02){x+=vel*dt;vel*=Math.pow(.94,dt/16)}
-      else if(!calmo&&t>pausa)x+=dt*.045;
-      ajusta();
-    }
-    requestAnimationFrame(passo);
-  })(ant);
-  caixa.addEventListener("pointerdown",e=>{arrastando=true;vel=0;ultX=e.clientX;ultT=e.timeStamp;caixa.classList.add("arrastando");caixa.setPointerCapture&&caixa.setPointerCapture(e.pointerId)});
-  caixa.addEventListener("pointermove",e=>{if(!arrastando)return;const dx=e.clientX-ultX,dt=Math.max(1,e.timeStamp-ultT);x-=dx;vel=-dx/dt;ultX=e.clientX;ultT=e.timeStamp;ajusta()});
-  const solta=()=>{if(!arrastando)return;arrastando=false;caixa.classList.remove("arrastando");pausa=performance.now()+1800};
+  if(window.ResizeObserver)new ResizeObserver(medir).observe(trilho);
+  new IntersectionObserver(es=>{c.visivel=es[0].isIntersecting}).observe(caixa);
+  const ajusta=()=>{c.x=((c.x%c.meio)+c.meio)%c.meio;trilho.style.transform=`translate3d(${-c.x}px,0,0)`};
+  c.passo=dt=>{
+    if(!c.visivel||c.arrastando)return;
+    if(Math.abs(c.vel)>.02){c.x+=c.vel*dt;c.vel*=Math.pow(.94,dt/16)}
+    else if(!calmoMov&&!c.sobre&&performance.now()>c.pausa)c.x+=dt*velAuto(c);
+    ajusta();
+  };
+  caixa.addEventListener("pointerdown",e=>{if(e.button)return;c.arrastando=true;c.mexeu=0;c.vel=0;c.ultX=e.clientX;c.ultT=e.timeStamp;caixa.classList.add("arrastando");try{caixa.setPointerCapture(e.pointerId)}catch(_){}});
+  caixa.addEventListener("pointermove",e=>{if(!c.arrastando)return;const dx=e.clientX-c.ultX,dt=Math.max(1,e.timeStamp-c.ultT);c.x-=dx;c.mexeu+=Math.abs(dx);c.vel=-dx/dt;c.ultX=e.clientX;c.ultT=e.timeStamp;ajusta()});
+  const solta=()=>{if(!c.arrastando)return;c.arrastando=false;caixa.classList.remove("arrastando");c.pausa=performance.now()+1800;if(c.mexeu>6)c.bloqueia=performance.now()+500};
   caixa.addEventListener("pointerup",solta);caixa.addEventListener("pointercancel",solta);caixa.addEventListener("lostpointercapture",solta);
-  caixa.addEventListener("wheel",e=>{const h=Math.abs(e.deltaX)>Math.abs(e.deltaY),d=h?e.deltaX:e.deltaY;if(!d)return;if(h)e.preventDefault();x+=d*(e.deltaMode===1?32:1);vel=0;pausa=performance.now()+1800;ajusta()},{passive:false});
-})();
+  if(pausaNoMouse)caixa.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")c.sobre=true});
+  caixa.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")c.sobre=false});
+  caixa.addEventListener("wheel",e=>{const h=Math.abs(e.deltaX)>Math.abs(e.deltaY),d=h?e.deltaX:e.deltaY;if(!d)return;if(h)e.preventDefault();c.x+=d*(e.deltaMode===1?32:1);c.vel=0;c.pausa=performance.now()+1800;ajusta()},{passive:false});
+  /* o link em volta do carrossel não pode virar arrasto de link nem abrir o projeto depois de um arrasto */
+  const link=caixa.closest("a");
+  if(link)link.addEventListener("dragstart",e=>{if(c.arrastando||caixa.contains(e.target))e.preventDefault()});
+  (link||caixa).addEventListener("click",e=>{if(performance.now()<c.bloqueia){e.preventDefault();e.stopPropagation();c.bloqueia=0}},true);
+  CARROSSEIS.push(c);
+  return c;
+}
+(function(){let ant=performance.now();(function anda(t){const dt=Math.max(0,Math.min(64,t-ant));ant=t;for(const c of CARROSSEIS)c.passo(dt);requestAnimationFrame(anda)})(ant)})();
+carrossel($(".faixa"),$("#faixa"),()=>.045);
 $("#btn-email").innerHTML = ico('mail-line')+"othiagops@gmail.com";
 const textoCopiar = ico('file-copy-line')+tr("Copiar e-mail");
 $("#copiar").innerHTML = textoCopiar;
@@ -1516,6 +1529,9 @@ function observar(raiz){
 window.addEventListener("message",e=>{if(e.origin!=="null")return;const h=e.data&&+e.data.demoH;if(!h)return;for(const f of document.querySelectorAll(".g-demo iframe"))if(f.contentWindow===e.source){f.style.height=Math.max(200,Math.min(6000,Math.ceil(h)))+"px";break}});
 const ioEst=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll("img").forEach(i=>i.loading="eager");ioEst.unobserve(e.target)}}),{rootMargin:"600px 0px"});
 document.querySelectorAll(".esteira").forEach(el=>ioEst.observe(el));
+/* esteiras dos cards: o JavaScript assume o movimento (mesma velocidade da animação em CSS) para aceitar arrasto, toque e roda */
+document.documentElement.classList.add("est-js");
+document.querySelectorAll(".esteira").forEach(el=>{const t=el.querySelector(".est-trilha"),seg=parseFloat(t.style.animationDuration)||70;carrossel(el,t,c=>c.meio/(seg*1000),true)});
 /* vídeos tocam só quando visíveis */
 const vistos=new Set();
 const ioVideo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){vistos.add(v);v.preload="auto";if(!painel.classList.contains("aberto"))v.play().catch(()=>{})}else{vistos.delete(v);v.pause()}}),{threshold:.25});
