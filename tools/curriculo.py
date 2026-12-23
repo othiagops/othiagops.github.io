@@ -1,5 +1,5 @@
 # Gera o currículo em PDF (português e inglês) na pasta cv/, com as fontes do site.
-# Uso, na raiz do repositório:  python3 -m pip install reportlab fonttools brotli  (só na primeira vez)
+# Uso, na raiz do repositório:  python3 -m pip install reportlab fonttools brotli svglib pillow  (só na primeira vez)
 #                                python3 tools/curriculo.py
 # Os textos ficam aqui embaixo, em CV["pt"] e CV["en"]. Seguem as mesmas regras do site:
 # deixar claro o que foi dele e o que foi de quem apoiou.
@@ -12,7 +12,10 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont as RLFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether, Table, TableStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether, Table, TableStyle, Image, Flowable
+from reportlab.graphics import renderPDF
+from svglib.svglib import svg2rlg
+from PIL import Image as PILImage, ImageDraw
 from reportlab.platypus.flowables import HRFlowable
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,128 +36,228 @@ ttf("Inter", "fonts/Inter-Variable.woff2", 400)
 ttf("InterB", "fonts/Inter-Variable.woff2", 600)
 pdfmetrics.registerFontFamily("Inter", normal="Inter", bold="InterB", italic="Inter", boldItalic="InterB")
 
-AZUL = HexColor("#0051ba"); TEXTO = HexColor("#16181d"); CINZA = HexColor("#5b616e"); FIO = HexColor("#d9dce3")
-nome = ParagraphStyle("nome", fontName="Kanit", fontSize=26, leading=28, textColor=TEXTO)
-cargo = ParagraphStyle("cargo", fontName="KanitM", fontSize=12.5, leading=16, textColor=AZUL, spaceBefore=2)
-contato = ParagraphStyle("contato", fontName="Inter", fontSize=8.6, leading=12, textColor=CINZA, spaceBefore=5)
-secao = ParagraphStyle("secao", fontName="KanitM", fontSize=10.5, leading=13, textColor=AZUL, spaceBefore=9, spaceAfter=2)
-texto = ParagraphStyle("texto", fontName="Inter", fontSize=8.8, leading=12.2, textColor=TEXTO)
-item = ParagraphStyle("item", parent=texto, leftIndent=9, bulletIndent=0, spaceBefore=1.2)
-cargo_t = ParagraphStyle("cargo_t", fontName="InterB", fontSize=9.4, leading=12.5, textColor=TEXTO)
-quando = ParagraphStyle("quando", fontName="Inter", fontSize=8.4, leading=12.5, textColor=CINZA, alignment=2)
-rodape = ParagraphStyle("rodape", fontName="Inter", fontSize=8, leading=11, textColor=CINZA, spaceBefore=8)
+# ---------- design system othiagops: preto, branco e azul #0051ba; Kanit nos títulos, Inter no texto ----------
+AZUL = HexColor("#0051ba"); PRETO = HexColor("#000000"); SUAVE = HexColor("#565b63"); FIO = HexColor("#d6d9de"); SUP = HexColor("#f1f2f4")
+nome = ParagraphStyle("nome", fontName="Kanit", fontSize=30, leading=29, textColor=PRETO)
+cargo = ParagraphStyle("cargo", fontName="KanitM", fontSize=12.5, leading=15, textColor=AZUL, spaceBefore=5)
+chip = ParagraphStyle("chip", fontName="Inter", fontSize=7.9, leading=9.5, textColor=PRETO)
+sec_num = ParagraphStyle("sec_num", fontName="KanitM", fontSize=9, leading=12, textColor=AZUL)
+sec_tit = ParagraphStyle("sec_tit", fontName="Kanit", fontSize=13, leading=15, textColor=PRETO)
+texto = ParagraphStyle("texto", fontName="Inter", fontSize=8.5, leading=11.4, textColor=PRETO)
+item = ParagraphStyle("item", parent=texto, leftIndent=10, bulletIndent=0, spaceBefore=1.1, bulletFontName="InterB", bulletColor=AZUL, bulletFontSize=9)
+cargo_t = ParagraphStyle("cargo_t", fontName="InterB", fontSize=9.4, leading=12, textColor=PRETO)
+onde_t = ParagraphStyle("onde_t", fontName="Inter", fontSize=8.4, leading=11, textColor=SUAVE)
+quando = ParagraphStyle("quando", fontName="Inter", fontSize=8.2, leading=12, textColor=SUAVE, alignment=2)
+curso_q = ParagraphStyle("curso_q", parent=texto, textColor=SUAVE, alignment=2)
 
-def link(url, rotulo): return f'<a href="{url}" color="#0051ba">{rotulo}</a>'
+def link(url, rotulo): return f'<a href="{url}" color="#000000">{rotulo}</a>'
+
+class Simbolo(Flowable):
+    """Símbolo azul da othiagops, desenhado a partir do SVG do site."""
+    def __init__(self, largura):
+        super().__init__(); self.d = svg2rlg("img/othiagops-simbolo-azul.svg")
+        self.k = largura / self.d.width; self.width = largura; self.height = self.d.height * self.k
+    def draw(self):
+        self.canv.saveState(); self.canv.scale(self.k, self.k); renderPDF.draw(self.d, self.canv, 0, 0); self.canv.restoreState()
+
+def foto_redonda():
+    im = PILImage.open("img/thiago.jpg").convert("RGB"); w, h = im.size; lado = min(w, h)
+    im = im.crop(((w - lado) // 2, 0, (w - lado) // 2 + lado, lado)).resize((480, 480), PILImage.LANCZOS)
+    m = PILImage.new("L", (480, 480), 0); ImageDraw.Draw(m).ellipse((0, 0, 479, 479), fill=255)
+    fundo = PILImage.new("RGB", (480, 480), (255, 255, 255)); fundo.paste(im, (0, 0), m)
+    caminho = os.path.join(tmp, "foto.jpg"); fundo.save(caminho, quality=88); return caminho
 
 CV = {
  "pt": {
-  "arquivo": "cv/thiago-silva-curriculo.pdf", "titulo": "Currículo · Thiago Silva",
+  "arquivo": "cv/thiago-silva-curriculo.pdf", "titulo": "Currículo · Thiago Silva", "site": "othiagops.github.io", "url": "https://othiagops.github.io",
   "cargo": "Analista de Marketing Jr. · Branding, eventos, IA e design",
   "contato": ["São Paulo, SP", link("mailto:othiagops@gmail.com", "othiagops@gmail.com"),
               link("https://www.linkedin.com/in/othiagops", "linkedin.com/in/othiagops"), link("https://othiagops.github.io", "othiagops.github.io")],
-  "resumo_t": "Resumo",
-  "resumo": "Atuo no marketing como um todo, com foco em branding, eventos, IA e design. Na Nova8, distribuidora de soluções de cibersegurança, "
-            "trabalho com marketing B2B, conteúdo e eventos, em português e inglês, ao lado da nossa agência, de fabricantes e de canais.",
-  "exp_t": "Experiência",
+  "pagina": "Página {n} de {t}",
+  "secoes": ["Resumo", "Experiência", "Formação", "Projetos acadêmicos e de extensão", "Habilidades", "Cursos e certificações", "Idiomas"],
+  "resumo": "Analista de marketing com experiência em marketing B2B, branding, eventos corporativos e campanhas, hoje na Nova8 Cybersecurity, "
+            "distribuidora de soluções de cibersegurança. Idealizei a campanha de 10 anos da empresa e organizo eventos e ativações de marca do "
+            "planejamento à operação, negociando com fornecedores e cuidando de orçamentos e cronogramas. Crio peças em Figma, Canva e Adobe, faço "
+            "e-mail marketing e inbound no RD Station, cuido do site em WordPress e aplico IA nos processos de marketing. Formado em Publicidade e "
+            "Propaganda pela Belas Artes, uso inglês (B2) com parceiros internacionais.",
   "exp": [
    ("Analista de Marketing Jr.", "Nova8 Cybersecurity", "fev 2026 a hoje", [
-     "Cuido da comunicação B2B e do posicionamento da marca, de olho nas metas comerciais.",
-     "Escrevo os artigos do blog, e-books e cases, e trabalho com SEO, inbound marketing no RD Station e análise de métricas.",
-     "Idealizei a <b>Nova8é10</b>, campanha dos 10 anos da empresa, e participei do planejamento ao encerramento.",
-     "<b>Mind The Sec 2026</b>, minha terceira edição: mais de 3 mil pessoas no estande. Cuidei das ativações e da comunicação com o time de Marketing e a agência parceira T2.ag.",
-     "<b>Evento de Canais 2026</b>: organizei o kick-off anual com os times de Marketing e de Canais, dos fornecedores à operação no dia."]),
+     "Idealizei e acompanhei, ao longo de 2026, a <b>Nova8é10</b>, campanha institucional dos 10 anos da empresa: conceito criativo, storytelling, press kit para parceiros, camiseta, página no site e o vídeo institucional, gravado pela Palma Content, produtora contratada.",
+     "Organizei com o time o <b>Evento de Canais 2026</b>, kick-off anual com fabricantes, revendas e parceiros, com patrocínio da Cequence e da Upwind: fornecedores de brindes, restaurante e audiovisual, materiais, cronograma e operação no dia.",
+     "Planejei com o time e a agência parceira T2.ag as ativações de marca, os materiais e a comunicação da Nova8 no <b>Mind The Sec 2026</b>, com mais de 3 mil visitantes no estande em três dias; no pós-evento, qualifiquei os leads com os times de SDR e Vendas.",
+     "Negocio com fornecedores de ponta a ponta, de cotações, preços e prazos a orçamentos, cronogramas e brindes de eventos presenciais e webinars, e faço a interface com agência e produtoras, do briefing à aprovação.",
+     "Mantenho o relacionamento com fabricantes e canais nacionais e internacionais, em português e inglês, e com as áreas internas (Vendas, SDR, Canais e RH), incluindo ações de comunicação interna.",
+     "Crio e adapto materiais institucionais, comerciais e técnicos no Figma, Canva, Photoshop e Illustrator e organizei o design system da Nova8, com cerca de 60 referências de aplicação.",
+     "Produzo e-mail marketing, landing pages e gated content no RD Station (inbound marketing) e mantenho o site em WordPress e Elementor, com blogposts e otimizações de SEO, AEO e GEO.",
+     "Acompanho indicadores das ações de marketing e aplico IA generativa (Claude, ChatGPT e Gemini), agentes e automações nos processos, incluindo vídeos em motion 2D gerados com IA sobre soluções de fabricantes parceiros, como Checkmarx e Upwind."]),
    ("Estagiário de Marketing", "Nova8 Cybersecurity", "jun 2024 a fev 2026", [
-     "Apoiei as campanhas B2B, escrevendo e revisando materiais, montando e-mails e ajudando nas redes sociais.",
-     "Participei das rotinas de branding, organizei demandas internas e fiz a ponte entre as áreas. Mind The Sec 2024 e 2025."]),
+     "Gerenciei as redes sociais da Nova8: calendário editorial, peças, redação, publicação e acompanhamento de desempenho.",
+     "Apoiei a participação da Nova8 no Mind The Sec 2024 e 2025 com materiais, brindes, ativações, redes sociais e atendimento no estande; em 2025, a pesquisa do nosso game virou o material Cibersegurança 2026.",
+     "Criei, adaptei e traduzi materiais institucionais, comerciais e promocionais e apoiei campanhas com fabricantes e canais, e-mail marketing no RD Station e conteúdos no WordPress.",
+     "Apoiei briefings e entregas com fornecedores, parceiros e agência, cronogramas, indicadores e relatórios de marketing, até ser efetivado como Analista de Marketing Jr."]),
    ("Estagiário de Social Media", "Genera", "dez 2023 a mai 2024", [
-     "Cuidei das redes sociais e dos calendários editoriais, produzindo conteúdo e acompanhando os resultados."]),
-   ("Diretor de Arte (voluntário)", "Agência Experimental Cápsula, Belas Artes", "mar a jun 2023", [
-     "Criei conceitos, interpretei briefings e fiz peças para redes sociais, campanhas institucionais e iniciativas da faculdade."]),
-   ("Design e Social Media", "othiagops, como freelancer", "mar 2022 a dez 2023", [
-     "Identidades visuais, peças promocionais e conteúdo digital e impresso, com atendimento direto aos clientes.",
-     "<b>Gina Organizer</b>: identidade visual, social media e rebranding. Ajudei a construir a marca até 75 mil seguidores."]),
+     "Participei da gestão das redes sociais e do calendário editorial de uma empresa de testes genéticos, com conteúdos que traduziam temas científicos para o consumidor final, relatórios de desempenho e apoio a fornecedores."]),
+   ("Designer Gráfico e Social Media", "othiagops, como freelancer", "mar 2022 a dez 2023", [
+     "Criei logotipos, identidades visuais, peças promocionais, materiais digitais e impressos e vídeos para marcas e profissionais autônomos, com atendimento direto ao cliente, do briefing à entrega.",
+     "Na <b>Gina Organizer</b>, criei a identidade visual (2022) e o rebranding (2023) e cuidei do planejamento editorial e do perfil, que ajudei a levar a 75 mil seguidores, com vídeos de 7 mil a 15 mil visualizações em média."]),
   ],
-  "acad_t": "Projetos acadêmicos",
+  "form": [
+   ("Bacharelado em Publicidade e Propaganda", "Centro Universitário Belas Artes de São Paulo", "fev 2023 a dez 2026, concluído", [
+     "Ênfase em branding, criação, planejamento estratégico e comportamento do consumidor; TCC aprovado com nota 10.",
+     "<b>Agência Experimental Cápsula</b> (mar a jun 2023): diretor de arte voluntário, com conceitos e peças para redes sociais e campanhas institucionais da faculdade; pela agência, participei do CENP HUB."]),
+  ],
   "acad": [
-     "<b>Eurecar</b> (TCC, 2026): direção de criação de uma plataforma que recomenda carros a partir da rotina da pessoa. Aprovado com nota 10.",
-     "<b>Cypher Wrld</b> (2024): liderei um evento de cultura hip-hop criado como projeto de extensão, com cerca de 293 pessoas.",
-     "<b>Dengo Chocolates</b> (2024): estande conceitual e experiência de marca, em grupo.",
-     "Finalista do LAB BIC + BA, desafio de inovação da BIC, e 11º lugar na Arena Universitária."],
-  "info": [
-     ("Formação", "Publicidade e Propaganda, Centro Universitário Belas Artes de São Paulo, 2023 a 2026"),
-     ("Idiomas", "Português nativo e inglês B2 (Cultura Inglesa, Extension 2), que uso no trabalho com fabricantes e parceiros de fora"),
-     ("Ferramentas", "Figma, Canva, Illustrator, Photoshop, WordPress, Elementor e RD Station"),
-     ("IA", "LLMs, agentes e automações com Claude, GPT e Gemini"),
-     ("Cursos", "Marketing com IA e Automação e Cresça On-line (Senac), Marketing Cultural (Belas Artes), SEO com Base em Conteúdo, Curso Intensivo de SEO e GA4 para SEO (Semrush Academy), "
-                "Branding Essencial (Ana Couto), Mestre das Marcas (Pedro Panetto), Designer de Qualidade (DDQ Ensinos) e Oficina 5.0 de ferramentas Adobe (Escola SAGA)")],
-  "rodape": "Todos os projetos, com fotos e vídeos: " + link("https://othiagops.github.io", "othiagops.github.io"),
+     "<b>Eurecar</b>, TCC aprovado com nota 10 (2026): plataforma que recomenda carros usados e seminovos a partir da rotina, do orçamento e das prioridades de cada pessoa. Na equipe de quatro, fiquei com a direção de criação, a identidade visual, a direção de arte da campanha e o protótipo no Figma.",
+     "<b>Cypher Wrld</b>, projeto extensionista (jun 2024): liderei a criação e a produção de um evento de cultura hip-hop, com batalhas de rima, dança, brechó e parcerias com Red Bull e Bem Bolado: cerca de 293 pessoas e arrecadação para a ONG Caminhando.",
+     "<b>Dengo Chocolates</b>, projeto acadêmico (ago a nov 2024): estande conceitual de brand experience e merchandising no ponto de venda (PDV), do conceito ao storytelling e à jornada do visitante.",
+     "<b>LAB BIC + BA</b>, finalista: no desafio de inovação da BIC, criamos em um dia uma campanha para lâminas de barbear e ficamos entre os sete grupos finalistas.",
+     "<b>Arena Universitária</b>, 11º lugar nacional: competição com mais de 50 equipes de todo o Brasil, com rodadas de repertório, criação de produto e campanha de lançamento."],
+  "hab": [
+     ("Marketing e marca", "marketing B2B, branding, campanhas institucionais e comerciais, partner marketing e marketing de canais, inbound marketing, geração e qualificação de leads, planejamento, briefing, storytelling e copywriting."),
+     ("Eventos e experiência de marca", "eventos corporativos, feiras e congressos, ativações de marca, webinars, gestão e negociação com fornecedores, cotações e orçamentos, cronogramas, brindes e press kits."),
+     ("Design e conteúdo", "identidade visual, direção de arte, design gráfico, design system, motion 2D com IA, edição de vídeo, social media, blogposts, SEO, AEO e GEO."),
+     ("Gestão e dados", "gestão de projetos, análise de indicadores (KPIs), relatórios e relacionamento com stakeholders."),
+     ("Ferramentas", "Excel e Pacote Office, Figma, Canva, Adobe Illustrator e Photoshop, RD Station, WordPress e Elementor."),
+     ("IA aplicada", "IA generativa com Claude, ChatGPT e Gemini, agentes e automações em processos de marketing."),
+     ("Comportamentais", "comunicação, organização, criatividade, visão analítica e trabalho em equipe.")],
+  "cursos": [
+     ("Marketing com IA e Automação", "Senac Brasil", "abr 2026"),
+     ("Cresça On-line: Estratégias de Marketing para Redes Sociais", "Senac Brasil", "abr 2026"),
+     ("Marketing Cultural", "Centro Universitário Belas Artes de São Paulo", "abr 2026"),
+     ("GA4 para SEO: como os dados ajudam as empresas a crescer", "Semrush Academy, com Jeff Sauer", "jan 2025"),
+     ("SEO com Base em Conteúdo", "Semrush Academy, com Brian Dean", "jan 2025"),
+     ("Curso Intensivo de SEO da Semrush", "Semrush Academy, com Brian Dean", ""),
+     ("Oficina 5.0: Ferramentas da Adobe", "Escola SAGA", "abr 2024"),
+     ("Branding Essencial", "LAJE, com Ana Couto", "mai 2023"),
+     ("Designer de Qualidade", "DDQ Ensinos, com João Vitor Figueiredo", ""),
+     ("Mestre das Marcas", "Pedro Panetto", "jun 2021")],
+  "idiomas": [
+     ("Português", "nativo."),
+     ("Inglês", "intermediário avançado (B2), Cultura Inglesa, nível Extension 2. Uso no dia a dia em reuniões com fabricantes e parceiros internacionais e na tradução e adaptação de materiais.")],
  },
  "en": {
-  "arquivo": "cv/thiago-silva-resume.pdf", "titulo": "Resume · Thiago Silva",
+  "arquivo": "cv/thiago-silva-resume.pdf", "titulo": "Resume · Thiago Silva", "site": "othiagops.github.io/en", "url": "https://othiagops.github.io/en/",
   "cargo": "Junior Marketing Analyst · Branding, events, AI and design",
   "contato": ["São Paulo, Brazil", link("mailto:othiagops@gmail.com", "othiagops@gmail.com"),
               link("https://www.linkedin.com/in/othiagops", "linkedin.com/in/othiagops"), link("https://othiagops.github.io/en/", "othiagops.github.io/en")],
-  "resumo_t": "Summary",
-  "resumo": "I work across marketing, with a focus on branding, events, AI and design. At Nova8, a cybersecurity solutions distributor, "
-            "I work on B2B marketing, content and events, in Portuguese and English, alongside our agency, vendors and channel partners.",
-  "exp_t": "Experience",
+  "pagina": "Page {n} of {t}",
+  "secoes": ["Summary", "Experience", "Education", "Academic and extension projects", "Skills", "Courses and certifications", "Languages"],
+  "resumo": "Marketing analyst with experience in B2B marketing, branding, corporate events and campaigns, currently at Nova8 Cybersecurity, "
+            "a cybersecurity solutions distributor. I came up with the company's 10th anniversary campaign and run events and brand activations "
+            "from planning to operations, negotiating with vendors and managing budgets and timelines. I design in Figma, Canva and Adobe, do "
+            "email and inbound marketing in RD Station, look after the WordPress site and apply AI to marketing processes. I hold a degree in "
+            "Advertising from Belas Artes and use English (B2) with international partners.",
   "exp": [
    ("Junior Marketing Analyst", "Nova8 Cybersecurity", "Feb 2026 to now", [
-     "I handle B2B communication and brand positioning, always with the sales goals in mind.",
-     "I write the blog articles, e-books and case studies, and work on SEO, inbound marketing in RD Station and metrics analysis.",
-     "I came up with <b>Nova8é10</b>, the company's 10th anniversary campaign, and took part from planning to wrap-up.",
-     "<b>Mind The Sec 2026</b>, my third edition: more than 3,000 people at our booth. I handled the activations and communication with the Marketing team and our partner agency, T2.ag.",
-     "<b>Channel Partner Event 2026</b>: I organized the annual kick-off with the Marketing and Channel teams, from vendors to on-the-day operations."]),
+     "Throughout 2026, I came up with and followed <b>Nova8é10</b>, the company's 10th anniversary campaign: creative concept, storytelling, a press kit for partners, a T-shirt, a page on the website and the corporate video, shot by Palma Content, the production company we hired.",
+     "With the team, I organized the <b>Channel Partner Event 2026</b>, our annual kick-off with vendors, resellers and partners, sponsored by Cequence and Upwind: suppliers for gifts, restaurant and AV, materials, timeline and on-the-day operations.",
+     "With the team and our partner agency, T2.ag, I planned Nova8's brand activations, materials and communication at <b>Mind The Sec 2026</b>, with more than 3,000 visitors at the booth over three days; after the event, I qualified the leads with the SDR and Sales teams.",
+     "I handle vendors end to end, from quotes, prices and deadlines to budgets, timelines and giveaways for in-person events and webinars, and I am the link with the agency and production companies, from brief to approval.",
+     "I manage relationships with local and international vendors and channel partners, in Portuguese and English, and with internal teams (Sales, SDR, Channels and HR), including internal communication.",
+     "I create and adapt corporate, sales and technical materials in Figma, Canva, Photoshop and Illustrator, and I organized Nova8's design system, with about 60 application references.",
+     "I produce emails, landing pages and gated content in RD Station (inbound marketing) and maintain the WordPress and Elementor website, with blog posts and SEO, AEO and GEO optimization.",
+     "I track marketing KPIs and apply generative AI (Claude, ChatGPT and Gemini), agents and automations to our processes, including AI-generated 2D motion videos about partner vendors' solutions, such as Checkmarx and Upwind."]),
    ("Marketing Intern", "Nova8 Cybersecurity", "Jun 2024 to Feb 2026", [
-     "I supported B2B campaigns, writing and reviewing materials, building emails and helping on social media.",
-     "I took part in branding routines, organized internal requests and connected the teams. Mind The Sec 2024 and 2025."]),
+     "I ran Nova8's social media: editorial calendar, design, copy, publishing and performance tracking.",
+     "I supported Nova8 at Mind The Sec 2024 and 2025 with materials, giveaways, activations, social media and booth staffing; in 2025, the survey from our game became the Cibersegurança 2026 report.",
+     "I created, adapted and translated corporate, sales and promotional materials and supported campaigns with vendors and channel partners, email marketing in RD Station and WordPress content.",
+     "I supported briefs and deliveries with suppliers, partners and the agency, plus timelines, KPIs and marketing reports, until I was hired as Junior Marketing Analyst."]),
    ("Social Media Intern", "Genera", "Dec 2023 to May 2024", [
-     "I ran social media and editorial calendars, producing content and tracking results."]),
-   ("Art Director (volunteer)", "Agência Experimental Cápsula, Belas Artes", "Mar to Jun 2023", [
-     "I created concepts, worked from briefs and made pieces for social media, institutional campaigns and college initiatives."]),
-   ("Design and Social Media", "othiagops, freelance", "Mar 2022 to Dec 2023", [
-     "Visual identities, promotional pieces and digital and print content, working directly with clients.",
-     "<b>Gina Organizer</b>: visual identity, social media and rebrand. I helped grow the brand to 75k followers."]),
+     "I helped run the social media and editorial calendar of a genetic testing company, with content that made scientific topics clear for consumers, performance reports and support with suppliers."]),
+   ("Graphic Designer and Social Media", "othiagops, freelance", "Mar 2022 to Dec 2023", [
+     "I created logos, visual identities, promotional pieces, digital and print materials and videos for brands and self-employed professionals, working directly with clients from brief to delivery.",
+     "For <b>Gina Organizer</b>, I created the visual identity (2022) and the rebrand (2023) and handled editorial planning and the profile, which I helped grow to 75k followers, with videos averaging 7k to 15k views."]),
   ],
-  "acad_t": "Academic projects",
+  "form": [
+   ("Bachelor's degree in Advertising", "Centro Universitário Belas Artes de São Paulo", "Feb 2023 to Dec 2026, completed", [
+     "Focus on branding, creative, strategic planning and consumer behavior; final project graded 10/10.",
+     "<b>Agência Experimental Cápsula</b> (Mar to Jun 2023): volunteer art director, creating concepts and pieces for the college's social media and institutional campaigns; through the agency, I attended CENP HUB."]),
+  ],
   "acad": [
-     "<b>Eurecar</b> (final project, 2026): creative direction for a platform that recommends cars based on a person's routine. Graded 10/10.",
-     "<b>Cypher Wrld</b> (2024): I led a hip-hop culture event created as a university extension project, with about 293 people.",
-     "<b>Dengo Chocolates</b> (2024): a concept booth and brand experience, as a team.",
-     "Finalist at LAB BIC + BA, BIC's innovation challenge, and 11th place at Arena Universitária."],
-  "info": [
-     ("Education", "Bachelor's degree in Advertising, Centro Universitário Belas Artes de São Paulo, 2023 to 2026"),
-     ("Languages", "Portuguese (native) and English B2 (Cultura Inglesa, Extension 2), which I use at work with international vendors and partners"),
-     ("Tools", "Figma, Canva, Illustrator, Photoshop, WordPress, Elementor and RD Station"),
-     ("AI", "LLMs, agents and automations with Claude, GPT and Gemini"),
-     ("Courses", "AI Marketing and Automation and Cresça On-line (Senac), Cultural Marketing (Belas Artes), Content-Based SEO, SEO Crash Course and GA4 for SEO (Semrush Academy), "
-                 "Branding Essencial (Ana Couto), Mestre das Marcas (Pedro Panetto), Designer de Qualidade (DDQ Ensinos) and Oficina 5.0, an Adobe tools workshop (Escola SAGA)")],
-  "rodape": "Every project, with photos and videos: " + link("https://othiagops.github.io/en/", "othiagops.github.io/en"),
+     "<b>Eurecar</b>, final project graded 10/10 (2026): a platform that recommends used and pre-owned cars based on each person's routine, budget and priorities. In a team of four, I led creative direction, the visual identity, the campaign's art direction and the Figma prototype.",
+     "<b>Cypher Wrld</b>, extension project (Jun 2024): I led the creation and production of a hip-hop culture event, with rap battles, dance, a thrift market and partnerships with Red Bull and Bem Bolado: about 293 people and fundraising for the NGO Caminhando.",
+     "<b>Dengo Chocolates</b>, academic project (Aug to Nov 2024): a brand experience concept booth and point-of-sale merchandising, from concept to storytelling and the visitor journey.",
+     "<b>LAB BIC + BA</b>, finalist: in BIC's innovation challenge, we created a campaign for razor blades in one day and were among the seven finalist teams.",
+     "<b>Arena Universitária</b>, 11th place nationwide: a competition with more than 50 teams from across Brazil, with rounds on cultural knowledge, product creation and a launch campaign."],
+  "hab": [
+     ("Marketing and brand", "B2B marketing, branding, corporate and sales campaigns, partner and channel marketing, inbound marketing, lead generation and qualification, planning, briefs, storytelling and copywriting."),
+     ("Events and brand experience", "corporate events, trade shows and conferences, brand activations, webinars, vendor management and negotiation, quotes and budgets, timelines, giveaways and press kits."),
+     ("Design and content", "visual identity, art direction, graphic design, design systems, AI-generated 2D motion, video editing, social media, blog posts, SEO, AEO and GEO."),
+     ("Management and data", "project management, KPI analysis, reporting and stakeholder relations."),
+     ("Tools", "Excel and Microsoft Office, Figma, Canva, Adobe Illustrator and Photoshop, RD Station, WordPress and Elementor."),
+     ("Applied AI", "generative AI with Claude, ChatGPT and Gemini, agents and automations in marketing processes."),
+     ("Soft skills", "communication, organization, creativity, analytical thinking and teamwork.")],
+  "cursos": [
+     ("AI Marketing and Automation", "Senac Brasil", "Apr 2026"),
+     ("Cresça On-line: Social Media Marketing Strategies", "Senac Brasil", "Apr 2026"),
+     ("Cultural Marketing", "Centro Universitário Belas Artes de São Paulo", "Apr 2026"),
+     ("GA4 for SEO: How Data Helps Businesses Grow", "Semrush Academy, with Jeff Sauer", "Jan 2025"),
+     ("Content-Based SEO", "Semrush Academy, with Brian Dean", "Jan 2025"),
+     ("Semrush SEO Crash Course", "Semrush Academy, with Brian Dean", ""),
+     ("Oficina 5.0: Adobe Tools Workshop", "Escola SAGA", "Apr 2024"),
+     ("Branding Essencial", "LAJE, with Ana Couto", "May 2023"),
+     ("Designer de Qualidade", "DDQ Ensinos, with João Vitor Figueiredo", ""),
+     ("Mestre das Marcas", "Pedro Panetto", "Jun 2021")],
+  "idiomas": [
+     ("Portuguese", "native."),
+     ("English", "upper intermediate (B2), Cultura Inglesa, Extension 2 level. I use it daily in meetings with international vendors and partners and to translate and adapt materials.")],
  },
 }
 
-def titulo_secao(t):
-    return [Paragraph(t.upper(), secao), HRFlowable(width="100%", thickness=0.6, color=FIO, spaceBefore=0, spaceAfter=4)]
+def titulo_secao(n, t):
+    tb = Table([[Paragraph(f"{n:02d} /", sec_num), Paragraph(t, sec_tit)]], colWidths=[9*mm, None])
+    tb.setStyle(TableStyle([("LEFTPADDING",(0,0),(-1,-1),0),("RIGHTPADDING",(0,0),(-1,-1),0),("TOPPADDING",(0,0),(-1,-1),0),("BOTTOMPADDING",(0,0),(-1,-1),0),("VALIGN",(0,0),(-1,-1),"BOTTOM")]))
+    return [Spacer(1, 9), tb, HRFlowable(width="100%", thickness=0.6, color=FIO, spaceBefore=4, spaceAfter=3)]
+
+def sem_pad(t, top=0, bottom=0):
+    t.setStyle(TableStyle([("LEFTPADDING",(0,0),(-1,-1),0),("RIGHTPADDING",(0,0),(-1,-1),0),("TOPPADDING",(0,0),(-1,-1),top),("BOTTOMPADDING",(0,0),(-1,-1),bottom),("VALIGN",(0,0),(-1,-1),"TOP")]))
+    return t
+
+def bloco(titulo, onde, qdo, itens, larg):
+    topo = sem_pad(Table([[Paragraph(titulo, cargo_t), Paragraph(qdo, quando)], [Paragraph(onde, onde_t), ""]], colWidths=[larg*0.7, larg*0.3]), 0, 0)
+    return KeepTogether([Spacer(1, 4.5), topo] + [Paragraph(i, item, bulletText="•") for i in itens])
 
 def gera(c):
-    doc = SimpleDocTemplate(c["arquivo"], pagesize=A4, leftMargin=17*mm, rightMargin=17*mm, topMargin=14*mm, bottomMargin=11*mm,
-                            title=c["titulo"], author="Thiago Silva (othiagops)", subject=c["cargo"], creator="othiagops.github.io")
-    larg = A4[0] - 34*mm
-    h = [Paragraph("Thiago Silva", nome), Paragraph(c["cargo"], cargo), Paragraph("  ·  ".join(c["contato"]), contato)]
-    h += titulo_secao(c["resumo_t"]) + [Paragraph(c["resumo"], texto)]
-    h += titulo_secao(c["exp_t"])
-    for (cg, onde, qdo, itens) in c["exp"]:
-        topo = Table([[Paragraph(f"{cg} <font name='Inter' color='#5b616e'>· {onde}</font>", cargo_t), Paragraph(qdo, quando)]],
-                     colWidths=[larg*0.74, larg*0.26])
-        topo.setStyle(TableStyle([("LEFTPADDING",(0,0),(-1,-1),0),("RIGHTPADDING",(0,0),(-1,-1),0),("TOPPADDING",(0,0),(-1,-1),5),("BOTTOMPADDING",(0,0),(-1,-1),1),("VALIGN",(0,0),(-1,-1),"TOP")]))
-        h.append(KeepTogether([topo] + [Paragraph(i, item, bulletText="•") for i in itens]))
-    h += titulo_secao(c["acad_t"]) + [Paragraph(i, item, bulletText="•") for i in c["acad"]]
-    linhas = [[Paragraph(f"<b>{k}</b>", texto), Paragraph(v, texto)] for k, v in c["info"]]
-    t = Table(linhas, colWidths=[larg*0.17, larg*0.83])
-    t.setStyle(TableStyle([("LEFTPADDING",(0,0),(-1,-1),0),("RIGHTPADDING",(0,0),(-1,-1),0),("TOPPADDING",(0,0),(-1,-1),2.4),("BOTTOMPADDING",(0,0),(-1,-1),2.4),("VALIGN",(0,0),(-1,-1),"TOP")]))
-    h += [Spacer(1, 9), HRFlowable(width="100%", thickness=0.6, color=FIO, spaceAfter=3), t, Paragraph(c["rodape"], rodape)]
-    doc.build(h)
-    print("gerado:", c["arquivo"])
+    larg = A4[0] - 32*mm
+    def pagina(canv, doc):
+        canv.saveState()
+        canv.setFillColor(AZUL); canv.rect(0, A4[1] - 3*mm, A4[0], 3*mm, stroke=0, fill=1)
+        canv.setFont("Inter", 7.4); canv.setFillColor(SUAVE)
+        canv.drawString(16*mm, 9*mm, "Thiago Silva · ")
+        x = 16*mm + pdfmetrics.stringWidth("Thiago Silva · ", "Inter", 7.4)
+        canv.setFillColor(AZUL); canv.drawString(x, 9*mm, c["site"])
+        canv.linkURL(c["url"], (x, 8*mm, x + pdfmetrics.stringWidth(c["site"], "Inter", 7.4), 11*mm), relative=0)
+        canv.setFillColor(SUAVE); canv.drawRightString(A4[0] - 16*mm, 9*mm, c["pagina"].format(n=doc.page, t=doc._total))
+        canv.restoreState()
+    def monta(total):
+        doc = SimpleDocTemplate(c["arquivo"], pagesize=A4, leftMargin=16*mm, rightMargin=16*mm, topMargin=12*mm, bottomMargin=15*mm,
+                                title=c["titulo"], author="Thiago Silva (othiagops)", subject=c["cargo"], creator="othiagops.github.io")
+        doc._total = total
+        chips = []
+        for t in c["contato"]:
+            ch = Table([[Paragraph(t, chip)]]); ch.setStyle(TableStyle([("BOX",(0,0),(-1,-1),0.7,FIO),("ROUNDEDCORNERS",[6,6,6,6]),
+                ("LEFTPADDING",(0,0),(-1,-1),6),("RIGHTPADDING",(0,0),(-1,-1),6),("TOPPADDING",(0,0),(-1,-1),2.6),("BOTTOMPADDING",(0,0),(-1,-1),3.4)]))
+            chips.append(ch)
+        linha_chips = Table([chips], hAlign="LEFT"); linha_chips.setStyle(TableStyle([("LEFTPADDING",(0,0),(-1,-1),0),("RIGHTPADDING",(0,0),(-1,-1),4),("TOPPADDING",(0,0),(-1,-1),0),("BOTTOMPADDING",(0,0),(-1,-1),0)]))
+        foto = Image(foto_redonda(), width=27*mm, height=27*mm)
+        miolo = [Paragraph("Thiago Silva", nome), Paragraph(c["cargo"], cargo), Spacer(1, 8), linha_chips]
+        cab = sem_pad(Table([[foto, miolo, Simbolo(15*mm)]], colWidths=[32*mm, larg - 32*mm - 15*mm, 15*mm]))
+        cab.setStyle(TableStyle([("VALIGN",(0,0),(1,0),"MIDDLE")]))
+        h = [Spacer(1, 4), cab]
+        s = c["secoes"]
+        h += titulo_secao(1, s[0]) + [Paragraph(c["resumo"], texto)]
+        h += titulo_secao(2, s[1]) + [bloco(*e, larg) for e in c["exp"]]
+        h += titulo_secao(3, s[2]) + [bloco(*e, larg) for e in c["form"]]
+        h += titulo_secao(4, s[3]) + [Paragraph(i, item, bulletText="•") for i in c["acad"]]
+        h += titulo_secao(5, s[4]) + [Paragraph(f"<b>{k}:</b> {v}", item, bulletText="•") for k, v in c["hab"]]
+        cur = sem_pad(Table([[Paragraph(f"<b>{n}</b> <font color='#565b63'>· {o}</font>", texto), Paragraph(q, curso_q)] for n, o, q in c["cursos"]],
+                            colWidths=[larg*0.84, larg*0.16]), 1.6, 1.6)
+        h += titulo_secao(6, s[5]) + [cur]
+        h += titulo_secao(7, s[6]) + [Paragraph(f"<b>{k}:</b> {v}", item, bulletText="•") for k, v in c["idiomas"]]
+        doc.build(h, onFirstPage=pagina, onLaterPages=pagina)
+        return doc.page
+    total = monta(1); total = monta(total)
+    print("gerado:", c["arquivo"], total, "página(s)")
 
 os.makedirs("cv", exist_ok=True)
 for lang in ("pt", "en"): gera(CV[lang])
