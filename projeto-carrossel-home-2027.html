@@ -2,7 +2,14 @@
 <html lang="pt-BR" class="sem-entrada" data-projeto="carrossel-home-2027">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CAlAjzO1Vs2EtQ1p7q/EeZSK7MZN8+C0tKMael91sUE=' 'sha256-1piZRi8frN4BpNOQ4L3pKChwPh6EJlNbfmh8uLStdMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jYHg7tXSuuVUqjy+JeRT8vyG97+Spkw5IFHdQEBbmrw=' 'sha256-CAlAjzO1Vs2EtQ1p7q/EeZSK7MZN8+C0tKMael91sUE=' 'sha256-1piZRi8frN4BpNOQ4L3pKChwPh6EJlNbfmh8uLStdMU=' https://www.googletagmanager.com https://tagmanager.google.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<!-- Google tag (Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWTKB3FF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000" id="cor-tema">
@@ -308,6 +315,7 @@ section{position:relative}
 .redes a:hover .seta{transform:rotate(45deg)}
 .rede-esq{display:flex;align-items:center;gap:14px}
 .rodape{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:40px;font-size:13px;color:var(--suave)}
+.aviso-dados{flex-basis:100%;margin:0;font-size:12px;line-height:1.5;opacity:.8}
 @media (max-width:760px){.redes{grid-template-columns:1fr}.redes a,.redes a+a{padding-left:0;border-left:0}}
 @media (max-width:520px){.redes{grid-template-columns:1fr}.redes a,.redes a+a{padding-left:0;border-left:0}.contato .btn-email,.copiar,.cv-pdf{width:100%;justify-content:center;height:58px;padding:0 16px;font-size:16px}}
 
@@ -883,6 +891,7 @@ section{position:relative}
     <footer class="rodape">
       <span>© 2026 Thiago Silva · othiagops</span>
       <a href="#inicio">Voltar ao topo</a>
+      <p class="aviso-dados">Este site usa ferramentas de análise de visitas, como o Google Analytics, que podem guardar cookies no seu navegador.</p>
     </footer>
   </div>
 </section>

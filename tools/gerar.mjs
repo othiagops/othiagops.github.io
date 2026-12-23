@@ -278,7 +278,11 @@ function injeta(html, id, conteudo) {
 function atualizaCSP(html) {
   const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
     .map(m => `'sha256-${crypto.createHash("sha256").update(m[1], "utf8").digest("base64")}'`);
-  return html.replace(/script-src [^;]*;/, () => `script-src ${hashes.join(" ")};`);
+  // mantém as origens externas (ex.: a tag do Google) e troca só os hashes
+  return html.replace(/script-src ([^;]*);/, (m, atual) => {
+    const origens = atual.split(/\s+/).filter(t => t && !t.startsWith("'sha256-"));
+    return `script-src ${[...hashes, ...origens].join(" ")};`;
+  });
 }
 const anoISO = p => (/^\d{4}$/.test(p.ano || "") ? p.ano : undefined);
 const ordem = pt.dados.navega;
