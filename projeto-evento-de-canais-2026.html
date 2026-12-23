@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="sem-entrada" data-projeto="evento-de-canais-2026">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjTJRbFkiFd7BK/D6LoQKL2RxiPzqV7r6HXIHnoW8n4=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-zDHp6qlgEv1D3Srw2Hgcr3XkGsdHNZkNjZwFCKHKpEI=' 'sha256-vTKN2ul15naCxYVu2r59DAeoVnl8c3YUrFoKDJxNhNQ=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjTJRbFkiFd7BK/D6LoQKL2RxiPzqV7r6HXIHnoW8n4=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-zDHp6qlgEv1D3Srw2Hgcr3XkGsdHNZkNjZwFCKHKpEI=' 'sha256-xsvC2IniCKfF3zTN6ZgX6J3/esUCSNcF1pjmic7VL8U=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <!-- Google tag (Analytics) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-095CH4632M"></script>
 <script>
@@ -1514,7 +1514,7 @@ function observar(raiz){
   (raiz||document).querySelectorAll(".rv:not(.visto),.mascara:not(.visto)").forEach(el=>io.observe(el));
 }
 /* esteira: carrega os pôsters quando chega perto da tela */
-window.addEventListener("message",e=>{const h=e.data&&+e.data.demoH;if(!h)return;for(const f of document.querySelectorAll(".g-demo iframe"))if(f.contentWindow===e.source){f.style.height=Math.max(200,Math.min(6000,Math.ceil(h)))+"px";break}});
+window.addEventListener("message",e=>{if(e.origin!=="null")return;const h=e.data&&+e.data.demoH;if(!h)return;for(const f of document.querySelectorAll(".g-demo iframe"))if(f.contentWindow===e.source){f.style.height=Math.max(200,Math.min(6000,Math.ceil(h)))+"px";break}});
 const ioEst=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll("img").forEach(i=>i.loading="eager");ioEst.unobserve(e.target)}}),{rootMargin:"600px 0px"});
 document.querySelectorAll(".esteira").forEach(el=>ioEst.observe(el));
 /* vídeos tocam só quando visíveis */

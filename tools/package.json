@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "description": "Gera as páginas de projeto, o sitemap, o llms.txt e o conteúdo pré-montado do portfólio.",
-  "dependencies": { "jsdom": "^24.0.0" }
+  "dependencies": { "jsdom": "^27.0.1" }
 }

@@ -64,7 +64,7 @@ function rodar(html, url) {
   for (const id of ["atalhos", "obras", "grade", "lista-arquivo", "btn-email", "redes"]) pre[id] = d.getElementById(id).innerHTML;
   const paineis = {}, imagens = {};
   for (const p of dados.projetos) {
-    w.eval(`abrir(${JSON.stringify(p.slug)})`);
+    w.abrir(p.slug);
     const painel = d.getElementById("projeto");
     paineis[p.slug] = painel.innerHTML;
     imagens[p.slug] = [...new Set([...painel.querySelectorAll("img")].map(i => (i.getAttribute("src") || "").replace(/^(\.\.\/)+/, "")).filter(s => s.startsWith("img/p/")))];
