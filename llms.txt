@@ -31,12 +31,12 @@
 
 ## Mais projetos
 
-- [Motion Checkmarx One](https://othiagops.github.io/projeto-motion-checkmarx-one): Um motion 2D de 98 segundos que explica o Checkmarx One acompanhando o mesmo achado de segurança, do código à correção. (Motion design 2D · Do código à correção, Dezembro de 2026)
-- [Motion Upwind](https://othiagops.github.io/projeto-motion-upwind): Um motion 2D de 80 segundos para apresentar a Upwind, fabricante do portfólio da Nova8. (Motion design 2D · Superinteligência em cibersegurança, Dezembro de 2026)
+- [Motion Checkmarx One](https://othiagops.github.io/projeto-motion-checkmarx-one): Um motion 2D de 98 segundos, gerado com IA no Claude, que explica o Checkmarx One acompanhando o mesmo achado de segurança, do código à correção. (Motion 2D gerado com IA · Do código à correção, Dezembro de 2026)
+- [Motion Upwind](https://othiagops.github.io/projeto-motion-upwind): Um motion 2D de 80 segundos, gerado com IA no Claude, para apresentar a Upwind, fabricante do portfólio da Nova8. (Motion 2D gerado com IA · Superinteligência em cibersegurança, Dezembro de 2026)
 - [Design system da Nova8](https://othiagops.github.io/projeto-design-system-nova8): Uma base única com as regras da marca e do site da Nova8, que serve de ponto de partida para cada material novo. (Marca · Design system, Novembro e dezembro de 2026)
 - [Carrossel da home 2027](https://othiagops.github.io/projeto-carrossel-home-2027): Um carrossel novo para a home do nova8.com.br em 2027, pensado para não cortar nada do computador ao celular. (Site · Slider Revolution, Dezembro de 2026)
 - [Carrossel: o que faz a Nova8](https://othiagops.github.io/projeto-carrossel-o-que-faz-a-nova8): Seis cards que explicam o que faz um Distribuidor de Valor Agregado e onde a Nova8 entra. (Redes sociais · Carrossel, Dezembro de 2026)
-- [Boas Festas 2026: Árvore de código](https://othiagops.github.io/projeto-boas-festas-2026): Uma árvore de Natal escrita em código, que virou post, motion e capa de Reels para o fim de ano da Nova8. (Campanha de fim de ano · Motion, Dezembro de 2026)
+- [Boas Festas 2026: Árvore de código](https://othiagops.github.io/projeto-boas-festas-2026): Uma árvore de Natal escrita em código, que virou post, motion e capa de Reels para o fim de ano da Nova8. (Campanha de fim de ano · Motion com IA, Dezembro de 2026)
 - [Menu mobile do site](https://othiagops.github.io/projeto-menu-mobile-nova8): Uma proposta de redesign do menu do nova8.com.br no celular, com submenus para cada solução do portfólio. (Site · UI mobile, Dezembro de 2026)
 - [Infográficos: remediação em AppSec](https://othiagops.github.io/projeto-infograficos-appsec): Seis infográficos para um artigo do blog da Nova8 sobre remediação inteligente de vulnerabilidades em segurança de aplicações. (Conteúdo · Infográficos, Dezembro de 2026)
 - [Mind The Sec 2025](https://othiagops.github.io/projeto-mind-the-sec-2025): Minha segunda edição do Mind The Sec, ainda como estagiário: game, concurso cultural e uma pesquisa que virou o material Cibersegurança 2026. (Evento · Experiência de marca, Setembro de 2025)

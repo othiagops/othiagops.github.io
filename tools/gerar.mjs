@@ -77,7 +77,7 @@ const thiago = {
   hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: "Graduação em Publicidade e Propaganda", recognizedBy: { "@type": "CollegeOrUniversity", name: "Centro Universitário Belas Artes de São Paulo" } },
   address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
   email: "mailto:othiagops@gmail.com",
-  knowsAbout: [...dados.areas, "SEO", "Motion design"],
+  knowsAbout: [...dados.areas, "SEO", "Motion design com IA"],
   knowsLanguage: ["pt-BR", "en"],
   sameAs: dados.redes.filter(r => r.url.startsWith("http")).map(r => r.url)
 };
