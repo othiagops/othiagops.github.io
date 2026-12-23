@@ -250,13 +250,29 @@ section{position:relative}
 .faco-tit+.faco{margin-top:16px}
 .traj-wrap{max-width:820px}
 .traj{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--fio)}
-.traj li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--fio);font-size:15px}
+.traj>li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--fio);font-size:15px}
+.traj>li.ti{display:block;padding:0}
+.traj-fases summary{display:grid;grid-template-columns:150px 1fr 24px;gap:16px;padding:16px 0;cursor:pointer;list-style:none;align-items:start}
+.traj-fases summary::-webkit-details-marker{display:none}
+.traj-fases summary:hover b,.traj-fases details[open] b{color:var(--azul-claro)}
+.traj-fases summary:focus-visible{outline:2px solid var(--azul-claro);outline-offset:4px}
+.traj-seta{width:20px;height:20px;fill:currentColor;color:var(--suave);margin-top:2px;transition:transform .3s var(--ease2)}
+.traj-fases details[open] .traj-seta{transform:rotate(180deg)}
+.traj-det{padding:0 40px 22px 166px;color:var(--suave);font-size:15px;line-height:1.6}
+.traj-det p{margin:0 0 10px}
+.traj-hab{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.traj-hab li{padding:4px 10px;border:1px solid var(--fio);border-radius:999px;font-size:12px;color:var(--texto)}
+.traj-proj{margin-top:18px}
+.traj-proj>span{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--suave);margin-bottom:8px}
+.traj-proj div{display:flex;flex-wrap:wrap;gap:8px}
+.traj-proj a{padding:6px 12px;border-radius:999px;background:var(--fio);color:var(--texto);font-size:13px;font-weight:500;text-decoration:none;transition:background .2s,color .2s}
+.traj-proj a:hover{background:var(--azul-claro);color:#fff}
 .traj .quando{color:var(--suave);font-size:13px;padding-top:3px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;align-self:start}
 .traj .quando .tag-agora{margin-left:0}
 .traj b{font-weight:600}
 .traj small{display:block;color:var(--suave);font-size:14px;margin-top:2px}
 .tag-agora{display:inline-block;vertical-align:2px;margin-left:8px;padding:3px 9px;border:1px solid var(--azul-claro);border-radius:999px;color:var(--azul-claro);font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap}
-@media (max-width:560px){.traj li{grid-template-columns:1fr;gap:4px}}
+@media (max-width:560px){.traj>li{grid-template-columns:1fr;gap:4px}.traj-fases summary{grid-template-columns:1fr 24px;gap:4px 12px}.traj-fases summary .quando{grid-column:1}.traj-fases summary>div{grid-column:1}.traj-seta{grid-column:2;grid-row:1/span 2;align-self:center}.traj-det{padding:0 0 20px}}
 .ficha dt{font-size:13px;color:var(--suave);margin-bottom:6px}
 .ficha dd{margin:0;font-size:15px}
 @media (max-width:900px){.sobre{grid-template-columns:1fr}.retrato{position:relative;top:0;max-width:440px}.ficha{grid-template-columns:1fr 1fr}}
@@ -517,14 +533,15 @@ section{position:relative}
   <div class="wrap">
     <div class="cab rv">
       <div><span class="num">05 / Trajetória</span><h2>Por onde<br>passei.</h2></div>
+      <p class="cab-txt">Toque em cada fase para ver o que fiz e os projetos daquela época.</p>
     </div>
     <div class="traj-wrap">
-      <ul class="traj rv">
-        <li><span class="quando">Desde fev 2026 <span class="tag-agora">O momento</span></span><div><b>Analista de Marketing Jr.</b><small>Nova8 Cybersecurity</small></div></li>
-        <li><span class="quando">Jun 2024 a fev 2026</span><div><b>Estagiário de Marketing</b><small>Nova8 Cybersecurity</small></div></li>
-        <li><span class="quando">Dez 2023 a mai 2024</span><div><b>Estagiário de Social Media</b><small>Genera</small></div></li>
-        <li><span class="quando">Mar a jun 2023</span><div><b>Diretor de Criação</b><small>Agência Cápsula, na Belas Artes</small></div></li>
-        <li><span class="quando">Mar 2022 a dez 2023</span><div><b>Design e Social Media</b><small>othiagops, como freelancer</small></div></li>
+      <ul class="traj traj-fases rv">
+        <li class="ti"><details><summary><span class="quando">Desde fev 2026 <span class="tag-agora">O momento</span></span><div><b>Analista de Marketing Jr.</b><small>Nova8 Cybersecurity</small></div><svg class="traj-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z"/></svg></summary><div class="traj-det"><p>Cuido da comunicação B2B e do posicionamento da marca, sempre de olho nas metas comerciais. Escrevo os artigos do blog, e-books e cases, e trabalho com SEO, inbound marketing no RD Station, eventos, ativações de marca e análise de métricas.</p><p>Em 2026, idealizei a campanha dos 10 anos da Nova8 e vivi minha terceira edição do Mind The Sec.</p><ul class="traj-hab"><li>Marketing B2B</li><li>Branding</li><li>Eventos</li><li>Conteúdo e SEO</li><li>IA aplicada ao marketing</li><li>Motion design</li></ul><div class="traj-proj"><span>Projetos desta fase</span><div><a href="#projeto-nova8e10">Nova8é10</a><a href="#projeto-mind-the-sec-2026">Mind The Sec 2026</a><a href="#projeto-evento-de-canais-2026">Evento de Canais 2026</a><a href="#projeto-design-system-nova8">Design system da Nova8</a><a href="#projeto-motion-checkmarx-one">Motion Checkmarx One</a><a href="#projeto-motion-upwind">Motion Upwind</a><a href="#projeto-boas-festas-2026">Boas Festas 2026</a><a href="#projeto-carrossel-home-2027">Carrossel da home 2027</a><a href="#projeto-carrossel-o-que-faz-a-nova8">Carrossel: o que faz a Nova8</a><a href="#projeto-menu-mobile-nova8">Menu mobile do site</a><a href="#projeto-infograficos-appsec">Infográficos de AppSec</a></div></div></div></details></li>
+        <li class="ti"><details><summary><span class="quando">Jun 2024 a fev 2026</span><div><b>Estagiário de Marketing</b><small>Nova8 Cybersecurity</small></div><svg class="traj-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z"/></svg></summary><div class="traj-det"><p>Apoiei as campanhas de comunicação B2B, escrevendo e revisando materiais, montando e-mails e ajudando nas redes sociais. Participei das rotinas de branding, organizei demandas internas e fiz a ponte entre as áreas.</p><p>Foi nessa fase que vivi minhas duas primeiras edições do Mind The Sec.</p><ul class="traj-hab"><li>Marketing B2B</li><li>Redação</li><li>E-mail marketing</li><li>Redes sociais</li><li>Eventos</li></ul><div class="traj-proj"><span>Projetos desta fase</span><div><a href="#projeto-mind-the-sec-2025">Mind The Sec 2025</a><a href="#projeto-mind-the-sec-2024">Mind The Sec 2024</a><a href="#projeto-nova8-trabalhe-conosco">Trabalhe Conosco</a></div></div></div></details></li>
+        <li class="ti"><details><summary><span class="quando">Dez 2023 a mai 2024</span><div><b>Estagiário de Social Media</b><small>Genera</small></div><svg class="traj-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z"/></svg></summary><div class="traj-det"><p>Cuidei das redes sociais e dos calendários editoriais, produzindo conteúdo e acompanhando os resultados. Também ajudei a organizar fornecedores e os fluxos do time.</p><ul class="traj-hab"><li>Social media</li><li>Calendário editorial</li><li>Produção de conteúdo</li><li>Análise de resultados</li></ul></div></details></li>
+        <li class="ti"><details><summary><span class="quando">Mar a jun 2023</span><div><b>Diretor de Criação</b><small>Agência Cápsula, na Belas Artes</small></div><svg class="traj-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z"/></svg></summary><div class="traj-det"><p>Liderei a criação de projetos e campanhas acadêmicas e institucionais na agência experimental da faculdade: transformava briefings em conceitos e conectava estratégia, criação e execução.</p><ul class="traj-hab"><li>Direção de criação</li><li>Conceito</li><li>Liderança</li></ul><div class="traj-proj"><span>Projetos desta fase</span><div><a href="#projeto-capsula-clube-de-criacao">Clube de Criação</a></div></div></div></details></li>
+        <li class="ti"><details><summary><span class="quando">Mar 2022 a dez 2023</span><div><b>Design e Social Media</b><small>othiagops, como freelancer</small></div><svg class="traj-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z"/></svg></summary><div class="traj-det"><p>Criei identidades visuais, peças promocionais e conteúdos digitais e impressos para diferentes clientes, com atendimento direto, dos ajustes aos prazos. Foi assim que ajudei a construir a Gina Organizer do zero, até os 75 mil seguidores.</p><ul class="traj-hab"><li>Identidade visual</li><li>Design gráfico</li><li>Social media</li><li>Atendimento</li></ul><div class="traj-proj"><span>Projetos desta fase</span><div><a href="#projeto-gina-organizer">Gina Organizer</a></div></div></div></details></li>
       </ul>
       <h3 class="faco-tit rv">Eventos do mercado em que estive como convidado</h3>
       <ul class="traj rv">
