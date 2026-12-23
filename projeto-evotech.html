@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="sem-entrada" data-projeto="evotech">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g1or8CfnvAg26SMH3Fpil3Yjzh/miyW/zXUgtq7MNH0=' 'sha256-5EqKB6YbIGNqd5CGhGOrJVqGBD//23kw83f/b9+nwOs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g1or8CfnvAg26SMH3Fpil3Yjzh/miyW/zXUgtq7MNH0=' 'sha256-ohIw5iPwsmsUgJSw9xRtK+I3YesIgwfT8zFQAKfNqus='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000" id="cor-tema">
@@ -430,6 +430,58 @@ section{position:relative}
 .marca .m-claro{display:none}
 :root[data-tema="claro"] .marca .m-claro{display:block}
 @media (max-width:760px){.tema{width:36px;height:36px}}
+/* ---------- Menu de navegação e voltar ao topo ---------- */
+.menu-vaga{width:40px;height:40px;flex:none}
+.abre-menu{position:fixed;z-index:41;top:18px;right:max(var(--pad),calc((100% - var(--max))/2 + var(--pad)));width:40px;height:40px;border-radius:10px;border:1px solid var(--fio);background:var(--vidro);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;place-items:center;color:var(--texto);transition:border-color .25s,background .25s}
+.abre-menu:hover{border-color:var(--azul-claro)}
+.abre-menu .ico{width:20px;height:20px}
+.subir{position:fixed;z-index:41;right:max(var(--pad),calc((100% - var(--max))/2 + var(--pad)),env(safe-area-inset-right));bottom:max(28px,calc(env(safe-area-inset-bottom) + 12px));width:52px;height:52px;border-radius:50%;border:1px solid var(--fio);background:var(--vidro);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;place-items:center;color:var(--texto);opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);transition:opacity .35s var(--ease),transform .5s var(--ease),visibility 0s .5s,border-color .25s}
+.subir.mostra{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--ease),transform .5s var(--ease),visibility 0s 0s,border-color .25s}
+.subir:hover{border-color:var(--azul-claro)}
+.subir>.ico{width:20px;height:20px}
+.subir-anel{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transform:rotate(-90deg);pointer-events:none}
+.subir-anel circle{fill:none;stroke:var(--azul-claro);stroke-width:2;stroke-linecap:round}
+.nv{position:fixed;inset:0;z-index:70;visibility:hidden;transition:visibility 0s .6s}
+.nv.aberto{visibility:visible;transition:visibility 0s 0s}
+.nv-fundo{position:absolute;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .5s var(--ease)}
+:root[data-tema="claro"] .nv-fundo{background:rgba(0,0,0,.3)}
+.nv.aberto .nv-fundo{opacity:1}
+.nv-folha{--nvp:clamp(24px,3vw,40px);position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);display:flex;flex-direction:column;padding:0 max(var(--nvp),env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) var(--nvp);background:var(--fundo);border-left:1px solid var(--fio);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .6s var(--ease2)}
+.nv.aberto .nv-folha{transform:none}
+.nv-topo{display:flex;align-items:center;justify-content:space-between;height:76px;flex:none}
+.nv-tit{font:500 15px/1 "Kanit";color:var(--azul-claro);letter-spacing:.06em}
+.nv-fechar{width:40px;height:40px;border-radius:10px;border:1px solid var(--fio);display:grid;place-items:center;color:var(--texto);transition:border-color .25s}
+.nv-fechar:hover{border-color:var(--azul-claro)}
+.nv-fechar .ico{width:20px;height:20px}
+.nv-lista{list-style:none;margin:4px 0 0;padding:0}
+.nv-lista a{position:relative;display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;gap:12px;padding:15px 0;border-bottom:1px solid var(--fio);transition:color .25s,padding .4s var(--ease)}
+.nv-lista li:first-child a{border-top:1px solid var(--fio)}
+.nv-lista .n{font:500 13px/1 "Kanit";color:var(--azul-claro);letter-spacing:.06em}
+.nv-lista b{font:700 clamp(25px,6.6vw,32px)/1.1 "Kanit";letter-spacing:-.015em}
+.nv-lista small{font-size:13px;color:var(--suave);white-space:nowrap}
+.nv-lista a[aria-current] b{color:var(--azul-claro)}
+.nv-lista a[aria-current]::before{content:"";position:absolute;left:calc(-1 * var(--nvp));top:50%;width:3px;height:30px;margin-top:-15px;border-radius:0 3px 3px 0;background:var(--azul-claro)}
+@media (hover:hover){.nv-lista a:hover{color:var(--azul-claro);padding-left:8px}}
+.nv-sub{margin:30px 0 12px;font:500 13px/1 "Kanit";color:var(--suave);letter-spacing:.06em}
+.nv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.nv-chips .chip{height:38px;padding:0 13px;font-size:13px}
+:root[data-tema="claro"] .nv-chips .chip{color:#1d2127}
+.nv-base{margin-top:auto;padding-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nv-base .btn{justify-content:center;height:46px;padding:0 12px;font-size:14px}
+.nv-base .btn-azul{grid-column:1/-1}
+.nv-tema .i-sol{display:none}
+:root[data-tema="claro"] .nv-tema .i-sol{display:block}
+:root[data-tema="claro"] .nv-tema .i-lua{display:none}
+.nv-anima{opacity:0;transform:translateX(28px);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.nv.aberto .nv-anima{opacity:1;transform:none;transition-delay:calc(.12s + var(--i,0) * 45ms)}
+@media (max-width:760px){
+  .menu{gap:10px}.topo .wrap{gap:12px}.topo .tema{display:none}
+  .abre-menu{top:14px;width:36px;height:36px}.menu-vaga{width:36px;height:36px}
+  .subir{width:48px;height:48px;bottom:max(20px,calc(env(safe-area-inset-bottom) + 10px))}
+  .nv-topo{height:64px}.nv-fechar{width:36px;height:36px}
+}
+@media (max-height:700px){.nv-lista a{padding:11px 0}.nv-sub{margin-top:22px}.nv-base{padding-top:22px}}
+@media (prefers-reduced-motion:reduce){.nv,.nv.aberto,.nv-anima,.nv.aberto .nv-anima,.subir,.subir.mostra{transition-delay:0s!important}}
 </style>
 <script>
 (function(){try{if(localStorage.getItem('othiagops-tema')==='claro')document.documentElement.setAttribute('data-tema','claro')}catch(e){}})();
@@ -455,9 +507,33 @@ section{position:relative}
       <a class="lnk" href="#contato">Contato</a>
       <button class="tema" id="tema" type="button" aria-label="Mudar para o tema claro" title="Mudar o tema"><svg class="ico i-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7ZM4 12C4 16.4183 7.58172 20 12 20C15.0583 20 17.7158 18.2839 19.062 15.7621C18.3945 15.9187 17.7035 16 17 16C12.0294 16 8 11.9706 8 7C8 6.29648 8.08133 5.60547 8.2379 4.938C5.71611 6.28423 4 8.9417 4 12Z"/></svg><svg class="ico i-sol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z"/></svg></button>
       <a class="btn btn-azul btn-p" href="mailto:othiagops@gmail.com">Fale comigo</a>
+      <span class="menu-vaga" aria-hidden="true"></span>
     </nav>
   </div>
 </header>
+
+<button class="abre-menu" id="abre-menu" type="button" aria-label="Abrir o menu" title="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="nv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"/></svg></button>
+<button class="subir" id="subir" type="button" aria-label="Voltar ao topo" title="Voltar ao topo"><svg class="subir-anel" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.0001 7.82843V20H11.0001V7.82843L5.63614 13.1924L4.22192 11.7782L12.0001 4L19.7783 11.7782L18.3641 13.1924L13.0001 7.82843Z"/></svg></button>
+<div class="nv" id="nv" role="dialog" aria-modal="true" aria-labelledby="nv-tit">
+  <div class="nv-fundo" data-fecha></div>
+  <div class="nv-folha">
+    <div class="nv-topo"><span class="nv-tit" id="nv-tit">Menu</span><button class="nv-fechar" type="button" data-fecha aria-label="Fechar o menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5859 12L2.79297 4.20706L4.20718 2.79285L12.0001 10.5857L19.793 2.79285L21.2072 4.20706L13.4143 12L21.2072 19.7928L19.793 21.2071L12.0001 13.4142L4.20718 21.2071L2.79297 19.7928L10.5859 12Z"/></svg></button></div>
+    <nav aria-label="Seções da página"><ol class="nv-lista">
+      <li class="nv-anima"><a href="#sobre"><span class="n">01</span><b>Sobre mim</b></a></li>
+      <li class="nv-anima"><a href="#trabalhos"><span class="n">02</span><b>Trabalhos selecionados</b><small data-conta="obras"></small></a></li>
+      <li class="nv-anima"><a href="#mais"><span class="n">03</span><b>Mais projetos</b><small data-conta="mais"></small></a></li>
+      <li class="nv-anima"><a href="#arquivo"><span class="n">04</span><b>Arquivo</b><small data-conta="arquivo"></small></a></li>
+      <li class="nv-anima"><a href="#trajetoria"><span class="n">05</span><b>Trajetória</b></a></li>
+      <li class="nv-anima"><a href="#contato"><span class="n">06</span><b>Contato</b></a></li>
+    </ol></nav>
+    <div class="nv-dest nv-anima" id="nv-dest"><p class="nv-sub">Projetos favoritos</p><div class="nv-chips" id="nv-chips"></div></div>
+    <div class="nv-base nv-anima">
+      <button class="btn btn-linha" id="nv-subir" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.0001 7.82843V20H11.0001V7.82843L5.63614 13.1924L4.22192 11.7782L12.0001 4L19.7783 11.7782L18.3641 13.1924L13.0001 7.82843Z"/></svg>Voltar ao topo</button>
+      <button class="btn btn-linha nv-tema" id="nv-tema" type="button"><svg class="ico i-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7ZM4 12C4 16.4183 7.58172 20 12 20C15.0583 20 17.7158 18.2839 19.062 15.7621C18.3945 15.9187 17.7035 16 17 16C12.0294 16 8 11.9706 8 7C8 6.29648 8.08133 5.60547 8.2379 4.938C5.71611 6.28423 4 8.9417 4 12Z"/></svg><svg class="ico i-sol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z"/></svg><span>Tema claro</span></button>
+      <a class="btn btn-azul" href="mailto:othiagops@gmail.com">Fale comigo</a>
+    </div>
+  </div>
+</div>
 
 <main>
 <section class="abertura" id="inicio">
@@ -1597,6 +1673,64 @@ if(posGuardada){
     if(pos.s&&pos.s===atual)painel.scrollTop=pos.p||0;raiz.style.scrollBehavior=""};
   vai();requestAnimationFrame(vai);addEventListener("load",()=>{vai();setTimeout(vai,120);painel.style.transition=""});
 }else painel.style.transition="";
+
+/* ---------- menu de navegação e voltar ao topo ---------- */
+(function(){
+  const nv=$("#nv"),abre=$("#abre-menu"),subir=$("#subir");
+  if(!nv||!abre||!subir)return;
+  const raiz=document.documentElement,folha=nv.querySelector(".nv-folha");
+  const calmo=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CONTA={obras:"#obras .obra",mais:"#grade .card",arquivo:"#lista-arquivo li"};
+  nv.querySelectorAll("[data-conta]").forEach(s=>{const n=document.querySelectorAll(CONTA[s.dataset.conta]).length;s.textContent=n?n+(n===1?" projeto":" projetos"):""});
+  const chips=$("#nv-chips");
+  document.querySelectorAll("#obras .obra").forEach(o=>{const t=o.querySelector(".obra-t");if(!t||!o.dataset.slug)return;
+    const a=document.createElement("a");a.className="chip";a.href="projeto-"+o.dataset.slug;a.textContent=t.textContent;chips.appendChild(a)});
+  if(!chips.children.length)$("#nv-dest").hidden=true;
+  nv.querySelectorAll(".nv-anima").forEach((el,i)=>el.style.setProperty("--i",i));
+  const links=[...nv.querySelectorAll(".nv-lista a")];
+  const focaveis=()=>[...folha.querySelectorAll("a[href],button")].filter(el=>el.getClientRects().length);
+  function marcaAtual(){
+    let id="";const lim=innerHeight*.4;
+    for(const a of links){const s=document.getElementById(a.hash.slice(1));if(s&&s.getBoundingClientRect().top<=lim)id=a.hash.slice(1)}
+    links.forEach(a=>{if(a.hash.slice(1)===id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});
+  }
+  const tb=$("#nv-tema"),tg=$("#tema");
+  function rotuloTema(){if(tb)tb.querySelector("span").textContent=raiz.getAttribute("data-tema")==="claro"?"Tema escuro":"Tema claro"}
+  if(tb&&tg)tb.addEventListener("click",()=>{tg.click();rotuloTema()});else if(tb)tb.hidden=true;
+  let aberto=false;
+  function abreMenu(){
+    if(aberto||painel.classList.contains("aberto"))return;
+    aberto=true;marcaAtual();rotuloTema();folha.scrollTop=0;
+    nv.classList.add("aberto");abre.setAttribute("aria-expanded","true");raiz.classList.add("travado");
+    requestAnimationFrame(()=>{const f=nv.querySelector(".nv-lista a[aria-current]")||links[0];if(f)f.focus({preventScroll:true})});
+  }
+  function fechaMenu(){
+    if(!aberto)return;aberto=false;
+    nv.classList.remove("aberto");abre.setAttribute("aria-expanded","false");
+    if(!painel.classList.contains("aberto"))raiz.classList.remove("travado");
+    abre.focus({preventScroll:true});
+  }
+  function vaiTopo(){scrollTo({top:0,behavior:calmo()?"auto":"smooth"});const m=$(".marca");if(m)m.focus({preventScroll:true})}
+  abre.addEventListener("click",abreMenu);
+  nv.addEventListener("click",e=>{
+    if(e.target.closest("[data-fecha]")){fechaMenu();return}
+    if(e.target.closest("#nv-subir")){fechaMenu();vaiTopo();return}
+    if(e.target.closest("a"))fechaMenu();
+  });
+  nv.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const fs=focaveis();if(!fs.length)return;const a=fs[0],z=fs[fs.length-1];
+    if(e.shiftKey&&(document.activeElement===a||!folha.contains(document.activeElement))){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+  addEventListener("keydown",e=>{if(aberto&&e.key==="Escape"){e.preventDefault();fechaMenu()}});
+  subir.addEventListener("click",vaiTopo);
+  const anel=subir.querySelector(".subir-anel circle"),C=2*Math.PI*23;
+  if(anel)anel.style.strokeDasharray=C.toFixed(2);
+  let pedido=0;
+  function atualiza(){pedido=0;const y=scrollY,max=Math.max(1,raiz.scrollHeight-innerHeight);
+    subir.classList.toggle("mostra",y>innerHeight*.9);
+    if(anel)anel.style.strokeDashoffset=(C*(1-Math.min(1,y/max))).toFixed(2)}
+  addEventListener("scroll",()=>{if(!pedido)pedido=requestAnimationFrame(atualiza)},{passive:true});
+  addEventListener("resize",atualiza);atualiza();
+})();
 
 // Tema claro e escuro: abre no escuro e lembra a escolha da pessoa.
 (function(){
