@@ -1,0 +1,7 @@
+# othiagops.github.io: portfólio de Thiago Silva (othiagops).
+# Buscadores e assistentes de IA podem ler todo o site.
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+Sitemap: https://othiagops.github.io/sitemap.xml
