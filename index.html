@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CW5twC4dfsEL4h1/BoyeL82ARgcwtj1gkuRNM8WxXAg=' 'sha256-kVOJoeRAf/wN9B66WWiPo0F7ZxnkufAAPNAI4b6uMpY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CW5twC4dfsEL4h1/BoyeL82ARgcwtj1gkuRNM8WxXAg=' 'sha256-AA6BxY6PYxzeArUyaLTXRrl77ow06CMYriMS6NGibhQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thiago Silva · othiagops · Branding, eventos, IA e design</title>
@@ -1206,10 +1206,21 @@ addEventListener("popstate",rota);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&painel.classList.contains("aberto"))fechar()});
 // Quem chega direto num projeto (link compartilhado ou o modo computador do celular, que recarrega a página)
 // ganha a home por baixo no histórico: o Voltar e o voltar do celular levam à home, não para fora do site.
-if(/^#projeto-/.test(location.hash)&&!(history.state&&typeof history.state.n==="number")){
-  const alvo=location.hash;
-  history.replaceState({n:0},"",location.pathname+location.search+"#inicio");
-  history.pushState({n:1},"",location.pathname+location.search+alvo);
+// Ao recarregar (trocar entre site para computador e celular recarrega a página) ou ao voltar de outra
+// página, abre a home: assim o Voltar nunca cai nas entradas antigas, que estão no modo anterior.
+const tipoNav=((performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{}).type;
+if(/^#projeto-/.test(location.hash)){
+  if(tipoNav==="reload"||tipoNav==="back_forward"){
+    history.replaceState({n:0},"",location.pathname+location.search+"#inicio");
+    if("scrollRestoration" in history)history.scrollRestoration="manual";
+    scrollTo(0,0);addEventListener("load",()=>scrollTo(0,0));
+  }else if(!(history.state&&typeof history.state.n==="number")){
+    const alvo=location.hash;
+    history.replaceState({n:0},"",location.pathname+location.search+"#inicio");
+    history.pushState({n:1},"",location.pathname+location.search+alvo);
+  }
+}else if(tipoNav==="reload"||tipoNav==="back_forward"){
+  history.replaceState({n:0},"",location.href);
 }
 rota();
 
