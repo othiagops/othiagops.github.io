@@ -16,6 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { JSDOM, VirtualConsole } from "jsdom";
 
@@ -57,7 +58,8 @@ function rodar(html, url) {
   if (erros.length) { console.error(`Erros ao rodar ${url}:\n` + erros.join("\n")); process.exit(1); }
   const dados = JSON.parse(w.eval(`JSON.stringify({
     projetos: PROJETOS.map(p=>({slug:p.slug,titulo:p.titulo,resumo:p.resumo,ano:p.ano,data:p.data,tipo:p.tipo,cliente:p.cliente,
-      tags:p.tags||[],capa:p.capa,papel:p.papel,producao:p.producao,grupo:p.grupo,texto:textoHTML(p)})),
+      tags:p.tags||[],capa:p.capa,papel:p.papel,producao:p.producao,grupo:p.grupo,texto:textoHTML(p),
+      topo:(v=>v&&v.video?{video:v.video,poster:v.poster||"",legenda:v.legenda||""}:null)(videoDoTopo(p))})),
     navega: NAVEGA.map(p=>p.slug), apelidos: APELIDOS, dim: DIM, redes: REDES, areas: AREAS
   })`));
   const pre = {};
@@ -285,6 +287,48 @@ function atualizaCSP(html) {
   });
 }
 const anoISO = p => (/^\d{4}$/.test(p.ano || "") ? p.ano : undefined);
+
+// ---------- vídeos próprios (MP4 no site) para o Google ----------
+// O vídeo que abre a página do projeto (o mesmo do topo do painel) vira um VideoObject no JSON-LD e uma
+// entrada de vídeo no sitemap. Vídeos do YouTube ficam de fora: o Google já indexa esses pelo próprio YouTube.
+function duracaoMP4(arq) {
+  // lê a duração direto da caixa "mvhd" do MP4, sem depender de ffprobe
+  const b = fs.readFileSync(arq), i = b.indexOf("mvhd");
+  if (i < 0) return null;
+  const v1 = b[i + 4] === 1;
+  const escala = b.readUInt32BE(i + (v1 ? 24 : 16));
+  const dur = v1 ? Number(b.readBigUInt64BE(i + 28)) : b.readUInt32BE(i + 20);
+  return escala ? Math.round(dur / escala) : null;
+}
+// data de publicação de cada vídeo, guardada em tools/videos-datas.json para não mudar a cada build
+// (nem quando o vídeo é comprimido de novo). Vídeo novo: entra com a data em que foi adicionado ao git.
+const DATAS_ARQ = "tools/videos-datas.json";
+const DATAS = fs.existsSync(DATAS_ARQ) ? JSON.parse(fs.readFileSync(DATAS_ARQ, "utf8")) : {};
+let datasMudaram = false;
+function dataEnvio(arq) {
+  if (DATAS[arq]) return DATAS[arq];
+  let d = "";
+  try {
+    const raso = execFileSync("git", ["rev-parse", "--is-shallow-repository"], { encoding: "utf8" }).trim() === "true";
+    if (!raso) d = execFileSync("git", ["log", "--diff-filter=A", "--format=%aI", "--", arq], { encoding: "utf8" }).trim().split("\n").pop();
+  } catch (_) {}
+  DATAS[arq] = d || new Date().toISOString().replace(/\.\d+Z$/, "Z");
+  datasMudaram = true;
+  return DATAS[arq];
+}
+const isoDur = s => `PT${Math.floor(s / 60) ? Math.floor(s / 60) + "M" : ""}${s % 60}S`;
+const VIDEOS = { pt: {}, en: {} };
+function videoDoProjeto(lang, p) {
+  const v = p.topo;
+  if (!v || !fs.existsSync(v.video)) return null;
+  const seg = duracaoMP4(v.video);
+  const titulo = semTags(p.titulo);
+  const descricao = [semTags(p.resumo), semTags(v.legenda)].filter(Boolean).join(" ");
+  const info = { titulo, descricao, conteudo: `${SITE}/${v.video}`, capa: v.poster && fs.existsSync(v.poster) ? `${SITE}/${v.poster}` : null, seg, data: dataEnvio(v.video) };
+  if (!info.capa || !seg) { console.error(`projeto-${p.slug}: vídeo do topo sem capa (poster) ou sem duração legível`); process.exit(1); }
+  VIDEOS[lang][p.slug] = info;
+  return info;
+}
 const ordem = pt.dados.navega;
 const imagens = pt.imagens;
 
@@ -333,6 +377,7 @@ function gera(lang, base, r) {
     const img = capaJpg ? `${SITE}/${capaJpg}` : `${SITE}/img/og.jpg`;
     const dim = capaJpg ? r.dados.dim[p.capa] : [1200, 630];
     const fotos = imagens[p.slug].slice(0, 12).map(s => `${SITE}/${s}`);
+    const vid = videoDoProjeto(lang, p);
     const ld = { "@context": "https://schema.org", "@graph": [
       { "@type": "WebPage", "@id": url, url, name: titulo, description: descricao, inLanguage: I.html,
         isPartOf: { "@id": SITE + "/#site" }, author: { "@id": SITE + "/#thiago" }, mainEntity: { "@id": url + "#projeto" },
@@ -341,7 +386,11 @@ function gera(lang, base, r) {
         genre: semTags(p.tipo) || undefined, keywords: p.tags.map(semTags).join(", ") || undefined,
         dateCreated: anoISO(p), inLanguage: I.html, image: fotos.length ? fotos : [img],
         contributor: p.producao ? [{ "@id": SITE + "/#thiago" }, { "@type": "Organization", name: "Palma Content", description: T.palma }] : { "@id": SITE + "/#thiago" },
-        text: semTags(p.texto) || undefined, isPartOf: { "@id": urlDe(lang) + "#projetos" } },
+        text: semTags(p.texto) || undefined, isPartOf: { "@id": urlDe(lang) + "#projetos" },
+        video: vid ? { "@id": url + "#video" } : undefined },
+      ...(vid ? [{ "@type": "VideoObject", "@id": url + "#video", name: vid.titulo, description: vid.descricao,
+        thumbnailUrl: [vid.capa], uploadDate: vid.data, duration: isoDur(vid.seg), contentUrl: vid.conteudo,
+        url, isPartOf: { "@id": url } }] : []),
       { "@type": "BreadcrumbList", "@id": url + "#trilha", itemListElement: [
         { "@type": "ListItem", position: 1, name: "othiagops", item: urlDe(lang) },
         { "@type": "ListItem", position: 2, name: semTags(p.titulo), item: url }] },
@@ -352,6 +401,13 @@ function gera(lang, base, r) {
       imgTipo: "image/jpeg", imgAlt: T.altProjeto(semTags(p.titulo)), tipo: "article", ld }));
     pg = pg.replace(/<html\b[^>]*>/, `<html lang="${I.html}"${I.raiz ? ` data-raiz="${I.raiz}"` : ""} class="sem-entrada" data-projeto="${p.slug}">`);
     pg = injeta(pg, "projeto", r.paineis[p.slug]);
+    // o painel do projeto (com o vídeo no topo) vem primeiro no HTML, e os vídeos dos cards da home ficam
+    // sem arquivo até a pessoa voltar para a home: assim o vídeo do projeto é o assunto principal da página
+    pg = pg.replace(/<main>[\s\S]*?<\/main>/, m => m.replace(/<video src="/g, '<video data-src="'));
+    const painelRe = /<div class="projeto" id="projeto"[^>]*><!--pre-->[\s\S]*?<!--\/pre--><\/div>\n?/;
+    const painelHTML = (pg.match(painelRe) || [])[0];
+    if (!painelHTML || !pg.includes("<body>\n")) { console.error(`projeto-${p.slug}: não achei o painel ou o <body>`); process.exit(1); }
+    pg = pg.replace(painelRe, "").replace("<body>\n", () => "<body>\n" + painelHTML.trimEnd() + "\n");
     // na página do projeto, o único título principal (h1) é o do projeto; o da home vira um bloco comum
     pg = pg.replace(/<h1 class="titulo-gigante">([\s\S]*?)<\/h1>/, '<div class="titulo-gigante">$1</div>');
     if ((pg.replace(/<script\b[\s\S]*?<\/script>/g, "").match(/<h1\b/g) || []).length !== 1) { console.error(`projeto-${p.slug}: era para ter um só h1`); process.exit(1); }
@@ -364,6 +420,14 @@ const porSlugEN = gera("en", fonteEN, en);
 
 // ---------- sitemap.xml ----------
 const xmlEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const videoXML = v => v ? `    <video:video>
+      <video:thumbnail_loc>${xmlEsc(v.capa)}</video:thumbnail_loc>
+      <video:title>${xmlEsc(v.titulo.slice(0, 100))}</video:title>
+      <video:description>${xmlEsc(v.descricao.slice(0, 2048))}</video:description>
+      <video:content_loc>${xmlEsc(v.conteudo)}</video:content_loc>
+      <video:duration>${v.seg}</video:duration>
+      <video:publication_date>${v.data}</video:publication_date>
+    </video:video>` : "";
 const entrada = (lang, slug, imgs, prio) => `  <url>
     <loc>${xmlEsc(urlDe(lang, slug))}</loc>
     <lastmod>${HOJE}</lastmod>
@@ -372,6 +436,7 @@ const entrada = (lang, slug, imgs, prio) => `  <url>
     <xhtml:link rel="alternate" hreflang="en" href="${xmlEsc(urlDe("en", slug))}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(urlDe("pt", slug))}"/>
 ${imgs.map(i => `    <image:image><image:loc>${xmlEsc(i)}</image:loc></image:image>`).join("\n")}
+${videoXML(slug && VIDEOS[lang][slug])}
   </url>`.replace(/\n\n/g, "\n");
 const entradas = [];
 for (const lang of ["pt", "en"]) {
@@ -379,7 +444,7 @@ for (const lang of ["pt", "en"]) {
   for (const s of ordem) entradas.push(entrada(lang, s, imagens[s].slice(0, 20).map(i => `${SITE}/${i}`), porSlugPT(s).grupo === "arquivo" ? "0.5" : "0.8"));
 }
 fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 ${entradas.join("\n")}
 </urlset>
 `);
@@ -429,4 +494,5 @@ Thiago Silva (othiagops) is a Junior Marketing Analyst at Nova8 Cybersecurity, a
 ${listaLLM("en", porSlugEN, "###")}
 `);
 
+if (datasMudaram) fs.writeFileSync(DATAS_ARQ, JSON.stringify(DATAS, null, 2) + "\n");
 console.log(`Pronto: index.html e en/index.html, ${pt.dados.projetos.length} páginas de projeto em cada idioma, sitemap.xml e llms.txt.`);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-raiz="../"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjTJRbFkiFd7BK/D6LoQKL2RxiPzqV7r6HXIHnoW8n4=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-mt5rwVN+K1MAKRmEi2a+IdVrXHRZ8bKZvIdNQ8Ipfhk=' 'sha256-2I6hfeDVEdyTB3/OBK6DWVorNI2KWhKu/1Jb6HMdabk=' 'sha256-/dxh4+jpRgW2cf5kjEt/umVAvy+aA/857lzTQmTZ5D8=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjTJRbFkiFd7BK/D6LoQKL2RxiPzqV7r6HXIHnoW8n4=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-mt5rwVN+K1MAKRmEi2a+IdVrXHRZ8bKZvIdNQ8Ipfhk=' 'sha256-2I6hfeDVEdyTB3/OBK6DWVorNI2KWhKu/1Jb6HMdabk=' 'sha256-FS/YLulOrj7CCCGbaHbvOZoC4hanBwELZ3lFg/tkIL0=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <!-- Google tag (Analytics) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-095CH4632M"></script>
 <script>
@@ -1572,6 +1572,10 @@ const ioYt=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ytVi
 document.querySelectorAll("[data-ytprev]").forEach(c=>ioYt.observe(c));
 function pausaHome(){document.querySelectorAll("video[data-auto]").forEach(v=>v.pause());document.querySelectorAll("[data-ytprev]").forEach(ytDesliga)}
 function retomaHome(){if(!calmoMov)vistos.forEach(v=>v.play().catch(()=>{}));ytVistos.forEach(ytLiga)}
+/* na página própria de um projeto, o vídeo do projeto é o assunto da página (é o que o Google indexa):
+   os vídeos dos cards da home só recebem o arquivo quando a pessoa volta para a home */
+function ligaVideosHome(){document.querySelectorAll("video[data-src]").forEach(v=>{v.src=v.dataset.src;v.removeAttribute("data-src")})}
+if(document.documentElement.dataset.projeto)document.querySelectorAll("main video[src]").forEach(v=>{v.dataset.src=v.getAttribute("src");v.removeAttribute("src")});
 document.querySelectorAll("video[data-auto]").forEach(v=>ioVideo.observe(v));
 
 /* topo some ao descer, volta ao subir */
@@ -1749,7 +1753,7 @@ function fechar(semHistorico){
   const volta=(focoAntes&&document.contains(focoAntes))?focoAntes:(slugAntes&&document.querySelector('main a[href="projeto-'+slugAntes+'"]'));
   if(volta)volta.focus({preventScroll:true});
   focoAntes=null;slugAntes="";
-  retomaHome();
+  ligaVideosHome();retomaHome();
   if(semHistorico)return;
   if(prof>0){const n=prof;prof=0;history.go(-n)}else history.replaceState(null,"",BASE+"#trabalhos");
 }

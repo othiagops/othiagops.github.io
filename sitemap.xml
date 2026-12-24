@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://othiagops.github.io/</loc>
     <lastmod>2026-12-24</lastmod>
@@ -36,6 +36,14 @@
     <image:image><image:loc>https://othiagops.github.io/img/p/eurecar23-1.webp</image:loc></image:image>
     <image:image><image:loc>https://othiagops.github.io/img/p/eurecar23-2.webp</image:loc></image:image>
     <image:image><image:loc>https://othiagops.github.io/img/p/eurecar23-3.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://othiagops.github.io/media/eurecar-tcc-poster.jpg</video:thumbnail_loc>
+      <video:title>Eurecar</video:title>
+      <video:description>Nosso TCC, aprovado com nota 10: uma plataforma que recomenda carros a partir da sua rotina, e não da marca ou do modelo.</video:description>
+      <video:content_loc>https://othiagops.github.io/media/eurecar-tcc.mp4</video:content_loc>
+      <video:duration>61</video:duration>
+      <video:publication_date>2026-12-23T01:34:03Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://othiagops.github.io/projeto-nova8e10</loc>
@@ -58,6 +66,14 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/projeto-motions-nova8"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-motions-nova8"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-motions-nova8"/>
+    <video:video>
+      <video:thumbnail_loc>https://othiagops.github.io/media/motion-nova8-institucional-16x9-poster.jpg</video:thumbnail_loc>
+      <video:title>Motions da Nova8 com IA</video:title>
+      <video:description>Cinco motions 2D de até 30 segundos, gerados com IA no Claude em uma noite: o filme da Nova8 e um para cada fabricante parceira, em versão horizontal e vertical. O que é a Nova8, o filme piloto que virou modelo para os outros quatro.</video:description>
+      <video:content_loc>https://othiagops.github.io/media/motion-nova8-institucional-16x9.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-24T02:09:37Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://othiagops.github.io/projeto-mind-the-sec-2026</loc>
@@ -141,6 +157,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-motion-checkmarx-one"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-motion-checkmarx-one"/>
     <image:image><image:loc>https://othiagops.github.io/img/p/checkmarx-cenas.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://othiagops.github.io/media/checkmarx-one-16x9-poster.jpg</video:thumbnail_loc>
+      <video:title>Motion Checkmarx One</video:title>
+      <video:description>Um motion 2D de 98 segundos, gerado com IA no Claude, que explica o Checkmarx One acompanhando o mesmo achado de segurança, do código à correção. O filme completo, em 16:9.</video:description>
+      <video:content_loc>https://othiagops.github.io/media/checkmarx-one-16x9.mp4</video:content_loc>
+      <video:duration>98</video:duration>
+      <video:publication_date>2026-12-23T02:51:24Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://othiagops.github.io/projeto-motion-upwind</loc>
@@ -150,6 +174,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-motion-upwind"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-motion-upwind"/>
     <image:image><image:loc>https://othiagops.github.io/img/p/upwind-cenas.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://othiagops.github.io/media/upwind-16x9-poster.jpg</video:thumbnail_loc>
+      <video:title>Motion Upwind</video:title>
+      <video:description>Um motion 2D de 80 segundos, gerado com IA no Claude, para apresentar a Upwind, fabricante do portfólio da Nova8. O filme completo, em 16:9.</video:description>
+      <video:content_loc>https://othiagops.github.io/media/upwind-16x9.mp4</video:content_loc>
+      <video:duration>80</video:duration>
+      <video:publication_date>2026-12-23T02:51:24Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://othiagops.github.io/projeto-design-system-nova8</loc>
@@ -188,6 +220,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-boas-festas-2026"/>
     <image:image><image:loc>https://othiagops.github.io/img/p/boasfestas-post.webp</image:loc></image:image>
     <image:image><image:loc>https://othiagops.github.io/img/p/boasfestas-reels.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://othiagops.github.io/media/boas-festas-2026-poster.jpg</video:thumbnail_loc>
+      <video:title>Boas Festas 2026: Árvore de código</video:title>
+      <video:description>Uma árvore de Natal escrita em código, que virou post, motion e capa de Reels para o fim de ano da Nova8. O motion em 4:5, no estilo digitação.</video:description>
+      <video:content_loc>https://othiagops.github.io/media/boas-festas-2026.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-23T02:51:24Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://othiagops.github.io/projeto-menu-mobile-nova8</loc>
@@ -432,6 +472,14 @@
     <image:image><image:loc>https://othiagops.github.io/img/p/eurecar23-1.webp</image:loc></image:image>
     <image:image><image:loc>https://othiagops.github.io/img/p/eurecar23-2.webp</image:loc></image:image>
     <image:image><image:loc>https://othiagops.github.io/img/p/eurecar23-3.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://othiagops.github.io/media/eurecar-tcc-poster.jpg</video:thumbnail_loc>
+      <video:title>Eurecar</video:title>
+      <video:description>Our final college project, graded 10/10: a platform that recommends cars based on your routine, not on brand or model.</video:description>
+      <video:content_loc>https://othiagops.github.io/media/eurecar-tcc.mp4</video:content_loc>
+      <video:duration>61</video:duration>
+      <video:publication_date>2026-12-23T01:34:03Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://othiagops.github.io/en/projeto-nova8e10</loc>
@@ -454,6 +502,14 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/projeto-motions-nova8"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-motions-nova8"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-motions-nova8"/>
+    <video:video>
+      <video:thumbnail_loc>https://othiagops.github.io/media/motion-nova8-institucional-16x9-poster.jpg</video:thumbnail_loc>
+      <video:title>Nova8 AI motions</video:title>
+      <video:description>Five 2D motion pieces of up to 30 seconds, generated with AI in Claude in one night: the Nova8 film and one for each vendor partner, in horizontal and vertical versions. What is Nova8, the pilot film that became the model for the other four.</video:description>
+      <video:content_loc>https://othiagops.github.io/media/motion-nova8-institucional-16x9.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-24T02:09:37Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://othiagops.github.io/en/projeto-mind-the-sec-2026</loc>
@@ -537,6 +593,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-motion-checkmarx-one"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-motion-checkmarx-one"/>
     <image:image><image:loc>https://othiagops.github.io/img/p/checkmarx-cenas.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://othiagops.github.io/media/checkmarx-one-16x9-poster.jpg</video:thumbnail_loc>
+      <video:title>Checkmarx One motion</video:title>
+      <video:description>A 98-second 2D motion piece, generated with AI in Claude, that explains Checkmarx One by following the same security finding from code to fix. The full film, in 16:9.</video:description>
+      <video:content_loc>https://othiagops.github.io/media/checkmarx-one-16x9.mp4</video:content_loc>
+      <video:duration>98</video:duration>
+      <video:publication_date>2026-12-23T02:51:24Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://othiagops.github.io/en/projeto-motion-upwind</loc>
@@ -546,6 +610,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-motion-upwind"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-motion-upwind"/>
     <image:image><image:loc>https://othiagops.github.io/img/p/upwind-cenas.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://othiagops.github.io/media/upwind-16x9-poster.jpg</video:thumbnail_loc>
+      <video:title>Upwind motion</video:title>
+      <video:description>An 80-second 2D motion piece, generated with AI in Claude, to introduce Upwind, a vendor in Nova8's portfolio. The full film, in 16:9.</video:description>
+      <video:content_loc>https://othiagops.github.io/media/upwind-16x9.mp4</video:content_loc>
+      <video:duration>80</video:duration>
+      <video:publication_date>2026-12-23T02:51:24Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://othiagops.github.io/en/projeto-design-system-nova8</loc>
@@ -584,6 +656,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-boas-festas-2026"/>
     <image:image><image:loc>https://othiagops.github.io/img/p/boasfestas-post.webp</image:loc></image:image>
     <image:image><image:loc>https://othiagops.github.io/img/p/boasfestas-reels.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://othiagops.github.io/media/boas-festas-2026-poster.jpg</video:thumbnail_loc>
+      <video:title>Season's Greetings 2026: Code Tree</video:title>
+      <video:description>A Christmas tree written in code that became a post, a motion piece and a Reels cover for Nova8's year-end. The 4:5 motion, in typing style.</video:description>
+      <video:content_loc>https://othiagops.github.io/media/boas-festas-2026.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-23T02:51:24Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://othiagops.github.io/en/projeto-menu-mobile-nova8</loc>
