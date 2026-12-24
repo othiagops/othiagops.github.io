@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6Nc0Fi239Yv18QrrwmNKNtT/zUaNbUmmW9N5zmZirdU=' 'sha256-/I8aEev7dCk4a4NZ13hNOT9gPsRWtEhbKBhlpDi4dCg=' 'sha256-0Z6LgpiAThuE+vnAuK3qqqNWKA64YEwpHf+GkYWHXLA=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6Nc0Fi239Yv18QrrwmNKNtT/zUaNbUmmW9N5zmZirdU=' 'sha256-/I8aEev7dCk4a4NZ13hNOT9gPsRWtEhbKBhlpDi4dCg=' 'sha256-Y6Gf0sBEeJt2e/Z1OYZQuHaBWANaOCdUyqEADLX75WA=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000" id="cor-tema">
@@ -39,14 +39,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .azul{color:var(--azul-claro)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- Entrada: um traço desenha o símbolo, e símbolo e nome viram o logo do topo ---------- */
-.entrada{position:fixed;inset:0;z-index:100;cursor:pointer}
-.ent-fundo{position:absolute;inset:0;background:var(--fundo)}
-.ent-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ent-l{fill:var(--texto)}
-.ent-ziz{stroke-dasharray:2600 2600;stroke-dashoffset:2600}
-.ent-haste{stroke-dasharray:300 300;stroke-dashoffset:300}
-html.entrando .marca{opacity:0}
+/* ---------- Entrada ---------- */
+.entrada{position:fixed;inset:0;z-index:100;background:var(--fundo);display:grid;place-items:center;transition:clip-path 1s var(--ease2);clip-path:inset(0 0 0 0)}
+.entrada.sai{clip-path:inset(0 0 100% 0)}
+.entrada-in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.entrada-simbolo{width:120px;height:50px;overflow:visible}
+.entrada-simbolo .ent-ziz{stroke-dasharray:2600 2600;stroke-dashoffset:2600}
+.entrada-simbolo .ent-haste{stroke-dasharray:300 300;stroke-dashoffset:300}
+.entrada-nome{overflow:hidden;font:700 clamp(28px,5vw,44px)/1 "Kanit";letter-spacing:-.01em}
+.entrada-nome span{display:block;transform:translateY(110%);animation:sobe .9s var(--ease) .45s forwards}
+@keyframes sobe{to{transform:none}}
+.entrada-barra{width:160px;height:2px;background:var(--fio);position:relative;overflow:hidden}
+.entrada-barra i{position:absolute;inset:0;background:var(--azul-claro);transform-origin:left;transform:scaleX(0)}
+.entrada-num{font:500 14px/1 "Kanit";color:var(--suave);letter-spacing:.08em;font-variant-numeric:tabular-nums}
 html.sem-entrada .entrada{display:none}
 
 /* ---------- Topo ---------- */
@@ -476,9 +481,14 @@ section{position:relative}
 </head>
 <body>
 <div class="entrada" id="entrada" aria-hidden="true">
-  <div class="ent-fundo"></div>
-  <svg class="ent-svg"><defs><mask id="ent-m" maskUnits="userSpaceOnUse" x="-40" y="-40" width="790" height="380"><path class="ent-ziz" d="M17 275.3L686 275.3L351 145L686 18L18 16L319 133" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><path class="ent-haste" d="M335.1 8L335.1 283" fill="none" stroke="#fff" stroke-width="34"/></mask><clipPath id="ent-c" clipPathUnits="userSpaceOnUse"><rect x="230" y="-8" width="515" height="104"/></clipPath></defs><g class="ent-gs"><g mask="url(#ent-m)"><path fill="#0051ba" d="M587.661 290.986C398.721 290.988 210.293 290.977 21.864 291.047C15.469 291.049 10.08 289.676 6.472 283.987C0 273.78 6.367 260.74 18.407 259.626C20.266 259.453 22.152 259.547 24.026 259.547C120.114 259.547 216.203 259.549 312.292 259.553C319.379 259.553 319.416 259.556 319.419 252.555C319.435 220.696 319.361 188.836 319.498 156.978C319.52 152.052 317.979 149.394 313.076 147.567C221.037 113.284 129.067 78.813 37.084 44.379C31.186 42.171 25.283 39.974 19.398 37.729C10.109 34.186 5.945 26.418 3.931 17.539C2.359 10.612 8.228 2.928 15.429 0.959C18.934 0 22.503 0.053 26.082 0.053C242.962 0.048 459.843 0.046 676.724 0.004C684.797 0.003 692.209 1.124 695.984 9.483C700.732 19.995 696.477 29.691 685.105 34.035C638.351 51.895 591.567 69.673 544.79 87.471C495.469 106.236 446.144 124.989 396.825 143.758C396.528 143.871 396.286 144.129 395.721 144.53C397.103 146.251 399.193 146.552 400.961 147.217C446.535 164.347 492.125 181.438 537.721 198.513C586.666 216.842 635.61 235.173 684.582 253.43C690.072 255.476 694.535 258.503 697.34 263.772C704.065 276.405 695.515 290.938 681.196 290.966C650.188 291.027 619.18 290.985 587.661 290.986ZM350.843 198.044C350.847 215.928 350.852 233.812 350.855 251.696C350.857 259.535 350.856 259.549 358.498 259.55C439.401 259.555 520.304 259.555 601.207 259.557C603.873 259.557 606.539 259.557 609.205 259.557C609.267 259.244 609.33 258.932 609.392 258.619C523.516 226.474 437.64 194.328 350.844 161.838C350.844 174.294 350.844 185.658 350.843 198.044ZM357.867 124.598C437.128 94.363 516.389 64.127 596.038 33.744C594.017 31.654 592.212 32.241 590.607 32.24C512.589 32.191 434.57 32.212 356.552 32.075C352.044 32.067 350.738 33.431 350.766 37.902C350.944 65.838 350.845 93.775 350.875 121.712C350.877 123.166 350.369 124.803 351.798 126.07C353.726 126.405 355.378 125.401 357.867 124.598ZM184.589 66.354C229.008 82.985 273.427 99.616 317.79 116.226C319.751 113.673 319.41 111.232 319.412 108.891C319.43 86.068 319.425 63.245 319.421 40.422C319.42 32.209 319.401 32.176 311.184 32.175C241.353 32.171 171.521 32.176 101.689 32.178C99.776 32.178 97.863 32.178 95.95 32.178C95.936 32.509 95.923 32.841 95.909 33.172C125.219 44.146 154.528 55.12 184.589 66.354Z"/></g><circle class="ent-ponta" cx="17" cy="275.3" r="0" fill="#2f7bff"/></g><g class="ent-gt" clip-path="url(#ent-c)"><path class="ent-l" transform="translate(0 100)" d="M268.517 72.32C258.508 72.32 251.107 70.1 246.314 65.659C241.591 61.218 239.23 54.734 239.23 46.205C239.23 37.747 241.627 31.297 246.42 26.856C251.213 22.345 258.579 20.09 268.517 20.09C278.526 20.09 285.927 22.345 290.72 26.856C295.584 31.297 298.016 37.747 298.016 46.205C298.016 54.734 295.619 61.218 290.826 65.659C286.033 70.1 278.597 72.32 268.517 72.32ZM268.517 57.835C271.759 57.835 274.086 56.919 275.495 55.086C276.976 53.254 277.716 50.293 277.716 46.205C277.716 42.187 276.976 39.262 275.495 37.429C274.086 35.526 271.759 34.575 268.517 34.575C265.345 34.575 263.055 35.526 261.645 37.429C260.235 39.262 259.53 42.187 259.53 46.205C259.53 50.293 260.235 53.254 261.645 55.086C263.055 56.919 265.345 57.835 268.517 57.835Z"/><path class="ent-l" transform="translate(0 100)" d="M326.927 72.32C320.231 72.32 315.367 70.628 312.336 67.245C309.305 63.862 307.79 59.28 307.79 53.5L307.79 35.843L301.235 35.843L301.235 21.147L307.79 21.147L307.79 10.891L327.667 6.134L327.667 21.147L339.191 21.147L338.451 35.843L327.667 35.843L327.667 52.02C327.667 54.135 328.195 55.65 329.253 56.566C330.31 57.412 331.931 57.835 334.116 57.835C336.16 57.835 338.24 57.483 340.354 56.778L340.354 69.994C336.619 71.545 332.143 72.32 326.927 72.32Z"/><path class="ent-l" transform="translate(0 100)" d="M345.628 71.263L345.628 1.878L365.505 0.001L365.505 24.213C367.268 23.015 369.453 22.028 372.061 21.253C374.739 20.478 377.594 20.09 380.625 20.09C387.532 20.09 392.572 21.711 395.744 24.953C398.916 28.125 400.502 33.059 400.502 39.755L400.502 71.263L380.519 71.263L380.519 41.236C380.519 38.91 380.026 37.253 379.039 36.266C378.122 35.28 376.431 34.786 373.964 34.786C372.484 34.786 370.933 35.139 369.312 35.843C367.761 36.548 366.492 37.394 365.505 38.381L365.505 71.263L345.628 71.263Z"/><path class="ent-l" transform="translate(0 100)" d="M411.701 14.486L415.555 0.107L434.39 0.107L434.39 7.385L434.39 14.486L411.701 14.486ZM414.513 71.263L414.513 35.632L407.217 35.632L408.909 21.147L434.39 21.147L434.39 71.263L414.513 71.263Z"/><path class="ent-l" transform="translate(0 100)" d="M459.571 72.32C456.399 72.32 453.439 71.756 450.69 70.628C448.012 69.501 445.862 67.738 444.241 65.342C442.619 62.945 441.809 59.914 441.809 56.249C441.809 50.963 443.571 46.875 447.095 43.985C450.62 41.024 455.941 39.544 463.06 39.544L476.065 39.544L476.065 38.592C476.065 36.619 475.255 35.174 473.633 34.258C472.012 33.341 469.157 32.883 465.069 32.883C459.289 32.883 456.437 33.156 450.799 34.918L447.941 23.579C450.479 22.592 453.651 21.781 457.457 21.147C461.263 20.442 465.14 20.09 469.087 20.09C477.052 20.09 483.36 21.711 488.013 24.953C492.665 28.196 494.991 33.341 494.991 40.39L494.991 71.263L477.651 71.263L476.7 67.245C474.937 68.796 472.647 70.029 469.827 70.946C467.078 71.862 463.66 72.32 459.571 72.32ZM466.338 60.69C468.594 60.69 470.497 60.302 472.047 59.527C473.669 58.751 475.008 57.8 476.065 56.672L476.065 50.434L466.444 50.434C462.074 50.434 459.889 52.161 459.889 55.615C459.889 58.998 462.038 60.69 466.338 60.69Z"/><path class="ent-l" transform="translate(0 100)" d="M526.007 89.871C523.54 89.871 520.862 89.765 517.972 89.554C515.082 89.413 512.333 89.131 509.725 88.708C507.187 88.285 505.073 87.792 503.381 87.228L503.381 74.54C505.284 75.175 507.469 75.703 509.936 76.126C512.474 76.549 515.047 76.866 517.655 77.078C520.263 77.289 522.659 77.395 524.844 77.395C528.58 77.395 531.505 77.184 533.62 76.761C535.805 76.408 536.897 75.739 536.897 74.752C536.897 73.906 536.545 73.342 535.84 73.06C535.135 72.849 533.796 72.743 531.822 72.743L518.606 72.743C513.461 72.743 509.478 71.932 506.659 70.311C503.91 68.62 502.535 66.117 502.535 62.804C502.535 58.152 505.108 54.91 510.254 53.077C507.364 51.597 505.249 49.729 503.91 47.474C502.571 45.218 501.901 42.363 501.901 38.91C501.901 32.425 504.086 27.667 508.456 24.636C512.897 21.605 519.276 20.09 527.593 20.09C529.355 20.09 531.197 20.05 533.399 20.05C535.602 20.05 537.254 20.05 538.356 20.05L548.268 20.05L553.224 20.05L557.629 20.05L557.515 33.2L550.854 33.2C552.122 34.821 552.757 36.795 552.757 39.121C552.757 44.267 551.241 48.355 548.21 51.386C545.25 54.346 540.563 55.826 534.148 55.826C533.232 55.826 532.245 55.791 531.188 55.721C530.131 55.58 529.144 55.474 528.228 55.403C526.677 55.544 525.338 55.826 524.21 56.249C523.082 56.672 522.518 57.377 522.518 58.364C522.518 59.069 522.835 59.562 523.47 59.844C524.104 60.055 524.985 60.161 526.113 60.161L537.638 60.161C542.783 60.161 546.836 61.359 549.796 63.756C552.757 66.152 554.237 69.677 554.237 74.329C554.237 79.263 551.946 83.069 547.365 85.748C542.783 88.497 535.664 89.871 526.007 89.871ZM527.699 44.936C530.8 44.936 532.95 44.408 534.148 43.35C535.347 42.293 535.946 40.531 535.946 38.064C535.946 35.597 535.347 33.799 534.148 32.672C532.95 31.544 530.8 30.98 527.699 30.98C524.809 30.98 522.694 31.544 521.355 32.672C520.086 33.729 519.452 35.526 519.452 38.064C519.452 40.46 520.051 42.222 521.249 43.35C522.518 44.408 524.668 44.936 527.699 44.936Z"/><path class="ent-l" transform="translate(0 100)" d="M590.351 72.32C580.342 72.32 572.941 70.1 568.148 65.659C563.425 61.218 561.064 54.734 561.064 46.205C561.064 37.747 563.46 31.297 568.253 26.856C573.047 22.345 580.412 20.09 590.351 20.09C600.36 20.09 607.761 22.345 612.554 26.856C617.418 31.297 619.849 37.747 619.849 46.205C619.849 54.734 617.453 61.218 612.66 65.659C607.867 70.1 600.43 72.32 590.351 72.32ZM590.351 57.835C593.593 57.835 595.919 56.919 597.329 55.086C598.809 53.254 599.549 50.293 599.549 46.205C599.549 42.187 598.809 39.262 597.329 37.429C595.919 35.526 593.593 34.575 590.351 34.575C587.179 34.575 584.888 35.526 583.478 37.429C582.069 39.262 581.364 42.187 581.364 46.205C581.364 50.293 582.069 53.254 583.478 55.086C584.888 56.919 587.179 57.835 590.351 57.835Z"/><path class="ent-l" transform="translate(0 100)" d="M627.297 89.871L627.297 21.147L644.531 21.147L644.531 25.006C646.575 23.385 649.747 22.31 652.144 21.464C654.611 20.548 657.466 20.09 660.708 20.09C668.179 20.09 673.924 21.993 677.942 25.799C682.03 29.535 684.074 35.914 684.074 44.936C684.074 53.888 681.924 60.69 677.624 65.342C673.325 69.994 667.404 72.32 659.862 72.32C654.857 72.32 650.628 71.368 647.174 69.465L647.174 85.748L627.297 89.871ZM654.787 57.835C657.677 57.835 659.897 56.813 661.448 54.769C662.999 52.725 663.774 49.553 663.774 45.253C663.774 41.095 663.034 38.275 661.554 36.795C660.144 35.315 657.959 34.575 654.998 34.575C652.038 34.575 649.43 35.562 647.174 37.535L647.174 55.298C648.302 56.143 649.43 56.778 650.558 57.201C651.686 57.624 653.095 57.835 654.787 57.835Z"/><path class="ent-l" transform="translate(0 100)" d="M710.563 72.32C706.264 72.32 702.211 72.003 698.404 71.368C694.669 70.805 691.708 70.064 689.523 69.148L692.272 55.298C694.739 56.425 694.915 56.884 698.299 57.518C701.753 58.152 704.678 58.47 707.074 58.47C709.612 58.47 711.515 58.399 712.784 58.258C714.123 58.117 714.792 57.518 714.792 56.461C714.792 55.262 713.629 54.346 711.303 53.712C708.977 53.077 706.052 52.161 702.528 50.963C697.946 49.342 694.528 47.438 692.272 45.253C690.017 43.068 688.889 39.896 688.889 35.738C688.889 30.733 690.862 26.892 694.81 24.213C698.757 21.464 704.96 20.09 713.418 20.09C716.66 20.09 720.008 20.337 723.462 20.83C726.916 21.323 729.63 21.887 731.603 22.522L730.54 35.949C728.426 35.033 727.163 34.892 724.625 34.469C722.158 34.046 719.903 33.835 717.859 33.835C715.603 33.835 713.594 33.94 711.832 34.152C710.07 34.363 709.189 34.962 709.189 35.949C709.189 37.077 710.176 37.888 712.149 38.381C714.193 38.874 716.907 39.65 720.29 40.707C724.097 41.835 727.057 43.068 729.172 44.408C731.357 45.747 732.872 47.368 733.718 49.271C734.634 51.174 735.092 53.535 735.092 56.355C735.092 61.43 733.013 65.377 728.854 68.197C724.766 70.946 718.669 72.32 710.563 72.32Z"/></g></svg>
+  <div class="entrada-in">
+    <svg class="entrada-simbolo" viewBox="0 0 704.07 291.05"><defs><mask id="ent-m" maskUnits="userSpaceOnUse" x="-40" y="-40" width="790" height="380"><path class="ent-ziz" d="M17 275.3L686 275.3L351 145L686 18L18 16L319 133" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path class="ent-haste" d="M335.1 8L335.1 283" fill="none" stroke="#fff" stroke-width="36"/></mask></defs><path mask="url(#ent-m)" fill="#0051ba" d="M587.661 290.986C398.721 290.988 210.293 290.977 21.864 291.047C15.469 291.049 10.08 289.676 6.472 283.987C0 273.78 6.367 260.74 18.407 259.626C20.266 259.453 22.152 259.547 24.026 259.547C120.114 259.547 216.203 259.549 312.292 259.553C319.379 259.553 319.416 259.556 319.419 252.555C319.435 220.696 319.361 188.836 319.498 156.978C319.52 152.052 317.979 149.394 313.076 147.567C221.037 113.284 129.067 78.813 37.084 44.379C31.186 42.171 25.283 39.974 19.398 37.729C10.109 34.186 5.945 26.418 3.931 17.539C2.359 10.612 8.228 2.928 15.429 0.959C18.934 0 22.503 0.053 26.082 0.053C242.962 0.048 459.843 0.046 676.724 0.004C684.797 0.003 692.209 1.124 695.984 9.483C700.732 19.995 696.477 29.691 685.105 34.035C638.351 51.895 591.567 69.673 544.79 87.471C495.469 106.236 446.144 124.989 396.825 143.758C396.528 143.871 396.286 144.129 395.721 144.53C397.103 146.251 399.193 146.552 400.961 147.217C446.535 164.347 492.125 181.438 537.721 198.513C586.666 216.842 635.61 235.173 684.582 253.43C690.072 255.476 694.535 258.503 697.34 263.772C704.065 276.405 695.515 290.938 681.196 290.966C650.188 291.027 619.18 290.985 587.661 290.986ZM350.843 198.044C350.847 215.928 350.852 233.812 350.855 251.696C350.857 259.535 350.856 259.549 358.498 259.55C439.401 259.555 520.304 259.555 601.207 259.557C603.873 259.557 606.539 259.557 609.205 259.557C609.267 259.244 609.33 258.932 609.392 258.619C523.516 226.474 437.64 194.328 350.844 161.838C350.844 174.294 350.844 185.658 350.843 198.044ZM357.867 124.598C437.128 94.363 516.389 64.127 596.038 33.744C594.017 31.654 592.212 32.241 590.607 32.24C512.589 32.191 434.57 32.212 356.552 32.075C352.044 32.067 350.738 33.431 350.766 37.902C350.944 65.838 350.845 93.775 350.875 121.712C350.877 123.166 350.369 124.803 351.798 126.07C353.726 126.405 355.378 125.401 357.867 124.598ZM184.589 66.354C229.008 82.985 273.427 99.616 317.79 116.226C319.751 113.673 319.41 111.232 319.412 108.891C319.43 86.068 319.425 63.245 319.421 40.422C319.42 32.209 319.401 32.176 311.184 32.175C241.353 32.171 171.521 32.176 101.689 32.178C99.776 32.178 97.863 32.178 95.95 32.178C95.936 32.509 95.923 32.841 95.909 33.172C125.219 44.146 154.528 55.12 184.589 66.354Z"/><circle class="ent-ponta" cx="17" cy="275.3" r="0" fill="#2f7bff"/></svg>
+    <div class="entrada-nome"><span>othiagops</span></div>
+    <div class="entrada-barra"><i id="barra"></i></div>
+    <div class="entrada-num" id="num">0%</div>
+  </div>
 </div>
+
 
 <button class="rever" id="rever" type="button">Ver a entrada de novo</button>
 <style>.rever{position:fixed;left:16px;bottom:16px;z-index:60;height:40px;padding:0 16px;border-radius:10px;background:var(--azul);color:#fff;font-weight:600;font-size:14px}</style>
@@ -1543,54 +1553,20 @@ function digitar(){
 }
 function comecar(){document.body.classList.add("pronto");observar();digitar()}
 (function entrada(){
-  const html=document.documentElement,box=$("#entrada");
+  const html=document.documentElement;
   if(html.classList.contains("sem-entrada")){comecar();return}
-  html.classList.add("travado","entrando");
-  // curvas do guia de motion: transformar, entrar e sair
-  const bz=(x1,y1,x2,y2)=>{const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
-    const X=t=>((ax*t+bx)*t+cx)*t,dX=t=>(3*ax*t+2*bx)*t+cx;
-    return x=>{let t=x;for(let i=0;i<6;i++){const d=dX(t);if(Math.abs(d)<1e-6)break;t-=(X(t)-x)/d}t=Math.min(1,Math.max(0,t));return((ay*t+by)*t+cy)*t}};
-  const TRA=bz(.83,0,.17,1),ENT=bz(.16,1,.3,1),SAI=bz(.7,0,.84,0);
-  const P=(t,ini,dura,c=TRA)=>t<=ini?0:t>=ini+dura?1:c((t-ini)/dura);
-  const mix=(a,b,k)=>a+(b-a)*k;
-  const q=s=>box.querySelector(s),ziz=q(".ent-ziz"),haste=q(".ent-haste"),ponta=q(".ent-ponta"),gs=q(".ent-gs"),gt=q(".ent-gt"),fundo=q(".ent-fundo"),letras=[...box.querySelectorAll(".ent-l")];
+  html.classList.add("travado");
+  // o traço desenha o símbolo enquanto a porcentagem sobe: zigue-zague e depois a haste, com aceleração suave
+  const box=$("#entrada"),ziz=box.querySelector(".ent-ziz"),haste=box.querySelector(".ent-haste"),ponta=box.querySelector(".ent-ponta");
   const L=ziz.getTotalLength(),LH=haste.getTotalLength();
   ziz.style.strokeDasharray=L+" "+L;ziz.style.strokeDashoffset=L;haste.style.strokeDasharray=LH+" "+LH;haste.style.strokeDashoffset=LH;
-  // medidas do símbolo (unidades do símbolo sozinho) e do nome (unidades do logo completo)
-  const S={cx:351.67,cy:145.52,larg:696,escalaNoLogo:.29735},N={cx:487.16,larg:495.86};
-  const logo=()=>[...document.querySelectorAll(".marca img")].map(i=>i.getBoundingClientRect()).find(r=>r.width>0);
-  // tempos em ms: ponto, traço, haste, nome, voo até o topo
-  const T={ponto:60,traco:220,haste:820,nome:820,voo:1620,fim:2560};
-  let t0=performance.now(),comecou=false;
-  const pular=()=>{const t=performance.now()-t0;if(t<T.voo)t0-=T.voo-t};
-  box.addEventListener("pointerdown",pular);addEventListener("keydown",pular,{once:true});
-  function quadro(agora){
-    const t=agora-t0,vw=innerWidth,vh=innerHeight,R=logo();
-    // traço que desenha o símbolo e a ponta que o conduz
-    const d=P(t,T.traco,760);
-    ziz.style.strokeDashoffset=L*(1-d);
-    const pt=ziz.getPointAtLength(L*d);
-    ponta.setAttribute("cx",pt.x);ponta.setAttribute("cy",pt.y);ponta.setAttribute("r",24*P(t,T.ponto,260,ENT)*(1-P(t,T.traco+700,200,SAI)));
-    haste.style.strokeDashoffset=LH*(1-P(t,T.haste,380,ENT));
-    letras.forEach((l,i)=>l.setAttribute("transform",`translate(0 ${(1-P(t,T.nome+i*30,480,ENT))*100})`));
-    // composição central e destino (o logo do topo)
-    const W=Math.min(300,vw*.56),ci={x:vw/2,y:vh/2-26},respira=1+.03*P(t,1150,450,ENT);
-    const ksI=W/S.larg*respira,ktI=W*.62/N.larg;
-    const kf=R?R.width/735.09:ktI,fx=R?R.left:0,fy=R?R.top:0;
-    const v=P(t,T.voo,880),geo=(a,b)=>a*Math.pow(b/a,v);
-    // símbolo: centro anda em linha reta, escala muda em proporção
-    const ksF=kf*S.escalaNoLogo,ks=geo(ksI,ksF);
-    const sx=mix(ci.x,fx+ksF*S.cx,v),sy=mix(ci.y,fy+ksF*S.cy,v);
-    gs.setAttribute("transform",`translate(${sx-ks*S.cx} ${sy-ks*S.cy}) scale(${ks})`);
-    // nome: sai de baixo do símbolo e encaixa ao lado dele
-    const nI={x:ci.x,y:ci.y+ksI*S.cy+22+ktI*45},nF={x:fx+kf*N.cx,y:fy+kf*45},kt=geo(ktI,kf);
-    const nx=mix(nI.x,nF.x,v),ny=mix(nI.y,nF.y,v);
-    gt.setAttribute("transform",`translate(${nx-kt*N.cx} ${ny-kt*45}) scale(${kt})`);
-    fundo.style.opacity=1-P(t,T.voo+280,620);
-    if(!comecou&&t>=T.voo+360){comecou=true;html.classList.remove("travado");try{sessionStorage.setItem("othiagops-entrou","1")}catch(e){}comecar()}
-    if(t<T.fim)requestAnimationFrame(quadro);else{html.classList.remove("entrando");box.remove()}
-  }
-  requestAnimationFrame(quadro);
+  const num=$("#num"),barra=$("#barra"),t0=performance.now(),dur=1500;
+  const out=x=>1-Math.pow(1-x,3),c=x=>Math.min(1,Math.max(0,x));
+  (function passo(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);num.textContent=Math.round(e*100)+"%";barra.style.transform=`scaleX(${e})`;
+    const z=c((1-(1-k)*(1-k))/.84),h=out(c((k-.6)/.34));
+    ziz.style.strokeDashoffset=L*(1-z);haste.style.strokeDashoffset=LH*(1-h);
+    const p=ziz.getPointAtLength(L*z);ponta.setAttribute("cx",p.x);ponta.setAttribute("cy",p.y);ponta.setAttribute("r",26*c(k*10)*(1-c((k-.58)/.1)));
+    if(k<1)requestAnimationFrame(passo);else setTimeout(()=>{box.classList.add("sai");html.classList.remove("travado");try{sessionStorage.setItem("othiagops-entrou","1")}catch(e){}setTimeout(comecar,250)},200)})(t0);
 })();
 
 /* ---------- página do projeto ---------- */
