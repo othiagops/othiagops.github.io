@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-raiz="../" class="sem-entrada" data-projeto="infograficos-appsec"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjTJRbFkiFd7BK/D6LoQKL2RxiPzqV7r6HXIHnoW8n4=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-7hoE3CXIrwJgaQqhR0EhWRlHhCReAUECOg6wCMFwFGI=' 'sha256-2I6hfeDVEdyTB3/OBK6DWVorNI2KWhKu/1Jb6HMdabk=' 'sha256-a/UzWdr/SM+5C8csG/zkzfb2AoD6kTDsbnh135QNb+o=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjTJRbFkiFd7BK/D6LoQKL2RxiPzqV7r6HXIHnoW8n4=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-mt5rwVN+K1MAKRmEi2a+IdVrXHRZ8bKZvIdNQ8Ipfhk=' 'sha256-2I6hfeDVEdyTB3/OBK6DWVorNI2KWhKu/1Jb6HMdabk=' 'sha256-/dxh4+jpRgW2cf5kjEt/umVAvy+aA/857lzTQmTZ5D8=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <!-- Google tag (Analytics) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-095CH4632M"></script>
 <script>
@@ -91,13 +91,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .entrada-simbolo{width:120px;height:50px;overflow:visible}
 .entrada-simbolo .ent-ziz{stroke-dasharray:2600 2600;stroke-dashoffset:2600}
 .entrada-simbolo .ent-haste{stroke-dasharray:300 300;stroke-dashoffset:300}
-.entrada-nome{overflow:hidden;font:700 clamp(28px,5vw,44px)/1 "Kanit";letter-spacing:-.01em}
+.entrada-nome{overflow:hidden;font:700 clamp(28px,5vw,44px)/1 "Kanit";letter-spacing:-.01em;padding-bottom:.24em;margin-bottom:-.24em}
 .entrada-nome span{display:block;transform:translateY(110%);animation:sobe .9s var(--ease) .45s forwards}
 @keyframes sobe{to{transform:none}}
 .entrada-barra{width:160px;height:2px;background:var(--fio);position:relative;overflow:hidden}
 .entrada-barra i{position:absolute;inset:0;background:var(--azul-claro);transform-origin:left;transform:scaleX(0)}
 .entrada-num{font:500 14px/1 "Kanit";color:var(--suave);letter-spacing:.08em;font-variant-numeric:tabular-nums}
 html.sem-entrada .entrada{display:none}
+/* plano B: se o script não terminar a entrada, a tela some e o conteúdo aparece */
+html.sem-js .entrada{display:none}
+html.sem-js .rv,html.sem-js .fade,html.sem-js .linha>span{opacity:1;transform:none}
 
 /* ---------- Topo ---------- */
 .topo{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,backdrop-filter .4s,transform .5s var(--ease)}
@@ -522,7 +525,9 @@ section{position:relative}
 <script>
 (function(){try{if(localStorage.getItem('othiagops-tema')==='claro')document.documentElement.setAttribute('data-tema','claro')}catch(e){}})();
 (function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var v=null;try{v=sessionStorage.getItem('othiagops-entrou')}catch(e){}if(r||v||/^#projeto-/.test(location.hash)||/\/projeto-[a-z0-9-]+/.test(location.pathname))document.documentElement.classList.add('sem-entrada');})();
+(function(){function confere(){if(document.hidden){setTimeout(confere,1500);return}if(!document.body||!document.body.classList.contains('pronto')){var h=document.documentElement;h.classList.add('sem-js');h.classList.remove('travado')}}setTimeout(confere,6000);})();
 </script>
+<noscript><style>.entrada{display:none}.rv,.fade,.linha>span{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <div class="entrada" id="entrada" aria-hidden="true">
@@ -1579,9 +1584,9 @@ document.documentElement.classList.add("est-js");
 document.querySelectorAll(".esteira").forEach(el=>{const t=el.querySelector(".est-trilha"),seg=parseFloat(t.style.animationDuration)||70;carrossel(el,t,c=>c.meio/(seg*1000),true)});
 /* vídeos tocam só quando visíveis */
 const vistos=new Set();
-const ioVideo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){vistos.add(v);v.preload="auto";if(!painel.classList.contains("aberto"))v.play().catch(()=>{})}else{vistos.delete(v);v.pause()}}),{threshold:.25});
+const ioVideo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){vistos.add(v);if(calmoMov)return;v.preload="auto";if(!painel.classList.contains("aberto"))v.play().catch(()=>{})}else{vistos.delete(v);v.pause()}}),{threshold:.25});
 const ytVistos=new Set();
-function ytLiga(c){if(c.querySelector("iframe")||painel.classList.contains("aberto"))return;const id=c.dataset.ytprev,f=document.createElement("iframe");
+function ytLiga(c){if(calmoMov||c.querySelector("iframe")||painel.classList.contains("aberto"))return;const id=c.dataset.ytprev,f=document.createElement("iframe");
   f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&playsinline=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);
   f.title="";f.tabIndex=-1;f.allow="autoplay; encrypted-media";f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
   f.addEventListener("load",()=>{const oi=()=>{try{f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}',"https://www.youtube-nocookie.com")}catch(_){}};oi();clearInterval(f._oi);f._oi=setInterval(oi,1000);setTimeout(()=>clearInterval(f._oi),10000)});c.appendChild(f)}
@@ -1592,7 +1597,7 @@ window.addEventListener("message",e=>{if(e.origin!=="https://www.youtube-nocooki
 const ioYt=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ytVistos.add(e.target);ytLiga(e.target)}else{ytVistos.delete(e.target);ytDesliga(e.target)}}),{threshold:.25});
 document.querySelectorAll("[data-ytprev]").forEach(c=>ioYt.observe(c));
 function pausaHome(){document.querySelectorAll("video[data-auto]").forEach(v=>v.pause());document.querySelectorAll("[data-ytprev]").forEach(ytDesliga)}
-function retomaHome(){vistos.forEach(v=>v.play().catch(()=>{}));ytVistos.forEach(ytLiga)}
+function retomaHome(){if(!calmoMov)vistos.forEach(v=>v.play().catch(()=>{}));ytVistos.forEach(ytLiga)}
 document.querySelectorAll("video[data-auto]").forEach(v=>ioVideo.observe(v));
 
 /* topo some ao descer, volta ao subir */
