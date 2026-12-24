@@ -23,6 +23,7 @@
 
 - [Eurecar](https://othiagops.github.io/projeto-eurecar): Nosso TCC, aprovado com nota 10: uma plataforma que recomenda carros a partir da sua rotina, e não da marca ou do modelo. (Direção de criação · Marca · Produto, 2026)
 - [Nova8é10](https://othiagops.github.io/projeto-nova8e10): A campanha dos 10 anos da Nova8, que idealizei e acompanhei da primeira ideia ao encerramento, ao longo de 2026. (Campanha institucional · 10 anos, 2026)
+- [Motions da Nova8 com IA](https://othiagops.github.io/projeto-motions-nova8): Cinco motions 2D de até 30 segundos, gerados com IA no Claude em uma noite: o filme da Nova8 e um para cada fabricante parceira, em versão horizontal e vertical. (Motion 2D gerado com IA · 5 filmes de 30 segundos, Dezembro de 2026)
 - [Mind The Sec 2026](https://othiagops.github.io/projeto-mind-the-sec-2026): Minha terceira edição do Mind The Sec: mais de 3 mil pessoas no estande da Nova8 e uma campanha de adoção de patinhos de borracha. (Evento · Ativação de marca, Setembro de 2026)
 - [Evento de Canais 2026](https://othiagops.github.io/projeto-evento-de-canais-2026): A segunda edição do nosso kick-off anual com fabricantes, revendas e parceiros, que organizei com o time durante as comemorações dos 10 anos da Nova8. (Evento corporativo · Marketing de canais, Março de 2026)
 - [Cypher Wrld](https://othiagops.github.io/projeto-cypher-wrld): Um evento de cultura hip-hop criado do zero, que liderei na faculdade: batalhas de rima, dança, moda e cerca de 293 pessoas, com fila na porta. (Evento cultural · Produção, 6 de junho de 2024)
@@ -31,10 +32,9 @@
 
 ## Mais projetos
 
-- [Motions da Nova8 com IA](https://othiagops.github.io/projeto-motions-nova8): Cinco motions 2D de até 30 segundos, gerados com IA no Claude em uma noite: o filme da Nova8 e um para cada fabricante parceira, em versão horizontal e vertical. (Motion 2D gerado com IA · 5 filmes de 30 segundos, Dezembro de 2026)
-- [Design system da Nova8](https://othiagops.github.io/projeto-design-system-nova8): Uma base única com as regras da marca e do site da Nova8, que serve de ponto de partida para cada material novo. (Marca · Design system, Novembro e dezembro de 2026)
 - [Motion Checkmarx One](https://othiagops.github.io/projeto-motion-checkmarx-one): Um motion 2D de 98 segundos, gerado com IA no Claude, que explica o Checkmarx One acompanhando o mesmo achado de segurança, do código à correção. (Motion 2D gerado com IA · Do código à correção, Dezembro de 2026)
 - [Motion Upwind](https://othiagops.github.io/projeto-motion-upwind): Um motion 2D de 80 segundos, gerado com IA no Claude, para apresentar a Upwind, fabricante do portfólio da Nova8. (Motion 2D gerado com IA · Superinteligência em cibersegurança, Dezembro de 2026)
+- [Design system da Nova8](https://othiagops.github.io/projeto-design-system-nova8): Uma base única com as regras da marca e do site da Nova8, que serve de ponto de partida para cada material novo. (Marca · Design system, Novembro e dezembro de 2026)
 - [Carrossel da home 2027](https://othiagops.github.io/projeto-carrossel-home-2027): Um carrossel novo para a home do nova8.com.br em 2027, pensado para não cortar nada do computador ao celular. (Site · Slider Revolution, Dezembro de 2026)
 - [Carrossel: o que faz a Nova8](https://othiagops.github.io/projeto-carrossel-o-que-faz-a-nova8): Seis cards que explicam o que faz um Distribuidor de Valor Agregado e onde a Nova8 entra. (Redes sociais · Carrossel, Dezembro de 2026)
 - [Boas Festas 2026: Árvore de código](https://othiagops.github.io/projeto-boas-festas-2026): Uma árvore de Natal escrita em código, que virou post, motion e capa de Reels para o fim de ano da Nova8. (Campanha de fim de ano · Motion com IA, Dezembro de 2026)
@@ -71,6 +71,7 @@ Thiago Silva (othiagops) is a Junior Marketing Analyst at Nova8 Cybersecurity, a
 
 - [Eurecar](https://othiagops.github.io/en/projeto-eurecar): Our final college project, graded 10/10: a platform that recommends cars based on your routine, not on brand or model. (Creative direction · Brand · Product, 2026)
 - [Nova8é10](https://othiagops.github.io/en/projeto-nova8e10): Nova8's 10th anniversary campaign, which I came up with and followed from the first idea to wrap-up, throughout 2026. (Brand campaign · 10th anniversary, 2026)
+- [Nova8 AI motions](https://othiagops.github.io/en/projeto-motions-nova8): Five 2D motion pieces of up to 30 seconds, generated with AI in Claude in one night: the Nova8 film and one for each vendor partner, in horizontal and vertical versions. (AI-generated 2D motion · 5 films of 30 seconds, December 2026)
 - [Mind The Sec 2026](https://othiagops.github.io/en/projeto-mind-the-sec-2026): My third Mind The Sec: more than 3,000 people at Nova8's booth and a rubber duck adoption campaign. (Event · Brand activation, September 2026)
 - [Channel Partner Event 2026](https://othiagops.github.io/en/projeto-evento-de-canais-2026): The second edition of our annual kick-off with vendors, resellers and partners, which I organized with the team during Nova8's 10th anniversary celebrations. (Corporate event · Channel marketing, March 2026)
 - [Cypher Wrld](https://othiagops.github.io/en/projeto-cypher-wrld): A hip-hop culture event built from scratch that I led in college: rap battles, dance, fashion and about 293 people, with a line out the door. (Cultural event · Production, June 6, 2024)
@@ -79,10 +80,9 @@ Thiago Silva (othiagops) is a Junior Marketing Analyst at Nova8 Cybersecurity, a
 
 ### More projects
 
-- [Nova8 AI motions](https://othiagops.github.io/en/projeto-motions-nova8): Five 2D motion pieces of up to 30 seconds, generated with AI in Claude in one night: the Nova8 film and one for each vendor partner, in horizontal and vertical versions. (AI-generated 2D motion · 5 films of 30 seconds, December 2026)
-- [Nova8 design system](https://othiagops.github.io/en/projeto-design-system-nova8): A single source with the rules for Nova8's brand and website, and the starting point for every new piece. (Brand · Design system, November and December 2026)
 - [Checkmarx One motion](https://othiagops.github.io/en/projeto-motion-checkmarx-one): A 98-second 2D motion piece, generated with AI in Claude, that explains Checkmarx One by following the same security finding from code to fix. (AI-generated 2D motion · From code to fix, December 2026)
 - [Upwind motion](https://othiagops.github.io/en/projeto-motion-upwind): An 80-second 2D motion piece, generated with AI in Claude, to introduce Upwind, a vendor in Nova8's portfolio. (AI-generated 2D motion · Superintelligence in cybersecurity, December 2026)
+- [Nova8 design system](https://othiagops.github.io/en/projeto-design-system-nova8): A single source with the rules for Nova8's brand and website, and the starting point for every new piece. (Brand · Design system, November and December 2026)
 - [Home page carousel 2027](https://othiagops.github.io/en/projeto-carrossel-home-2027): A new carousel for the nova8.com.br home page in 2027, designed so nothing gets cut off from desktop to mobile. (Website · Slider Revolution, December 2026)
 - [Carousel: what Nova8 does](https://othiagops.github.io/en/projeto-carrossel-o-que-faz-a-nova8): Six cards that explain what a Value-Added Distributor does and where Nova8 fits in. (Social media · Carousel, December 2026)
 - [Season's Greetings 2026: Code Tree](https://othiagops.github.io/en/projeto-boas-festas-2026): A Christmas tree written in code that became a post, a motion piece and a Reels cover for Nova8's year-end. (Year-end campaign · AI motion, December 2026)

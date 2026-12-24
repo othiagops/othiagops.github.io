@@ -52,6 +52,14 @@
     <image:image><image:loc>https://othiagops.github.io/img/p/nova8e10-patch.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://othiagops.github.io/projeto-motions-nova8</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/projeto-motions-nova8"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-motions-nova8"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-motions-nova8"/>
+  </url>
+  <url>
     <loc>https://othiagops.github.io/projeto-mind-the-sec-2026</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
@@ -126,23 +134,6 @@
     <image:image><image:loc>https://othiagops.github.io/img/p/ginar-7.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://othiagops.github.io/projeto-motions-nova8</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/projeto-motions-nova8"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-motions-nova8"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-motions-nova8"/>
-  </url>
-  <url>
-    <loc>https://othiagops.github.io/projeto-design-system-nova8</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/projeto-design-system-nova8"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-design-system-nova8"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-design-system-nova8"/>
-    <image:image><image:loc>https://othiagops.github.io/img/p/ds-nova8-base.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://othiagops.github.io/projeto-motion-checkmarx-one</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
@@ -159,6 +150,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-motion-upwind"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-motion-upwind"/>
     <image:image><image:loc>https://othiagops.github.io/img/p/upwind-cenas.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://othiagops.github.io/projeto-design-system-nova8</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/projeto-design-system-nova8"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-design-system-nova8"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-design-system-nova8"/>
+    <image:image><image:loc>https://othiagops.github.io/img/p/ds-nova8-base.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://othiagops.github.io/projeto-carrossel-home-2027</loc>
@@ -448,6 +448,14 @@
     <image:image><image:loc>https://othiagops.github.io/img/p/nova8e10-patch.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://othiagops.github.io/en/projeto-motions-nova8</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/projeto-motions-nova8"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-motions-nova8"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-motions-nova8"/>
+  </url>
+  <url>
     <loc>https://othiagops.github.io/en/projeto-mind-the-sec-2026</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
@@ -522,23 +530,6 @@
     <image:image><image:loc>https://othiagops.github.io/img/p/ginar-7.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://othiagops.github.io/en/projeto-motions-nova8</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/projeto-motions-nova8"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-motions-nova8"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-motions-nova8"/>
-  </url>
-  <url>
-    <loc>https://othiagops.github.io/en/projeto-design-system-nova8</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/projeto-design-system-nova8"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-design-system-nova8"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-design-system-nova8"/>
-    <image:image><image:loc>https://othiagops.github.io/img/p/ds-nova8-base.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://othiagops.github.io/en/projeto-motion-checkmarx-one</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
@@ -555,6 +546,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-motion-upwind"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-motion-upwind"/>
     <image:image><image:loc>https://othiagops.github.io/img/p/upwind-cenas.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://othiagops.github.io/en/projeto-design-system-nova8</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/projeto-design-system-nova8"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/projeto-design-system-nova8"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/projeto-design-system-nova8"/>
+    <image:image><image:loc>https://othiagops.github.io/img/p/ds-nova8-base.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://othiagops.github.io/en/projeto-carrossel-home-2027</loc>
