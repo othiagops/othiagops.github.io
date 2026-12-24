@@ -137,7 +137,7 @@ function fonteIngles() {
   // botões de idioma: no inglês, levam ao português
   for (const a of d.querySelectorAll("[data-idioma]")) {
     a.setAttribute("href", "/"); a.setAttribute("hreflang", "pt-BR"); a.setAttribute("lang", "pt-BR");
-    if (a.id === "idioma") { a.textContent = "PT"; a.setAttribute("title", "Ver em português"); a.setAttribute("aria-label", "Ver o site em português"); }
+    if (a.id === "idioma") { a.textContent = "PT"; a.setAttribute("title", "Ver em português"); a.setAttribute("aria-label", "PT, Ver o site em português"); }
     else { const s = a.querySelector("span"); if (s) s.textContent = "Português"; }
   }
   // caminhos: as páginas em inglês ficam em /en/, um nível abaixo
