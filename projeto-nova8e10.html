@@ -472,6 +472,8 @@ section{position:relative}
 :root[data-tema="claro"] .marca .m-escuro{display:none}
 .marca .m-claro{display:none}
 :root[data-tema="claro"] .marca .m-claro{display:block}
+.marca img,.p-marca img{filter:brightness(0) invert(1)}
+:root[data-tema="claro"] .marca img,:root[data-tema="claro"] .p-marca img{filter:brightness(0)}
 @media (max-width:760px){.tema{width:36px;height:36px}}
 /* ---------- Menu de navegação e voltar ao topo ---------- */
 .menu-vaga{width:40px;height:40px;flex:none}
