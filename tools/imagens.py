@@ -26,4 +26,8 @@ for f in sorted(glob.glob("img/p/*.jpg")):
 # Retrato: versão inteira para o Sobre e uma pequena para o avatar de 52 px do topo (3x, mesma proporção).
 feitas += webp("img/thiago.jpg", "img/thiago.webp")
 webp("img/thiago.jpg", "img/thiago-avatar.webp", tamanho=(156, 999))
+webp("img/thiago.jpg", "img/thiago-avatar-104.webp", tamanho=(104, 999))  # avatar em telas 2x
+# Prévias dos destaques com vídeo no YouTube: versão de 880 px para telas que mostram o card menor (srcset).
+for n in ("nova8e10-video", "mts26-video", "canais26-video"):
+    webp(f"img/p/{n}.jpg", f"img/p/{n}-880.webp", tamanho=(880, 999))
 print(f"{feitas} imagem(ns) convertida(s) para WebP")
