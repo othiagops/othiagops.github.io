@@ -24,6 +24,9 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 process.chdir(RAIZ);
 const SITE = "https://othiagops.github.io";
 const HOJE = new Date().toISOString().slice(0, 10);
+// dateModified do JSON-LD: data, hora e fuso de São Paulo (ISO 8601 completo, como o Google pede).
+// São Paulo não tem horário de verão desde 2019, então o fuso é sempre -03:00.
+const AGORA = new Date(Date.now() - 3 * 3600e3).toISOString().replace(/\.\d+Z$/, "-03:00");
 
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const semTags = s => String(s ?? "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
@@ -354,7 +357,7 @@ function gera(lang, base, r) {
   const ldHome = { "@context": "https://schema.org", "@graph": [
     site,
     { "@type": "ProfilePage", "@id": urlDe(lang) + "#pagina", url: urlDe(lang), name: T.tituloHome, description: T.descHome, inLanguage: I.html,
-      isPartOf: { "@id": SITE + "/#site" }, mainEntity: { "@id": SITE + "/#thiago" }, dateModified: HOJE,
+      isPartOf: { "@id": SITE + "/#site" }, mainEntity: { "@id": SITE + "/#thiago" }, dateModified: AGORA,
       primaryImageOfPage: { "@type": "ImageObject", url: SITE + "/img/og.jpg", width: 1200, height: 630 },
       hasPart: { "@id": urlDe(lang) + "#projetos" } },
     thiago,
@@ -383,7 +386,7 @@ function gera(lang, base, r) {
     const ld = { "@context": "https://schema.org", "@graph": [
       { "@type": "WebPage", "@id": url, url, name: titulo, description: descricao, inLanguage: I.html,
         isPartOf: { "@id": SITE + "/#site" }, author: { "@id": SITE + "/#thiago" }, mainEntity: { "@id": url + "#projeto" },
-        breadcrumb: { "@id": url + "#trilha" }, primaryImageOfPage: img, dateModified: HOJE },
+        breadcrumb: { "@id": url + "#trilha" }, primaryImageOfPage: img, dateModified: AGORA },
       { "@type": "CreativeWork", "@id": url + "#projeto", name: semTags(p.titulo), description: resumo, url,
         genre: semTags(p.tipo) || undefined, keywords: p.tags.map(semTags).join(", ") || undefined,
         dateCreated: anoISO(p), inLanguage: I.html, image: fotos.length ? fotos : [img],
