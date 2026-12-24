@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://othiagops.github.io data:; style-src 'unsafe-inline'; font-src 'self' https://othiagops.github.io; script-src 'sha256-QSn92szz1YjUSBZLK26FJNb76Nfsitb16T4OoDKAvL4='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://othiagops.github.io data:; style-src 'unsafe-inline'; font-src 'self' https://othiagops.github.io; script-src 'sha256-6ppmgUao4eGVqRCO34yTsYKzv1TpotQfjGJgsQGWMbU='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Bark · demonstração</title>
@@ -69,7 +69,7 @@ function vai(k){i=((k%N)+N)%N;pinta();reinicia()}
 document.getElementById("ant").addEventListener("click",function(){vai(i-1)});
 document.getElementById("prox").addEventListener("click",function(){vai(i+1)});
 dots.forEach(function(b,k){b.addEventListener("click",function(){vai(k)})});
-cards.forEach(function(c,k){c.addEventListener("click",function(){if(Math.abs(dx)<6&&k!==i)vai(k)})});
+cards.forEach(function(c,k){c.addEventListener("click",function(){if(Math.abs(dx)<6)vai(k!==i?k:i+1)})});
 document.getElementById("pausa").addEventListener("click",function(){parado=!parado;palco.classList.toggle("parado",parado);palco.classList.toggle("pausado",parado||hover);this.setAttribute("aria-label",parado?"Retomar a troca automática":"Pausar a troca automática");if(parado)clearTimeout(tm);else reinicia()});
 palco.addEventListener("pointerenter",function(e){if(e.pointerType!=="mouse")return;hover=true;palco.classList.add("pausado");clearTimeout(tm)});
 palco.addEventListener("pointerleave",function(e){if(e.pointerType!=="mouse")return;hover=false;palco.classList.toggle("pausado",parado);if(!parado)reinicia()});
