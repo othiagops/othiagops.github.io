@@ -47,7 +47,7 @@
 - [Pôsteres de carros](https://othiagops.github.io/projeto-posters-de-carros): Uma série de pôsteres dos carros que eu amo, pensada para virar quadro ou wallpaper. (Pôsteres e wallpapers, 2023)
 - [Clube de Criação](https://othiagops.github.io/projeto-capsula-clube-de-criacao): Post para o Instagram da Agência Cápsula, da Belas Artes, divulgando as inscrições para embaixador do Clube de Criação. (Carrossel para Instagram, 2023)
 - [Evotech](https://othiagops.github.io/projeto-evotech): Projeto conceitual de identidade visual aplicada a caixas de produto, com a mesma linguagem em todas as peças. (Identidade e embalagens, 2023)
-- [Dom Giolo](https://othiagops.github.io/projeto-dom-giolo): Redesign experimental para uma pizzaria local, com foco em aplicar a marca nas caixas de pizza. (Redesign e caixa de pizza, 2022)
+- [Inspirações](https://othiagops.github.io/projeto-inspiracoes): Meu primeiro trabalho de criação na faculdade: slides com as minhas referências em música, design, moda, tecnologia, fotografia e publicidade. (Apresentação · meu primeiro trabalho na faculdade, 2023)
 
 ## Arquivo: estudos de UI e primeiros trabalhos
 
@@ -56,7 +56,7 @@
 - [Tesla · Landing page](https://othiagops.github.io/projeto-tesla): Estudo de UI: conceito de redesign para a landing page da Tesla. (Landing page, Entre 2020 e 2023)
 - [Progaming Megastore](https://othiagops.github.io/projeto-progaming-megastore): Estudo de UI: redesign do e-commerce da Progaming Megastore, mais moderno e minimalista. (Redesign de e-commerce, Entre 2020 e 2023)
 - [Nike · Landing page](https://othiagops.github.io/projeto-nike): Meu primeiro estudo de UI: uma landing page minimalista para a Nike. (Meu primeiro estudo de UI, Entre 2020 e 2023)
-- [Inspirações](https://othiagops.github.io/projeto-inspiracoes): Meu primeiro trabalho de criação na faculdade: slides com as minhas referências em música, design, moda, tecnologia, fotografia e publicidade. (Apresentação · meu primeiro trabalho na faculdade, 2023)
+- [Dom Giolo](https://othiagops.github.io/projeto-dom-giolo): Redesign experimental para uma pizzaria local, com foco em aplicar a marca nas caixas de pizza. (Redesign e caixa de pizza, 2022)
 - [Socieats](https://othiagops.github.io/projeto-socieats): Projeto empreendedor da escola: uma hamburgueria ligada aos ODS da ONU, em que fiz a identidade visual e os slides. (Identidade e apresentação, 2021)
 
 ## In English
@@ -94,7 +94,7 @@ Thiago Silva (othiagops) is a Junior Marketing Analyst at Nova8 Cybersecurity, a
 - [Car posters](https://othiagops.github.io/en/projeto-posters-de-carros): A series of posters of cars I love, made to be framed or used as wallpapers. (Posters and wallpapers, 2023)
 - [Clube de Criação](https://othiagops.github.io/en/projeto-capsula-clube-de-criacao): An Instagram post for Agência Cápsula, the student agency at Belas Artes, promoting sign-ups to become a Clube de Criação ambassador. (Instagram carousel, 2023)
 - [Evotech](https://othiagops.github.io/en/projeto-evotech): A concept project applying a visual identity to product boxes, with the same visual language across every piece. (Identity and packaging, 2023)
-- [Dom Giolo](https://othiagops.github.io/en/projeto-dom-giolo): An experimental redesign for a local pizzeria, focused on bringing the brand to its pizza boxes. (Redesign and pizza box, 2022)
+- [Inspirations](https://othiagops.github.io/en/projeto-inspiracoes): My first creative project in college: slides with my references in music, design, fashion, technology, photography and advertising. (Presentation · my first project in college, 2023)
 
 ### Archive: UI studies and early work
 
@@ -103,5 +103,5 @@ Thiago Silva (othiagops) is a Junior Marketing Analyst at Nova8 Cybersecurity, a
 - [Tesla · Landing page](https://othiagops.github.io/en/projeto-tesla): UI study: a redesign concept for the Tesla landing page. (Landing page, Between 2020 and 2023)
 - [Progaming Megastore](https://othiagops.github.io/en/projeto-progaming-megastore): UI study: a more modern, minimal redesign of the Progaming Megastore online store. (E-commerce redesign, Between 2020 and 2023)
 - [Nike · Landing page](https://othiagops.github.io/en/projeto-nike): My first UI study: a minimal landing page for Nike. (My first UI study, Between 2020 and 2023)
-- [Inspirations](https://othiagops.github.io/en/projeto-inspiracoes): My first creative project in college: slides with my references in music, design, fashion, technology, photography and advertising. (Presentation · my first project in college, 2023)
+- [Dom Giolo](https://othiagops.github.io/en/projeto-dom-giolo): An experimental redesign for a local pizzeria, focused on bringing the brand to its pizza boxes. (Redesign and pizza box, 2022)
 - [Socieats](https://othiagops.github.io/en/projeto-socieats): A school entrepreneurship project: a burger place tied to the UN Sustainable Development Goals, where I did the visual identity and the slides. (Identity and presentation, 2021)
