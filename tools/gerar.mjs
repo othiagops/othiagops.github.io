@@ -144,6 +144,8 @@ function fonteIngles() {
   const relativo = v => v && !/^(#|\/|[a-z]+:|\.\.\/|projeto-)/i.test(v);
   for (const el of d.querySelectorAll("[src],[href],[poster]"))
     for (const a of ["src", "href", "poster"]) { const v = el.getAttribute(a); if (relativo(v)) el.setAttribute(a, "../" + v); }
+  for (const el of d.querySelectorAll("[srcset]"))
+    el.setAttribute("srcset", el.getAttribute("srcset").split(",").map(c => { const t = c.trim(); return relativo(t) ? "../" + t : t; }).join(", "));
   // links com versão própria em inglês (ex.: o currículo em PDF)
   for (const el of d.querySelectorAll("[data-en-href]")) { el.setAttribute("href", el.getAttribute("data-en-href")); el.removeAttribute("data-en-href"); }
   for (const st of d.querySelectorAll("style"))
