@@ -23,10 +23,45 @@ import { JSDOM, VirtualConsole } from "jsdom";
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 process.chdir(RAIZ);
 const SITE = "https://othiagops.github.io";
-const HOJE = new Date().toISOString().slice(0, 10);
 // dateModified do JSON-LD: data, hora e fuso de São Paulo (ISO 8601 completo, como o Google pede).
 // São Paulo não tem horário de verão desde 2019, então o fuso é sempre -03:00.
 const AGORA = new Date(Date.now() - 3 * 3600e3).toISOString().replace(/\.\d+Z$/, "-03:00");
+
+// ---------- dateModified de cada página: só muda quando o conteúdo da página muda ----------
+// O Google pede para não trocar a data sem mudança real no conteúdo. Cada página (home e projetos, PT e EN)
+// tem uma "digital" do conteúdo: título, descrição, texto visível, textos alternativos, nomes das imagens e
+// vídeos e links externos. Scripts, estilos, CSP e o próprio JSON-LD ficam de fora, então ajuste de código,
+// visual ou desempenho não mexe na data. Digital e data ficam em tools/paginas-datas.json (commitar junto).
+// Página sem entrada no arquivo: herda a data que já estava publicada nela (ou AGORA, se for nova).
+const PAG_ARQ = "tools/paginas-datas.json";
+const PAG_ANT = fs.existsSync(PAG_ARQ) ? JSON.parse(fs.readFileSync(PAG_ARQ, "utf8")) : {};
+const PAG = {};
+const baseMidia = u => String(u).split(/[?#]/)[0].split("/").pop().replace(/\.[a-z0-9]+$/i, "").replace(/-(poster|\d{2,4}|\d+x\d+)$/i, "");
+function digital(...partes) {
+  const pedacos = [];
+  for (const parte of partes) {
+    const h = String(parte ?? "")
+      .replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+      .replace(/<!--[\s\S]*?-->/g, " ");
+    pedacos.push(norm(h.replace(/<[^>]*>/g, " ")));
+    for (const m of h.matchAll(/\balt="([^"]*)"/g)) pedacos.push("alt:" + norm(m[1]));
+    for (const m of h.matchAll(/\b(?:data-)?src="([^"]+)"/g)) pedacos.push("m:" + baseMidia(m[1]));
+    for (const m of h.matchAll(/\bhref="(https?:[^"]+)"/g)) pedacos.push("l:" + m[1]);
+  }
+  return crypto.createHash("sha256").update(pedacos.join("\n"), "utf8").digest("hex").slice(0, 16);
+}
+function dataDaPagina(chave, fp, arquivo) {
+  const ant = PAG_ANT[chave];
+  let data;
+  if (ant && ant.digital === fp) data = ant.data;
+  else if (ant) data = AGORA;
+  else {
+    const velho = fs.existsSync(arquivo) ? (fs.readFileSync(arquivo, "utf8").match(/"dateModified":"(\d{4}-\d\d-\d\dT[^"]+)"/) || [])[1] : null;
+    data = velho || AGORA;
+  }
+  PAG[chave] = { data, digital: fp };
+  return data;
+}
 
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const semTags = s => String(s ?? "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
@@ -354,10 +389,14 @@ function gera(lang, base, r) {
     knowsLanguage: ["pt-BR", "en"],
     sameAs: perfisURL
   };
+  let corpoHome = base;
+  for (const [id, html] of Object.entries(r.pre)) corpoHome = injeta(corpoHome, id, html);
+  corpoHome = (corpoHome.match(/<body\b[\s\S]*<\/body>/) || [corpoHome])[0];
+  const dataHome = dataDaPagina(`${lang}:home`, digital(T.tituloHome, T.descHome, T.ogDesc, corpoHome), I.dir + "index.html");
   const ldHome = { "@context": "https://schema.org", "@graph": [
     site,
     { "@type": "ProfilePage", "@id": urlDe(lang) + "#pagina", url: urlDe(lang), name: T.tituloHome, description: T.descHome, inLanguage: I.html,
-      isPartOf: { "@id": SITE + "/#site" }, mainEntity: { "@id": SITE + "/#thiago" }, dateModified: AGORA,
+      isPartOf: { "@id": SITE + "/#site" }, mainEntity: { "@id": SITE + "/#thiago" }, dateModified: dataHome,
       primaryImageOfPage: { "@type": "ImageObject", url: SITE + "/img/og.jpg", width: 1200, height: 630 },
       hasPart: { "@id": urlDe(lang) + "#projetos" } },
     thiago,
@@ -372,6 +411,11 @@ function gera(lang, base, r) {
   if (I.dir) fs.mkdirSync(I.dir, { recursive: true });
   fs.writeFileSync(I.dir + "index.html", index);
 
+  const datasProjeto = {};
+  for (const p of r.dados.projetos) {
+    datasProjeto[p.slug] = dataDaPagina(`${lang}:${p.slug}`,
+      digital(p.titulo, p.resumo, r.paineis[p.slug]), `${I.dir}projeto-${p.slug}.html`);
+  }
   for (const f of fs.readdirSync(I.dir || ".")) if (/^projeto-[a-z0-9-]+\.html$/.test(f)) fs.unlinkSync(I.dir + f);
   for (const p of r.dados.projetos) {
     const url = urlDe(lang, p.slug);
@@ -386,7 +430,7 @@ function gera(lang, base, r) {
     const ld = { "@context": "https://schema.org", "@graph": [
       { "@type": "WebPage", "@id": url, url, name: titulo, description: descricao, inLanguage: I.html,
         isPartOf: { "@id": SITE + "/#site" }, author: { "@id": SITE + "/#thiago" }, mainEntity: { "@id": url + "#projeto" },
-        breadcrumb: { "@id": url + "#trilha" }, primaryImageOfPage: img, dateModified: AGORA },
+        breadcrumb: { "@id": url + "#trilha" }, primaryImageOfPage: img, dateModified: datasProjeto[p.slug] },
       { "@type": "CreativeWork", "@id": url + "#projeto", name: semTags(p.titulo), description: resumo, url,
         genre: semTags(p.tipo) || undefined, keywords: p.tags.map(semTags).join(", ") || undefined,
         dateCreated: anoISO(p), inLanguage: I.html, image: fotos.length ? fotos : [img],
@@ -435,7 +479,7 @@ const videoXML = v => v ? `    <video:video>
     </video:video>` : "";
 const entrada = (lang, slug, imgs, prio) => `  <url>
     <loc>${xmlEsc(urlDe(lang, slug))}</loc>
-    <lastmod>${HOJE}</lastmod>
+    <lastmod>${PAG[`${lang}:${slug || "home"}`].data.slice(0, 10)}</lastmod>
     <priority>${prio}</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="${xmlEsc(urlDe("pt", slug))}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${xmlEsc(urlDe("en", slug))}"/>
@@ -500,4 +544,6 @@ ${listaLLM("en", porSlugEN, "###")}
 `);
 
 if (datasMudaram) fs.writeFileSync(DATAS_ARQ, JSON.stringify(DATAS, null, 2) + "\n");
+const pagOrdenado = Object.fromEntries(Object.keys(PAG).sort().map(k => [k, PAG[k]]));
+if (JSON.stringify(pagOrdenado) !== JSON.stringify(PAG_ANT)) fs.writeFileSync(PAG_ARQ, JSON.stringify(pagOrdenado, null, 2) + "\n");
 console.log(`Pronto: index.html e en/index.html, ${pt.dados.projetos.length} páginas de projeto em cada idioma, sitemap.xml e llms.txt.`);
