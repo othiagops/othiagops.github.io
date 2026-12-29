@@ -109,6 +109,7 @@ html.sem-entrada .entrada{display:none}
 /* plano B: se o script não terminar a entrada, a tela some e o conteúdo aparece */
 html.sem-js .entrada{display:none}
 html.sem-js .rv,html.sem-js .fade,html.sem-js .linha>span{opacity:1;transform:none}
+html.sem-js[data-projeto] .projeto:not(.aberto){position:relative;transform:none;visibility:visible;z-index:41}
 
 /* ---------- Topo ---------- */
 .topo{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,backdrop-filter .4s,transform .5s var(--ease)}
@@ -546,7 +547,7 @@ section{position:relative}
 (function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var v=null;try{v=sessionStorage.getItem('othiagops-entrou')}catch(e){}if(r||v||/^#projeto-/.test(location.hash)||/\/projeto-[a-z0-9-]+/.test(location.pathname))document.documentElement.classList.add('sem-entrada');})();
 (function(){function confere(){if(document.hidden){setTimeout(confere,1500);return}if(!document.body||!document.body.classList.contains('pronto')){var h=document.documentElement;h.classList.add('sem-js');h.classList.remove('travado')}}setTimeout(confere,6000);})();
 </script>
-<noscript><style>.entrada{display:none}.rv,.fade,.linha>span{opacity:1;transform:none}</style></noscript>
+<noscript><style>.entrada{display:none}.rv,.fade,.linha>span{opacity:1;transform:none}[data-projeto] .projeto{position:relative;transform:none;visibility:visible;z-index:41}[data-projeto] .p-voltar,[data-projeto] .p-marca,.copiar,.tema,.abre-menu{display:none}</style></noscript>
 </head>
 <body>
 <div class="projeto" id="projeto" role="dialog" aria-modal="true" aria-label="Project" tabindex="-1"><!--pre-->
