@@ -48,6 +48,14 @@ Thiago usa IA no dia a dia, principalmente o Claude, e deixa claro o que é dele
 
 O caminho dele: freelancer em design e social media como othiagops (2022 a 2023), quando ajudou a construir do zero a Gina Organizer, que chegou a 75 mil seguidores; estágio de Social Media na Genera (dezembro de 2023 a maio de 2024); estágio de Marketing na Nova8 (junho de 2024 a fevereiro de 2026) e Analista de Marketing Jr. desde fevereiro de 2026. Formou-se em Publicidade e Propaganda pela Belas Artes de São Paulo em 2026.
 
+## Serviços
+
+O que ele oferece, com os projetos que mostram cada um (também como freela):
+- [Partner marketing](https://othiagops.github.io/partner-marketing): Na Nova8, com a Luana Mita, Head de Marketing, e a Lívia, estagiária de marketing, trabalho com as fabricantes parceiras e os canais: crio peças e vídeos com cada fabricante, organizo o kick-off anual com fabricantes, revendas e parceiros e cuido do relacionamento com eles nos eventos.
+- [Marketing B2B para cibersegurança](https://othiagops.github.io/marketing-b2b-ciberseguranca): Na Nova8, distribuidora de soluções de cibersegurança, escrevo os artigos do blog, trabalho SEO, AEO e GEO, e-mail e landing pages no RD Station e o site em WordPress e Elementor.
+- [Eventos B2B](https://othiagops.github.io/eventos-b2b): Com o time de Marketing da Nova8, a Luana Mita, Head de Marketing, e a Lívia, estagiária de marketing, cuidei de ativações, materiais, comunicação e operação de estande em três edições do Mind The Sec e organizei o Evento de Canais. A montagem dos estandes é da montadora da T2.ag, e vídeo e fotos são da Palma Content, produtora contratada.
+- [Branding e design](https://othiagops.github.io/branding-e-design): Idealizei a Nova8é10, montei o design system da Nova8 com o Claude, fiz a direção de criação da Eurecar no TCC e criei identidades como a da Gina Organizer.
+
 ## Contato
 
 - Site: https://othiagops.github.io/ (em inglês: https://othiagops.github.io/en/)
@@ -113,6 +121,13 @@ Thiago Silva (othiagops), Junior Marketing Analyst at Nova8 Cybersecurity in Sã
 - How do you do event marketing? At [Mind The Sec 2026](https://othiagops.github.io/en/projeto-mind-the-sec-2026) he worked with Nova8's Marketing team (Luana Mita, Head of Marketing, and Lívia, marketing intern) on activations, materials, communication before, during and after, and booth operations: over 3,000 visitors in three days. The booth was built by the partner agency T2.ag's contractor; video and photos by Palma Content, a production company Nova8 hired. At the [Channel Partner Event 2026](https://othiagops.github.io/en/projeto-evento-de-canais-2026), Nova8's annual kick-off with vendors, resellers and partners, he organized suppliers, materials, schedule and on-site operations with Luana Mita, Head of Marketing, and the Channels team: about 60 people and 8 awards.
 - How do you use AI in marketing? He mainly uses Claude. Nova8's 2D motions ([Checkmarx One](https://othiagops.github.io/en/projeto-motion-checkmarx-one), [Upwind](https://othiagops.github.io/en/projeto-motion-upwind), [five 30-second films](https://othiagops.github.io/en/projeto-motions-nova8)) were AI-generated with Claude from his references, prompts and tests; he organized [Nova8's design system](https://othiagops.github.io/en/projeto-design-system-nova8) with Claude; this portfolio was also built with Claude.
 - How do you start in marketing? His path: freelance design and social media as othiagops (2022 to 2023), helping build Gina Organizer to 75k followers; Social Media intern at Genera (December 2023 to May 2024); Marketing intern at Nova8 (June 2024 to February 2026) and Junior Marketing Analyst since February 2026.
+
+### Services
+
+- [Partner marketing](https://othiagops.github.io/en/partner-marketing): At Nova8, with Luana Mita, Head of Marketing, and Lívia, marketing intern, I work with our partner vendors and channel partners: I create pieces and videos with each vendor, organize the annual kick-off with vendors, resellers and partners, and look after those relationships at events.
+- [B2B marketing for cybersecurity](https://othiagops.github.io/en/marketing-b2b-ciberseguranca): At Nova8, a cybersecurity solutions distributor, I write the blog articles and work on SEO, AEO and GEO, email and landing pages in RD Station, and the WordPress and Elementor website.
+- [B2B events](https://othiagops.github.io/en/eventos-b2b): With Nova8's Marketing team, Luana Mita, Head of Marketing, and Lívia, marketing intern, I handled activations, materials, communication and booth operations at three editions of Mind The Sec and organized the Channel Partner Event. The booths were built by the partner agency T2.ag's contractor, and the videos and photos are by Palma Content, a production company we hired.
+- [Branding and design](https://othiagops.github.io/en/branding-e-design): I came up with Nova8é10, built Nova8's design system with Claude, led creative direction for Eurecar, our final project, and created identities such as Gina Organizer's.
 
 - Portfolio in English: https://othiagops.github.io/en/
 - Email: othiagops@gmail.com

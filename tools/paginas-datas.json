@@ -52,8 +52,8 @@
     "digital": "82ba2093fc1d1147"
   },
   "en:home": {
-    "data": "2026-12-29T19:42:06-03:00",
-    "digital": "0203cd6cca8f9563"
+    "data": "2026-12-29T19:56:08-03:00",
+    "digital": "f128d4bba6552183"
   },
   "en:idnty": {
     "data": "2026-12-28T22:10:32-03:00",
@@ -119,6 +119,22 @@
     "data": "2026-12-28T22:10:32-03:00",
     "digital": "c8c083aa679ec361"
   },
+  "en:servico-branding-e-design": {
+    "data": "2026-12-29T19:56:08-03:00",
+    "digital": "a382d79406f790f2"
+  },
+  "en:servico-eventos-b2b": {
+    "data": "2026-12-29T19:56:08-03:00",
+    "digital": "256abc26e6c8652d"
+  },
+  "en:servico-marketing-b2b-ciberseguranca": {
+    "data": "2026-12-29T19:56:08-03:00",
+    "digital": "c50f6f5fe939d092"
+  },
+  "en:servico-partner-marketing": {
+    "data": "2026-12-29T19:56:08-03:00",
+    "digital": "2ba13145a292d8a9"
+  },
   "en:socieats": {
     "data": "2026-12-28T22:10:32-03:00",
     "digital": "5b7ef700be9b75a4"
@@ -180,8 +196,8 @@
     "digital": "5ae1fe28c5a0e18e"
   },
   "pt:home": {
-    "data": "2026-12-29T19:39:17-03:00",
-    "digital": "865c96a607fa2097"
+    "data": "2026-12-29T19:56:08-03:00",
+    "digital": "ffb5334a1db58508"
   },
   "pt:idnty": {
     "data": "2026-12-28T22:10:32-03:00",
@@ -246,6 +262,22 @@
   "pt:progaming-megastore": {
     "data": "2026-12-28T22:10:32-03:00",
     "digital": "58aea3dfdc8aff69"
+  },
+  "pt:servico-branding-e-design": {
+    "data": "2026-12-29T19:56:08-03:00",
+    "digital": "92c618fb7ec4074d"
+  },
+  "pt:servico-eventos-b2b": {
+    "data": "2026-12-29T19:56:08-03:00",
+    "digital": "9fde2cea17899a83"
+  },
+  "pt:servico-marketing-b2b-ciberseguranca": {
+    "data": "2026-12-29T19:56:08-03:00",
+    "digital": "08b6b4a18997cc33"
+  },
+  "pt:servico-partner-marketing": {
+    "data": "2026-12-29T19:56:08-03:00",
+    "digital": "d0f5de3a424e7bfa"
   },
   "pt:socieats": {
     "data": "2026-12-28T22:10:32-03:00",

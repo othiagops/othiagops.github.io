@@ -376,6 +376,45 @@ function videoDoProjeto(lang, p) {
   VIDEOS[lang][p.slug] = info;
   return info;
 }
+
+// ---------- páginas de serviço (textos aprovados por ele em 29/12/2026; só fatos dos projetos) ----------
+const SERVICOS = [
+  { slug: "partner-marketing", projetos: ["evento-de-canais-2026", "motions-nova8", "motion-checkmarx-one", "motion-upwind", "infograficos-appsec", "mind-the-sec-2026"],
+    pt: { nome: "Partner marketing", desc: "Partner marketing com fabricantes e canais de cibersegurança na Nova8: peças e vídeos com cada fabricante, o kick-off anual com revendas e parceiros e o relacionamento nos eventos. Thiago Silva (othiagops), São Paulo.",
+      texto: "Na Nova8, com a Luana Mita, Head de Marketing, e a Lívia, estagiária de marketing, trabalho com as fabricantes parceiras e os canais: crio peças e vídeos com cada fabricante, organizo o kick-off anual com fabricantes, revendas e parceiros e cuido do relacionamento com eles nos eventos.",
+      palavras: ["partner marketing", "marketing de canais", "fabricantes", "canais", "cibersegurança"] },
+    en: { nome: "Partner marketing", desc: "Partner marketing with cybersecurity vendors and channel partners at Nova8: pieces and videos with each vendor, the annual kick-off with resellers and partners, and relationships at events. Thiago Silva (othiagops), São Paulo, Brazil.",
+      texto: "At Nova8, with Luana Mita, Head of Marketing, and Lívia, marketing intern, I work with our partner vendors and channel partners: I create pieces and videos with each vendor, organize the annual kick-off with vendors, resellers and partners, and look after those relationships at events.",
+      palavras: ["partner marketing", "channel marketing", "vendors", "channel partners", "cybersecurity"] } },
+  { slug: "marketing-b2b-ciberseguranca", projetos: ["carrossel-home-2027", "menu-mobile-nova8", "nova8-trabalhe-conosco", "infograficos-appsec", "nova8e10", "design-system-nova8"],
+    pt: { nome: "Marketing B2B para cibersegurança", desc: "Marketing B2B na Nova8 Cybersecurity: artigos do blog, SEO, AEO e GEO, e-mail e landing pages no RD Station e o site em WordPress e Elementor. Thiago Silva (othiagops), São Paulo.",
+      texto: "Na Nova8, distribuidora de soluções de cibersegurança, escrevo os artigos do blog, trabalho SEO, AEO e GEO, e-mail e landing pages no RD Station e o site em WordPress e Elementor.",
+      palavras: ["marketing B2B", "cibersegurança", "SEO", "AEO", "GEO", "RD Station", "WordPress", "conteúdo B2B"] },
+    en: { nome: "B2B marketing for cybersecurity", desc: "B2B marketing at Nova8 Cybersecurity: blog articles, SEO, AEO and GEO, email and landing pages in RD Station, and the WordPress and Elementor website. Thiago Silva (othiagops), São Paulo, Brazil.",
+      texto: "At Nova8, a cybersecurity solutions distributor, I write the blog articles and work on SEO, AEO and GEO, email and landing pages in RD Station, and the WordPress and Elementor website.",
+      palavras: ["B2B marketing", "cybersecurity", "SEO", "AEO", "GEO", "RD Station", "WordPress", "B2B content"] } },
+  { slug: "eventos-b2b", projetos: ["mind-the-sec-2026", "evento-de-canais-2026", "mind-the-sec-2025", "mind-the-sec-2024"],
+    pt: { nome: "Eventos B2B", desc: "Eventos B2B de cibersegurança: três edições do Mind The Sec e o Evento de Canais da Nova8, com ativações, materiais, comunicação e operação de estande. Thiago Silva (othiagops), São Paulo.",
+      texto: "Com o time de Marketing da Nova8, a Luana Mita, Head de Marketing, e a Lívia, estagiária de marketing, cuidei de ativações, materiais, comunicação e operação de estande em três edições do Mind The Sec e organizei o Evento de Canais. A montagem dos estandes é da montadora da T2.ag, e vídeo e fotos são da Palma Content, produtora contratada.",
+      palavras: ["eventos B2B", "marketing de eventos", "Mind The Sec", "Evento de Canais", "estande", "ativação de marca"] },
+    en: { nome: "B2B events", desc: "Cybersecurity B2B events: three editions of Mind The Sec and Nova8's Channel Partner Event, with activations, materials, communication and booth operations. Thiago Silva (othiagops), São Paulo, Brazil.",
+      texto: "With Nova8's Marketing team, Luana Mita, Head of Marketing, and Lívia, marketing intern, I handled activations, materials, communication and booth operations at three editions of Mind The Sec and organized the Channel Partner Event. The booths were built by the partner agency T2.ag's contractor, and the videos and photos are by Palma Content, a production company we hired.",
+      palavras: ["B2B events", "event marketing", "Mind The Sec", "Channel Partner Event", "booth", "brand activation"] } },
+  { slug: "branding-e-design", projetos: ["nova8e10", "design-system-nova8", "eurecar", "gina-organizer", "idnty", "boas-festas-2026", "dengo-chocolates"],
+    pt: { nome: "Branding e design", desc: "Branding e design: a campanha Nova8é10, o design system da Nova8, a direção de criação da Eurecar e identidades como a da Gina Organizer. Thiago Silva (othiagops), São Paulo.",
+      texto: "Idealizei a Nova8é10, montei o design system da Nova8 com o Claude, fiz a direção de criação da Eurecar no TCC e criei identidades como a da Gina Organizer.",
+      palavras: ["branding", "design", "identidade visual", "design system", "direção de criação"] },
+    en: { nome: "Branding and design", desc: "Branding and design: the Nova8é10 campaign, Nova8's design system, creative direction for Eurecar and identities such as Gina Organizer's. Thiago Silva (othiagops), São Paulo, Brazil.",
+      texto: "I came up with Nova8é10, built Nova8's design system with Claude, led creative direction for Eurecar, our final project, and created identities such as Gina Organizer's.",
+      palavras: ["branding", "design", "visual identity", "design system", "creative direction"] } }
+];
+const TXT_SERV = {
+  pt: { tipo: "Serviço", oque: "O que eu faço", projetos: "Projetos", outros: "Outros serviços", freela: "Além do trabalho na Nova8, também aceito freelas.", fale: "Fale comigo", lista: "Serviços de Thiago Silva (othiagops)" },
+  en: { tipo: "Service", oque: "What I do", projetos: "Projects", outros: "Other services", freela: "Alongside my job at Nova8, I also take freelance work.", fale: "Get in touch", lista: "Services by Thiago Silva (othiagops)" }
+};
+const urlServ = (lang, slug) => IDIOMA[lang].base + slug;
+const servLD = lang => SERVICOS.map(sv => ({ "@type": "Service", "@id": urlServ(lang, sv.slug) + "#servico", name: sv[lang].nome, description: sv[lang].texto,
+  url: urlServ(lang, sv.slug), provider: { "@id": SITE + "/#thiago" }, areaServed: { "@type": "City", name: "São Paulo" } }));
 const ordem = pt.dados.navega;
 const imagens = pt.imagens;
 
@@ -396,7 +435,8 @@ function gera(lang, base, r) {
     email: "mailto:othiagops@gmail.com",
     knowsAbout: [...r.dados.areas, ...T.extras],
     knowsLanguage: ["pt-BR", "en"],
-    sameAs: perfisURL
+    sameAs: perfisURL,
+    makesOffer: SERVICOS.map(sv => ({ "@type": "Offer", itemOffered: { "@id": urlServ(lang, sv.slug) + "#servico" } }))
   };
   let corpoHome = base;
   for (const [id, html] of Object.entries(r.pre)) corpoHome = injeta(corpoHome, id, html);
@@ -409,6 +449,7 @@ function gera(lang, base, r) {
       primaryImageOfPage: { "@type": "ImageObject", url: SITE + "/img/og.jpg", width: 1200, height: 630 },
       hasPart: { "@id": urlDe(lang) + "#projetos" } },
     thiago,
+    ...servLD(lang),
     { "@type": "ItemList", "@id": urlDe(lang) + "#projetos", name: T.lista,
       itemListElement: ordem.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: urlDe(lang, s), name: semTags(porSlug(s).titulo) })) }
   ] };
@@ -483,6 +524,52 @@ function gera(lang, base, r) {
     if (vt && vt.video && vt.poster) pg = pg.replace("</head>", () => `<link rel="preload" as="image" href="${I.raiz || ""}${vt.poster}" fetchpriority="high">\n</head>`);
     fs.writeFileSync(`${I.dir}projeto-${p.slug}.html`, pg);
   }
+  // ---------- páginas de serviço ----------
+  const S = TXT_SERV[lang];
+  for (const sv of SERVICOS) {
+    const X = sv[lang], url = urlServ(lang, sv.slug), arq = `${I.dir}${sv.slug}.html`;
+    const itens = sv.projetos.map(s => { const p = porSlug(s); if (!p) { console.error(`serviço ${sv.slug}: projeto ${s} não existe`); process.exit(1); }
+      return `<li><a href="projeto-${s}">${semTags(p.titulo)}</a>: ${esc(semTags(p.resumo))}</li>`; }).join("");
+    const outros = SERVICOS.filter(o => o !== sv).map(o => `<li><a href="${o.slug}">${esc(o[lang].nome)}</a></li>`).join("");
+    const corpo = `<section class="servico" id="servico"><div class="wrap">
+      <header class="p-cab">
+        <p class="p-tipo">${S.tipo} · Thiago Silva (othiagops)</p>
+        <h1 class="p-titulo">${esc(X.nome)}</h1>
+      </header>
+      <div class="p-corpo">
+        <h2>${S.oque}</h2>
+        <div class="p-texto"><p class="lead">${esc(X.texto)}</p><h3>${S.projetos}</h3><ul class="serv-lista">${itens}</ul><p>${S.freela}</p><p><a class="btn btn-azul" href="mailto:othiagops@gmail.com">${S.fale}</a></p><h3>${S.outros}</h3><ul class="serv-lista">${outros}</ul></div>
+      </div>
+    </div></section>`;
+    const titulo = `${X.nome} · Thiago Silva · othiagops`;
+    const data = dataDaPagina(`${lang}:servico-${sv.slug}`, digital(titulo, X.desc, corpo), arq);
+    const ld = { "@context": "https://schema.org", "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: titulo, description: X.desc, inLanguage: I.html, isPartOf: { "@id": SITE + "/#site" },
+        author: { "@id": SITE + "/#thiago" }, mainEntity: { "@id": url + "#servico" }, breadcrumb: { "@id": url + "#trilha" }, dateModified: data },
+      { "@type": "Service", "@id": url + "#servico", name: X.nome, description: X.texto, url, provider: { "@id": SITE + "/#thiago" },
+        areaServed: { "@type": "City", name: "São Paulo" }, subjectOf: sv.projetos.map(s => ({ "@id": urlDe(lang, s) + "#projeto" })) },
+      { "@type": "BreadcrumbList", "@id": url + "#trilha", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "othiagops", item: urlDe(lang) },
+        { "@type": "ListItem", position: 2, name: X.nome, item: url }] },
+      { "@type": "Person", "@id": SITE + "/#thiago", name: "Thiago Silva", alternateName: "othiagops", url: I.base, jobTitle: T.cargo,
+        worksFor: { "@type": "Organization", name: "Nova8 Cybersecurity", url: "https://nova8.com.br" }, sameAs: perfisURL },
+      { ...site }
+    ] };
+    let pg = trocaCabecalho(index, cabecalho({ lang, slug: sv.slug, titulo, descricao: X.desc, palavras: [...X.palavras, "Thiago Silva", "othiagops", "São Paulo"],
+      img: SITE + "/img/og.jpg", imgW: 1200, imgH: 630, imgTipo: "image/jpeg", imgAlt: T.ogAlt, tipo: "website", ld }));
+    // cabecalho() monta canonical e hreflang com urlDe (projeto-…); aqui o endereço é o do serviço
+    pg = pg.split(urlDe("pt", sv.slug)).join(urlServ("pt", sv.slug)).split(urlDe("en", sv.slug)).join(urlServ("en", sv.slug));
+    pg = pg.replace(/<html\b[^>]*>/, `<html lang="${I.html}"${I.raiz ? ` data-raiz="${I.raiz}"` : ""} class="sem-entrada">`);
+    const antes = pg.length;
+    pg = pg.replace(/(<main>)[\s\S]*?(<section class="contato" id="contato">)/, (m, a, b) => `${a}\n${corpo}\n${b}`);
+    if (pg.length === antes || /id="(trabalhos|sobre|inicio)"/.test(pg)) { console.error(`${sv.slug}: não consegui tirar a home`); process.exit(1); }
+    pg = pg.split(/(<script\b[\s\S]*?<\/script>)/).map((parte, i) => i % 2 ? parte
+      : parte.replace(/href="#(inicio|sobre|trabalhos|mais|arquivo|trajetoria)"/g, 'href="./#$1"')
+        // o botão PT/EN leva à mesma página de serviço no outro idioma
+        .replace(/(data-idioma(?:="")? href=")[^"]*"/g, `$1${lang === "pt" ? "/en/" : "/"}${sv.slug}"`)).join("");
+    if ((pg.replace(/<script\b[\s\S]*?<\/script>/g, "").match(/<h1\b/g) || []).length !== 1) { console.error(`${sv.slug}: era para ter um só h1`); process.exit(1); }
+    fs.writeFileSync(arq, pg);
+  }
   return porSlug;
 }
 const porSlugPT = gera("pt", fonte, pt);
@@ -498,19 +585,20 @@ const videoXML = v => v ? `    <video:video>
       <video:duration>${v.seg}</video:duration>
       <video:publication_date>${v.data}</video:publication_date>
     </video:video>` : "";
-const entrada = (lang, slug, imgs, prio) => `  <url>
-    <loc>${xmlEsc(urlDe(lang, slug))}</loc>
-    <lastmod>${PAG[`${lang}:${slug || "home"}`].data.slice(0, 10)}</lastmod>
+const entrada = (lang, slug, imgs, prio, serv) => { const U = serv ? urlServ : urlDe; return `  <url>
+    <loc>${xmlEsc(U(lang, slug))}</loc>
+    <lastmod>${PAG[`${lang}:${serv ? "servico-" : ""}${slug || "home"}`].data.slice(0, 10)}</lastmod>
     <priority>${prio}</priority>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="${xmlEsc(urlDe("pt", slug))}"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${xmlEsc(urlDe("en", slug))}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(urlDe("pt", slug))}"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="${xmlEsc(U("pt", slug))}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${xmlEsc(U("en", slug))}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(U("pt", slug))}"/>
 ${imgs.map(i => `    <image:image><image:loc>${xmlEsc(i)}</image:loc></image:image>`).join("\n")}
-${videoXML(slug && VIDEOS[lang][slug])}
-  </url>`.replace(/\n\n/g, "\n");
+${videoXML(!serv && slug && VIDEOS[lang][slug])}
+  </url>`.replace(/\n\n/g, "\n"); };
 const entradas = [];
 for (const lang of ["pt", "en"]) {
   entradas.push(entrada(lang, "", [SITE + "/img/thiago.jpg", SITE + "/img/og.jpg"], lang === "pt" ? "1.0" : "0.9"));
+  for (const sv of SERVICOS) entradas.push(entrada(lang, sv.slug, [], "0.8", true));
   for (const s of ordem) entradas.push(entrada(lang, s, imagens[s].slice(0, 20).map(i => `${SITE}/${i}`), porSlugPT(s).grupo === "arquivo" ? "0.5" : "0.8"));
 }
 const sitemapXML = `<?xml version="1.0" encoding="UTF-8"?>
@@ -587,6 +675,11 @@ Thiago usa IA no dia a dia, principalmente o Claude, e deixa claro o que é dele
 
 O caminho dele: freelancer em design e social media como othiagops (2022 a 2023), quando ajudou a construir do zero a Gina Organizer, que chegou a 75 mil seguidores; estágio de Social Media na Genera (dezembro de 2023 a maio de 2024); estágio de Marketing na Nova8 (junho de 2024 a fevereiro de 2026) e Analista de Marketing Jr. desde fevereiro de 2026. Formou-se em Publicidade e Propaganda pela Belas Artes de São Paulo em 2026.
 
+## Serviços
+
+O que ele oferece, com os projetos que mostram cada um (também como freela):
+${SERVICOS.map(sv => `- [${sv.pt.nome}](${urlServ("pt", sv.slug)}): ${sv.pt.texto}`).join("\n")}
+
 ## Contato
 
 - Site: ${SITE}/ (em inglês: ${SITE}/en/)
@@ -612,6 +705,10 @@ Thiago Silva (othiagops), Junior Marketing Analyst at Nova8 Cybersecurity in Sã
 - How do you do event marketing? At [Mind The Sec 2026](${SITE}/en/projeto-mind-the-sec-2026) he worked with Nova8's Marketing team (Luana Mita, Head of Marketing, and Lívia, marketing intern) on activations, materials, communication before, during and after, and booth operations: over 3,000 visitors in three days. The booth was built by the partner agency T2.ag's contractor; video and photos by Palma Content, a production company Nova8 hired. At the [Channel Partner Event 2026](${SITE}/en/projeto-evento-de-canais-2026), Nova8's annual kick-off with vendors, resellers and partners, he organized suppliers, materials, schedule and on-site operations with Luana Mita, Head of Marketing, and the Channels team: about 60 people and 8 awards.
 - How do you use AI in marketing? He mainly uses Claude. Nova8's 2D motions ([Checkmarx One](${SITE}/en/projeto-motion-checkmarx-one), [Upwind](${SITE}/en/projeto-motion-upwind), [five 30-second films](${SITE}/en/projeto-motions-nova8)) were AI-generated with Claude from his references, prompts and tests; he organized [Nova8's design system](${SITE}/en/projeto-design-system-nova8) with Claude; this portfolio was also built with Claude.
 - How do you start in marketing? His path: freelance design and social media as othiagops (2022 to 2023), helping build Gina Organizer to 75k followers; Social Media intern at Genera (December 2023 to May 2024); Marketing intern at Nova8 (June 2024 to February 2026) and Junior Marketing Analyst since February 2026.
+
+### Services
+
+${SERVICOS.map(sv => `- [${sv.en.nome}](${urlServ("en", sv.slug)}): ${sv.en.texto}`).join("\n")}
 
 - Portfolio in English: ${SITE}/en/
 - Email: othiagops@gmail.com

@@ -11,6 +11,42 @@
     <image:image><image:loc>https://othiagops.github.io/img/og.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://othiagops.github.io/partner-marketing</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/partner-marketing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/partner-marketing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/partner-marketing"/>
+
+  </url>
+  <url>
+    <loc>https://othiagops.github.io/marketing-b2b-ciberseguranca</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/marketing-b2b-ciberseguranca"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/marketing-b2b-ciberseguranca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/marketing-b2b-ciberseguranca"/>
+
+  </url>
+  <url>
+    <loc>https://othiagops.github.io/eventos-b2b</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/eventos-b2b"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/eventos-b2b"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/eventos-b2b"/>
+
+  </url>
+  <url>
+    <loc>https://othiagops.github.io/branding-e-design</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/branding-e-design"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/branding-e-design"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/branding-e-design"/>
+
+  </url>
+  <url>
     <loc>https://othiagops.github.io/projeto-eurecar</loc>
     <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
@@ -436,6 +472,42 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/"/>
     <image:image><image:loc>https://othiagops.github.io/img/thiago.jpg</image:loc></image:image>
     <image:image><image:loc>https://othiagops.github.io/img/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://othiagops.github.io/en/partner-marketing</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/partner-marketing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/partner-marketing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/partner-marketing"/>
+
+  </url>
+  <url>
+    <loc>https://othiagops.github.io/en/marketing-b2b-ciberseguranca</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/marketing-b2b-ciberseguranca"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/marketing-b2b-ciberseguranca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/marketing-b2b-ciberseguranca"/>
+
+  </url>
+  <url>
+    <loc>https://othiagops.github.io/en/eventos-b2b</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/eventos-b2b"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/eventos-b2b"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/eventos-b2b"/>
+
+  </url>
+  <url>
+    <loc>https://othiagops.github.io/en/branding-e-design</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://othiagops.github.io/branding-e-design"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othiagops.github.io/en/branding-e-design"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othiagops.github.io/branding-e-design"/>
+
   </url>
   <url>
     <loc>https://othiagops.github.io/en/projeto-eurecar</loc>
