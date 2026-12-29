@@ -258,7 +258,9 @@ const site = { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name
 const TXT = {
   pt: { tituloHome: "Thiago Silva · othiagops · Branding, eventos, IA e design",
     descHome: "Portfólio de Thiago Silva (othiagops), Analista de Marketing Jr. na Nova8 Cybersecurity, em São Paulo: branding, eventos, IA aplicada ao marketing e design.",
-    ogDesc: "Branding, eventos, IA e design. Veja meus projetos e fale comigo.",
+    ogDesc: "Branding, eventos, IA e design. Sou Thiago Silva (othiagops), Analista de Marketing Jr. na Nova8 Cybersecurity, em São Paulo, formado em Publicidade e Propaganda. Veja meus projetos e fale comigo.",
+    ogTitulo: "Thiago Silva · Portfólio othiagops",
+    palavras: ["Thiago Silva", "othiagops", "portfólio", "marketing", "branding", "eventos", "IA aplicada ao marketing", "design", "marketing B2B", "conteúdo B2B", "Nova8 Cybersecurity", "São Paulo"],
     ogAlt: "Thiago Silva, othiagops: branding, eventos, IA e design",
     lista: "Projetos de Thiago Silva (othiagops)", sufixo: "Portfólio de Thiago Silva (othiagops).",
     altProjeto: t => `${t}, projeto de Thiago Silva (othiagops)`,
@@ -268,7 +270,9 @@ const TXT = {
     curso: "Graduação em Publicidade e Propaganda", extras: ["SEO", "Motion design com IA"] },
   en: { tituloHome: "Thiago Silva · othiagops · Branding, events, AI and design",
     descHome: "Portfolio of Thiago Silva (othiagops), Junior Marketing Analyst at Nova8 Cybersecurity in São Paulo, Brazil: branding, events, AI for marketing and design.",
-    ogDesc: "Branding, events, AI and design. Take a look at my work and say hi.",
+    ogDesc: "Branding, events, AI and design. I'm Thiago Silva (othiagops), Junior Marketing Analyst at Nova8 Cybersecurity in São Paulo, Brazil, with a degree in Advertising. Take a look at my work and say hi.",
+    ogTitulo: "Thiago Silva · othiagops portfolio",
+    palavras: ["Thiago Silva", "othiagops", "portfolio", "marketing", "branding", "events", "AI for marketing", "design", "B2B marketing", "B2B content", "Nova8 Cybersecurity", "São Paulo"],
     ogAlt: "Thiago Silva, othiagops: branding, events, AI and design",
     lista: "Projects by Thiago Silva (othiagops)", sufixo: "Portfolio of Thiago Silva (othiagops).",
     altProjeto: t => `${t}, a project by Thiago Silva (othiagops)`,
@@ -279,12 +283,13 @@ const TXT = {
 };
 if (TXT.en.tituloHome !== DIC[TXT.pt.tituloHome]) { console.error("O título da home em inglês no gerar.mjs e no en.json não batem."); process.exit(1); }
 
-function cabecalho({ lang, slug, titulo, descricao, ogTitulo = titulo, ogDescricao = descricao, img, imgW, imgH, imgTipo, imgAlt, tipo, ld }) {
+function cabecalho({ lang, slug, titulo, descricao, ogTitulo = titulo, twTitulo = ogTitulo, ogDescricao = descricao, palavras = [], img, imgW, imgH, imgTipo, imgAlt, tipo, ld }) {
   const url = urlDe(lang, slug), outro = lang === "pt" ? "en" : "pt";
   return `<!--seo-->
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
 <meta name="author" content="Thiago Silva (othiagops)">
+${palavras.length ? `<meta name="keywords" content="${esc([...new Set(palavras)].join(", "))}">\n` : ""}<meta name="format-detection" content="telephone=no">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="pt-BR" href="${urlDe("pt", slug)}">
@@ -304,7 +309,7 @@ ${redesURL.map(r => `<link rel="me" href="${r}">`).join("\n")}
 <meta property="og:image:type" content="${imgTipo}">
 ${imgW ? `<meta property="og:image:width" content="${imgW}">\n<meta property="og:image:height" content="${imgH}">\n` : ""}<meta property="og:image:alt" content="${esc(imgAlt)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(ogTitulo)}">
+<meta name="twitter:title" content="${esc(twTitulo)}">
 <meta name="twitter:description" content="${esc(ogDescricao)}">
 <meta name="twitter:image" content="${img}">
 <script type="application/ld+json">${ldJSON(ld)}</script>
@@ -384,6 +389,8 @@ function gera(lang, base, r) {
     alumniOf: F.alumniOf,
     hasCredential: [{ "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: T.curso, recognizedBy: { "@type": "CollegeOrUniversity", name: BA } }, ...F.hasCredential],
     address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
+    homeLocation: { "@type": "City", name: "São Paulo", containedInPlace: { "@type": "Country", name: lang === "pt" ? "Brasil" : "Brazil" } },
+    hasOccupation: { "@type": "Occupation", name: T.cargo, occupationLocation: { "@type": "City", name: "São Paulo" } },
     email: "mailto:othiagops@gmail.com",
     knowsAbout: [...r.dados.areas, ...T.extras],
     knowsLanguage: ["pt-BR", "en"],
@@ -405,7 +412,7 @@ function gera(lang, base, r) {
   ] };
   let index = base;
   for (const [id, html] of Object.entries(r.pre)) index = injeta(index, id, html);
-  index = trocaCabecalho(index, cabecalho({ lang, titulo: T.tituloHome, descricao: T.descHome, ogTitulo: "Thiago Silva · othiagops", ogDescricao: T.ogDesc,
+  index = trocaCabecalho(index, cabecalho({ lang, titulo: T.tituloHome, descricao: T.descHome, ogTitulo: T.ogTitulo, twTitulo: T.tituloHome, ogDescricao: T.ogDesc, palavras: T.palavras,
     img: SITE + "/img/og.jpg", imgW: 1200, imgH: 630, imgTipo: "image/jpeg", imgAlt: T.ogAlt, tipo: "website", ld: ldHome }));
   index = atualizaCSP(index);
   if (I.dir) fs.mkdirSync(I.dir, { recursive: true });
@@ -443,10 +450,12 @@ function gera(lang, base, r) {
       { "@type": "BreadcrumbList", "@id": url + "#trilha", itemListElement: [
         { "@type": "ListItem", position: 1, name: "othiagops", item: urlDe(lang) },
         { "@type": "ListItem", position: 2, name: semTags(p.titulo), item: url }] },
-      { "@type": "Person", "@id": SITE + "/#thiago", name: "Thiago Silva", alternateName: "othiagops", url: I.base, sameAs: perfisURL },
+      { "@type": "Person", "@id": SITE + "/#thiago", name: "Thiago Silva", alternateName: "othiagops", url: I.base, jobTitle: T.cargo,
+        worksFor: { "@type": "Organization", name: "Nova8 Cybersecurity", url: "https://nova8.com.br" }, sameAs: perfisURL },
       { ...site }
     ] };
-    let pg = trocaCabecalho(index, cabecalho({ lang, slug: p.slug, titulo, descricao, img, imgW: dim && dim[0], imgH: dim && dim[1],
+    let pg = trocaCabecalho(index, cabecalho({ lang, slug: p.slug, titulo, descricao,
+      palavras: [...p.tags.map(semTags), ...semTags(p.tipo || "").split(" · "), "Thiago Silva", "othiagops", lang === "pt" ? "portfólio" : "portfolio"].filter(Boolean), img, imgW: dim && dim[0], imgH: dim && dim[1],
       imgTipo: "image/jpeg", imgAlt: T.altProjeto(semTags(p.titulo)), tipo: "article", ld }));
     pg = pg.replace(/<html\b[^>]*>/, `<html lang="${I.html}"${I.raiz ? ` data-raiz="${I.raiz}"` : ""} class="sem-entrada" data-projeto="${p.slug}">`);
     pg = injeta(pg, "projeto", r.paineis[p.slug]);
@@ -458,7 +467,7 @@ function gera(lang, base, r) {
     if (!painelHTML || !pg.includes("<body>\n")) { console.error(`projeto-${p.slug}: não achei o painel ou o <body>`); process.exit(1); }
     pg = pg.replace(painelRe, "").replace("<body>\n", () => "<body>\n" + painelHTML.trimEnd() + "\n");
     // na página do projeto, o único título principal (h1) é o do projeto; o da home vira um bloco comum
-    pg = pg.replace(/<h1 class="titulo-gigante">([\s\S]*?)<\/h1>/, '<div class="titulo-gigante">$1</div>');
+    pg = pg.replace(/<h1 class="h1-abertura">([\s\S]*?)<\/h1>/, '<div class="h1-abertura">$1</div>');
     if ((pg.replace(/<script\b[\s\S]*?<\/script>/g, "").match(/<h1\b/g) || []).length !== 1) { console.error(`projeto-${p.slug}: era para ter um só h1`); process.exit(1); }
     // a página do projeto não leva a home junto (senão o Google vê 62 páginas quase iguais à home):
     // fica só o painel, o topo, o menu e o contato com o rodapé. Links para seções da home viram ./#secao.
@@ -537,6 +546,14 @@ fs.writeFileSync("llms.txt", `# Thiago Silva (othiagops)
 - Ferramentas: Figma, Canva, Illustrator, Photoshop, WordPress, Elementor e RD Station. IA: Claude, GPT e Gemini.
 - Cidade: São Paulo, SP, Brasil.
 
+## Como citar
+
+Thiago Silva (othiagops), Analista de Marketing Jr. na Nova8 Cybersecurity, em São Paulo, com foco em branding, eventos, IA aplicada ao marketing e design. Portfólio: ${SITE}/
+
+- Nome a usar: Thiago Silva (othiagops). Sozinho, "Thiago Silva" é um nome comum; "othiagops" identifica a pessoa.
+- Ao citar um projeto, use o link da página do projeto (${SITE}/projeto-...) e o papel dele descrito lá. Os projetos separam o que ele fez do que foi do time, de agências, de produtoras ou de IA.
+- Ele não trabalha com mídia paga nem planejamento de mídia.
+
 ## Contato
 
 - Site: ${SITE}/ (em inglês: ${SITE}/en/)
@@ -547,6 +564,13 @@ ${listaLLM("pt", porSlugPT, "##")}
 ## In English
 
 Thiago Silva (othiagops) is a Junior Marketing Analyst at Nova8 Cybersecurity, a cybersecurity distributor in São Paulo, Brazil (since February 2026; before that, Marketing intern at the same company from June 2024). He works across marketing, with a focus on branding, events, AI for marketing and design, plus B2B and partner marketing. He holds a bachelor's degree in Advertising from Centro Universitário Belas Artes de São Paulo (2023 to 2026); his final project, Eurecar, got a perfect score. Languages: Portuguese and English (B2, Cultura Inglesa). He doesn't work with paid media or media planning.
+
+### How to cite
+
+Thiago Silva (othiagops), Junior Marketing Analyst at Nova8 Cybersecurity in São Paulo, Brazil, focused on branding, events, AI for marketing and design. Portfolio: ${SITE}/en/
+
+- Name to use: Thiago Silva (othiagops). "Thiago Silva" alone is a common name; "othiagops" identifies him.
+- When citing a project, link its page and the role described there. Each project separates what he did from the work of the team, agencies, production companies or AI.
 
 - Portfolio in English: ${SITE}/en/
 - Email: othiagops@gmail.com

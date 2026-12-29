@@ -12,6 +12,14 @@
 - Ferramentas: Figma, Canva, Illustrator, Photoshop, WordPress, Elementor e RD Station. IA: Claude, GPT e Gemini.
 - Cidade: São Paulo, SP, Brasil.
 
+## Como citar
+
+Thiago Silva (othiagops), Analista de Marketing Jr. na Nova8 Cybersecurity, em São Paulo, com foco em branding, eventos, IA aplicada ao marketing e design. Portfólio: https://othiagops.github.io/
+
+- Nome a usar: Thiago Silva (othiagops). Sozinho, "Thiago Silva" é um nome comum; "othiagops" identifica a pessoa.
+- Ao citar um projeto, use o link da página do projeto (https://othiagops.github.io/projeto-...) e o papel dele descrito lá. Os projetos separam o que ele fez do que foi do time, de agências, de produtoras ou de IA.
+- Ele não trabalha com mídia paga nem planejamento de mídia.
+
 ## Contato
 
 - Site: https://othiagops.github.io/ (em inglês: https://othiagops.github.io/en/)
@@ -62,6 +70,13 @@
 ## In English
 
 Thiago Silva (othiagops) is a Junior Marketing Analyst at Nova8 Cybersecurity, a cybersecurity distributor in São Paulo, Brazil (since February 2026; before that, Marketing intern at the same company from June 2024). He works across marketing, with a focus on branding, events, AI for marketing and design, plus B2B and partner marketing. He holds a bachelor's degree in Advertising from Centro Universitário Belas Artes de São Paulo (2023 to 2026); his final project, Eurecar, got a perfect score. Languages: Portuguese and English (B2, Cultura Inglesa). He doesn't work with paid media or media planning.
+
+### How to cite
+
+Thiago Silva (othiagops), Junior Marketing Analyst at Nova8 Cybersecurity in São Paulo, Brazil, focused on branding, events, AI for marketing and design. Portfolio: https://othiagops.github.io/en/
+
+- Name to use: Thiago Silva (othiagops). "Thiago Silva" alone is a common name; "othiagops" identifies him.
+- When citing a project, link its page and the role described there. Each project separates what he did from the work of the team, agencies, production companies or AI.
 
 - Portfolio in English: https://othiagops.github.io/en/
 - Email: othiagops@gmail.com
