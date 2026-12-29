@@ -29,7 +29,7 @@ def url_de(arquivo):
     a = arquivo.strip()
     if re.fullmatch(r"cv/[^/]+\.pdf", a):
         return f"{SITE}/{a}"
-    m = re.fullmatch(r"(en/)?(index|projeto-[a-z0-9-]+)\.html", a)
+    m = re.fullmatch(r"(en/)?([a-z0-9-]+)\.html", a)  # home, projetos e serviços; o sitemap filtra o resto
     if not m:
         return None
     u = f"{SITE}/{m.group(1) or ''}{'' if m.group(2) == 'index' else m.group(2)}"
