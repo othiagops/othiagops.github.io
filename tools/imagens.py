@@ -39,4 +39,13 @@ for f in sorted(glob.glob("img/p/*.jpg")):
         if w.size[0] <= 1000:
             continue
     webp(f, d, tamanho=(800, 99999))
+# E de 480 px, para fotos em grade de 2 ou 3 colunas no computador (srcset800 no index.html).
+for f in sorted(glob.glob("img/p/*.jpg")):
+    d = f[:-4] + "-480.webp"
+    if os.path.exists(d) and os.path.getmtime(d) >= os.path.getmtime(f):
+        continue
+    with Image.open(f[:-4] + ".webp") as w:
+        if w.size[0] <= 1000:
+            continue
+    webp(f, d, tamanho=(480, 99999))
 print(f"{feitas} imagem(ns) convertida(s) para WebP")
