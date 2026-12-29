@@ -101,7 +101,7 @@ function rodar(html, url) {
     navega: NAVEGA.map(p=>p.slug), apelidos: APELIDOS, dim: DIM, redes: REDES, areas: AREAS
   })`));
   const pre = {};
-  for (const id of ["atalhos", "obras", "grade", "lista-arquivo", "btn-email", "redes"]) pre[id] = d.getElementById(id).innerHTML;
+  for (const id of ["atalhos", "obras", "grade", "lista-arquivo", "btn-email", "redes", "faixa"]) pre[id] = d.getElementById(id).innerHTML;
   const paineis = {}, imagens = {};
   for (const p of dados.projetos) {
     w.abrir(p.slug);
