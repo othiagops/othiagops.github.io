@@ -445,6 +445,8 @@ section{position:relative}
 .proximo:hover b .ico{transform:translateX(12px) rotate(-45deg)}
 @media (max-width:760px){.proximo b{gap:12px}.proximo b .ico{margin-right:6px}.proximo:hover b .ico{transform:translateX(4px) rotate(-45deg)}}
 .projeto{overflow-x:hidden}
+/* texto do topo do projeto (tipo, título, ficha, Sobre o projeto) aparece já pronto, sem fade (pedido dele, Dec 29) */
+.p-cab .rv,.p-corpo>.rv{opacity:1;transform:none;transition:none}
 @media (max-width:760px){.p-titulo{font-size:clamp(38px,12vw,100px)}}
 @media (max-width:860px){.p-ficha{grid-template-columns:1fr 1fr}.p-corpo{grid-template-columns:1fr}.g-linha.c3>.g-item{width:calc((100% - var(--gg))/2)}}
 @media (max-width:560px){.g-linha.c2>.g-item{width:100%}}
