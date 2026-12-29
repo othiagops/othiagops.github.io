@@ -467,6 +467,9 @@ function gera(lang, base, r) {
     if (pg.length === antes || /id="(trabalhos|sobre|inicio)"/.test(pg)) { console.error(`projeto-${p.slug}: não consegui tirar a home`); process.exit(1); }
     pg = pg.split(/(<script\b[\s\S]*?<\/script>)/).map((parte, i) => i % 2 ? parte
       : parte.replace(/href="#(inicio|sobre|trabalhos|mais|arquivo|trajetoria)"/g, 'href="./#$1"')).join("");
+    // o pôster do vídeo do topo é o maior elemento da página (LCP): o navegador já pede com prioridade alta
+    const vt = p.topo;
+    if (vt && vt.video && vt.poster) pg = pg.replace("</head>", () => `<link rel="preload" as="image" href="${I.raiz || ""}${vt.poster}" fetchpriority="high">\n</head>`);
     fs.writeFileSync(`${I.dir}projeto-${p.slug}.html`, pg);
   }
   return porSlug;
