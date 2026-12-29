@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="sem-entrada" data-projeto="disney-plus">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u5OXWPNVQOtUrcSrFR2T9LrR9/+w6o+I/5QRXKirVOs=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-mt5rwVN+K1MAKRmEi2a+IdVrXHRZ8bKZvIdNQ8Ipfhk=' 'sha256-2JwgAjaaIfEhFhQkDG3IHAMLgSprxFRXT/Sg0jYOXh4=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u5OXWPNVQOtUrcSrFR2T9LrR9/+w6o+I/5QRXKirVOs=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-mt5rwVN+K1MAKRmEi2a+IdVrXHRZ8bKZvIdNQ8Ipfhk=' 'sha256-T6llB0OPUGFq0RsiUINvrQUbFdiAVy+vxQ4jtU7KLNo=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <!-- Google tag (Analytics) -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1563,7 +1563,10 @@ if(slugInicial){
 const POS="othiagops-pos";
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 let posGuardada=null;
-if(tipoNav==="reload"){try{posGuardada=JSON.parse(sessionStorage.getItem(POS)||"null")}catch(e){}}
+// o que vem do sessionStorage é só lido de volta como números e um slug que existe na lista de projetos
+function limpaPos(o){if(!o||typeof o!=="object")return null;const n=v=>{v=Math.round(Number(v));return isFinite(v)&&v>0?v:0};
+  const pr=PROJETOS.find(x=>x.slug===o.s);return {y:n(o.y),p:n(o.p),s:pr?pr.slug:""}}
+if(tipoNav==="reload"){try{posGuardada=limpaPos(JSON.parse(sessionStorage.getItem(POS)||"null"))}catch(e){}}
 function guardaPos(){if(saindo)return;try{sessionStorage.setItem(POS,JSON.stringify({y:Math.round(scrollY),p:painel.classList.contains("aberto")?Math.round(painel.scrollTop):0,s:painel.classList.contains("aberto")?atual:""}))}catch(e){}}
 let tGuarda=0;const agGuarda=()=>{clearTimeout(tGuarda);tGuarda=setTimeout(guardaPos,150)};
 addEventListener("scroll",agGuarda,{passive:true});painel.addEventListener("scroll",agGuarda,{passive:true});
