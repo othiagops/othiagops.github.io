@@ -420,7 +420,7 @@ function gera(lang, base, r) {
   for (const p of r.dados.projetos) {
     const url = urlDe(lang, p.slug);
     const resumo = semTags(p.resumo);
-    const titulo = `${semTags(p.titulo)} · othiagops`;
+    const titulo = `${semTags(p.titulo)} · Thiago Silva · othiagops`;
     const descricao = `${resumo} ${T.sufixo}`;
     const capaJpg = p.capa && fs.existsSync(`img/p/${p.capa}.jpg`) ? `img/p/${p.capa}.jpg` : null;
     const img = capaJpg ? `${SITE}/${capaJpg}` : `${SITE}/img/og.jpg`;
