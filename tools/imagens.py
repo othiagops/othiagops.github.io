@@ -30,4 +30,13 @@ webp("img/thiago.jpg", "img/thiago-avatar-104.webp", tamanho=(104, 999))  # avat
 # Prévias dos destaques com vídeo no YouTube: versão de 880 px para telas que mostram o card menor (srcset).
 for n in ("nova8e10-video", "mts26-video", "canais26-video"):
     webp(f"img/p/{n}.jpg", f"img/p/{n}-880.webp", tamanho=(880, 999))
+# Fotos da galeria com mais de 1000 px: versão de 800 px para telas que as mostram menores (srcset800 no index.html).
+for f in sorted(glob.glob("img/p/*.jpg")):
+    d = f[:-4] + "-800.webp"
+    if os.path.exists(d) and os.path.getmtime(d) >= os.path.getmtime(f):
+        continue
+    with Image.open(f[:-4] + ".webp") as w:
+        if w.size[0] <= 1000:
+            continue
+    webp(f, d, tamanho=(800, 99999))
 print(f"{feitas} imagem(ns) convertida(s) para WebP")
