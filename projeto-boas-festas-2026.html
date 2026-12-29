@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="sem-entrada" data-projeto="boas-festas-2026">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u5OXWPNVQOtUrcSrFR2T9LrR9/+w6o+I/5QRXKirVOs=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-mt5rwVN+K1MAKRmEi2a+IdVrXHRZ8bKZvIdNQ8Ipfhk=' 'sha256-lYt010LJ4DYysJVZps0+fpqDD94RC2zXwl9NsoHz3mk=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u5OXWPNVQOtUrcSrFR2T9LrR9/+w6o+I/5QRXKirVOs=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-mt5rwVN+K1MAKRmEi2a+IdVrXHRZ8bKZvIdNQ8Ipfhk=' 'sha256-2JwgAjaaIfEhFhQkDG3IHAMLgSprxFRXT/Sg0jYOXh4=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <!-- Google tag (Analytics) -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1242,7 +1242,7 @@ const destaques = PROJETOS.filter(p=>p.grupo==="destaque");
       <p class="obra-meta">${meta(p)}</p>
       <p class="obra-resumo">${p.resumo}</p>
       <ul class="tags">${p.tags.map(t=>`<li>${t}</li>`).join("")}</ul>
-      <a class="ver" href="projeto-${p.slug}">${tr("Ver projeto")} ${ico('arrow-right-line')}</a>
+      <a class="ver" href="projeto-${p.slug}" aria-label="${tr("Ver projeto")} ${p.titulo}">${tr("Ver projeto")} ${ico('arrow-right-line')}</a>
     </div>
   </article>`).join("");
 
