@@ -414,7 +414,7 @@ function gera(lang, base, r) {
   const datasProjeto = {};
   for (const p of r.dados.projetos) {
     datasProjeto[p.slug] = dataDaPagina(`${lang}:${p.slug}`,
-      digital(p.titulo, p.resumo, r.paineis[p.slug]), `${I.dir}projeto-${p.slug}.html`);
+      digital(p.titulo, p.resumo, r.paineis[p.slug], "pagina-sem-home"), `${I.dir}projeto-${p.slug}.html`);
   }
   for (const f of fs.readdirSync(I.dir || ".")) if (/^projeto-[a-z0-9-]+\.html$/.test(f)) fs.unlinkSync(I.dir + f);
   for (const p of r.dados.projetos) {
@@ -460,6 +460,13 @@ function gera(lang, base, r) {
     // na página do projeto, o único título principal (h1) é o do projeto; o da home vira um bloco comum
     pg = pg.replace(/<h1 class="titulo-gigante">([\s\S]*?)<\/h1>/, '<div class="titulo-gigante">$1</div>');
     if ((pg.replace(/<script\b[\s\S]*?<\/script>/g, "").match(/<h1\b/g) || []).length !== 1) { console.error(`projeto-${p.slug}: era para ter um só h1`); process.exit(1); }
+    // a página do projeto não leva a home junto (senão o Google vê 62 páginas quase iguais à home):
+    // fica só o painel, o topo, o menu e o contato com o rodapé. Links para seções da home viram ./#secao.
+    const antes = pg.length;
+    pg = pg.replace(/(<main>)[\s\S]*?(<section class="contato" id="contato">)/, "$1\n$2");
+    if (pg.length === antes || /id="(trabalhos|sobre|inicio)"/.test(pg)) { console.error(`projeto-${p.slug}: não consegui tirar a home`); process.exit(1); }
+    pg = pg.split(/(<script\b[\s\S]*?<\/script>)/).map((parte, i) => i % 2 ? parte
+      : parte.replace(/href="#(inicio|sobre|trabalhos|mais|arquivo|trajetoria)"/g, 'href="./#$1"')).join("");
     fs.writeFileSync(`${I.dir}projeto-${p.slug}.html`, pg);
   }
   return porSlug;

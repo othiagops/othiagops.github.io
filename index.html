@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u5OXWPNVQOtUrcSrFR2T9LrR9/+w6o+I/5QRXKirVOs=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-mt5rwVN+K1MAKRmEi2a+IdVrXHRZ8bKZvIdNQ8Ipfhk=' 'sha256-zldadAOOZ7VdGZWnuOJ8eVOYGZim3zUVONcqS57ZKAA=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u5OXWPNVQOtUrcSrFR2T9LrR9/+w6o+I/5QRXKirVOs=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-mt5rwVN+K1MAKRmEi2a+IdVrXHRZ8bKZvIdNQ8Ipfhk=' 'sha256-f8o90g2XezykxcIi+i8BOqOUusNi4wxDMseMoTbJLT0=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <!-- Google tag (Analytics) -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1412,6 +1412,9 @@ const TEXTOS = {"nova8-trabalhe-conosco":{"descricao":[{"lead":"A página Trabal
 
 /* ---------- utilidades ---------- */
 const $ = s => document.querySelector(s);
+// Nas páginas de projeto (projeto-*.html) a home não vem junto: só o painel, o topo e o contato.
+const HOME=!!document.getElementById("trabalhos");
+let saindo=false;
 const src = n => R+"img/p/"+n+".webp";
 const dim = n => DIM[n] ? `width="${DIM[n][0]}" height="${DIM[n][1]}"` : "";
 const imgTag = (n,alt,extra='') => `<img src="${src(n)}" ${dim(n)} alt="${alt}" loading="lazy" decoding="async" ${extra}>`;
@@ -1448,10 +1451,10 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-idioma]");
 // O currículo em PDF tem uma versão por idioma (pasta cv/).
 const CV=R+(window.I18N?"cv/thiago-silva-resume.pdf":"cv/thiago-silva-curriculo.pdf");
 const ATALHOS=[REDES[0],REDES[1],{nome:tr("Trajetória"),url:"#trajetoria",icone:"route-line"},{nome:tr("Currículo"),url:CV,icone:"file-download-line"},...REDES.slice(2)];
-$("#atalhos").innerHTML = ATALHOS.map(r=>`<a class="chip" href="${r.url}" ${/^http|\.pdf$/.test(r.url)?'target="_blank" rel="noopener"':''}>${ico(r.icone)}${r.nome}</a>`).join("") +
+($("#atalhos")||{}).innerHTML = ATALHOS.map(r=>`<a class="chip" href="${r.url}" ${/^http|\.pdf$/.test(r.url)?'target="_blank" rel="noopener"':''}>${ico(r.icone)}${r.nome}</a>`).join("") +
   `<a class="chip" href="#trabalhos">${ico('arrow-down-line')}${tr("Ver trabalhos")}</a>`;
 const faixaUm = AREAS.map(a=>`<span>${a}<img src="${R}img/othiagops-simbolo-azul.svg" alt="" width="44" height="18"></span>`).join("");
-$("#faixa").innerHTML = faixaUm+faixaUm;
+($("#faixa")||{}).innerHTML = faixaUm+faixaUm;
 /* carrosséis (faixa de palavras e esteiras dos cards): andam sozinhos, mas dá para arrastar com o mouse,
    deslizar com o dedo e girar com a roda do mouse. Um arrasto não conta como clique no card. */
 const calmoMov=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1485,7 +1488,7 @@ function carrossel(caixa,trilho,velAuto,pausaNoMouse){
   return c;
 }
 (function(){let ant=performance.now();(function anda(t){const dt=Math.max(0,Math.min(64,t-ant));ant=t;for(const c of CARROSSEIS)c.passo(dt);requestAnimationFrame(anda)})(ant)})();
-carrossel($(".faixa"),$("#faixa"),()=>.045);
+if(HOME)carrossel($(".faixa"),$("#faixa"),()=>.045);
 $("#btn-email").innerHTML = ico('mail-line')+"othiagops@gmail.com";
 const textoCopiar = ico('file-copy-line')+tr("Copiar e-mail");
 $("#copiar").innerHTML = textoCopiar;
@@ -1530,7 +1533,7 @@ const ytPrevHTML = (g,extra='') => `<div class="yt-prev" data-ytprev="${g.yt}" a
 const PREV880 = ["nova8e10-video","mts26-video","canais26-video"];
 const srcsetDest = n => PREV880.includes(n) ? `srcset="${src(n+'-880')} 880w, ${src(n)} 1280w" sizes="(max-width:900px) calc(100vw - 40px), 60vw"` : "";
 const destaques = PROJETOS.filter(p=>p.grupo==="destaque");
-$("#obras").innerHTML = destaques.map((p,i)=>`
+($("#obras")||{}).innerHTML = destaques.map((p,i)=>`
   <article class="obra" data-slug="${p.slug}">
     <a class="obra-midia mascara${(p.video||ytDoCard(p))?' tem-video':''}${p.contem?' contem':''}" href="projeto-${p.slug}" aria-label="${(p.video||ytDoCard(p)||p.esteiraVideos)?tr("Vídeo: ver projeto"):tr("Ver projeto")} ${p.titulo}">
       <div class="moldura">${p.video
@@ -1555,7 +1558,7 @@ const vertical = ar => {const m=String(ar||"").split("/").map(Number);return m.l
 const listaMais = PROJETOS.filter(p=>p.grupo==="mais");
 const ehWide = p => {if(p.esteiraVideos)return false;const v=videoCard(p);return v?String(v.ar)==="16/9":!!ytDoCard(p)};
 const largos = listaMais.map(ehWide);
-$("#grade").innerHTML = listaMais.map((p,i)=>{const v=p.esteiraVideos?null:videoCard(p),y=v?null:ytDoCard(p),par=i^1,w=largos[i]?((par>=listaMais.length||largos[par])?' wide':' wide-m'):'';return `
+($("#grade")||{}).innerHTML = listaMais.map((p,i)=>{const v=p.esteiraVideos?null:videoCard(p),y=v?null:ytDoCard(p),par=i^1,w=largos[i]?((par>=listaMais.length||largos[par])?' wide':' wide-m'):'';return `
   <a class="card rv" href="projeto-${p.slug}">
     <div class="card-midia${v&&vertical(v.ar)?' contem':''}${w}">${v
       ? `<video src="${R}${v.video}" poster="${v.poster?R+mini(v.poster):""}" muted loop playsinline preload="none" data-auto aria-hidden="true"></video><span class="selo-video"><i></i>${tr("Vídeo")}</span>`
@@ -1563,7 +1566,7 @@ $("#grade").innerHTML = listaMais.map((p,i)=>{const v=p.esteiraVideos?null:video
     <div class="card-rodape"><div><h3>${p.titulo}</h3><p>${[p.tipo,quando(p)].filter(Boolean).join(" · ")}</p></div>${ico('arrow-right-up-line')}</div>
   </a>`}).join("");
 
-$("#lista-arquivo").innerHTML = PROJETOS.filter(p=>p.grupo==="arquivo").map(p=>`
+($("#lista-arquivo")||{}).innerHTML = PROJETOS.filter(p=>p.grupo==="arquivo").map(p=>`
   <li class="rv"><a href="projeto-${p.slug}">
     <span class="thumb"><img src="${src(p.capa)}" ${dim(p.capa)} alt="" loading="lazy" decoding="async"></span><span class="ano">${p.ano||tr("Estudo")}</span><span class="nome">${p.titulo}</span><span class="tipo">${p.tipo}</span>${ico('arrow-right-up-line')}
   </a></li>`).join("");
@@ -1795,6 +1798,16 @@ painel.addEventListener("click",e=>{const b=e.target.closest("[data-yt]");if(!b)
 let prof=0;
 let atual="",gesto=false;
 function fechar(semHistorico){
+  // página de projeto sem a home: o Voltar abre a home como página nova (na seção Trabalhos);
+  // o voltar do navegador (e um link #secao) leva à home no ponto pedido
+  if(!HOME){
+    if(saindo)return;saindo=true;
+    try{sessionStorage.removeItem(POS)}catch(e){}
+    // se o endereço já é o da home (entrada do histórico criada aqui), recarregar abre a home de verdade
+    if(semHistorico){if(location.pathname===BASE)location.reload();else location.replace(BASE+location.search+(/^#projeto-/.test(location.hash)?"":location.hash))}
+    else location.href=BASE+"#trabalhos";
+    return;
+  }
   fechaZoom();
   atual="";
   painel.classList.remove("aberto");
@@ -1857,7 +1870,7 @@ const POS="othiagops-pos";
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 let posGuardada=null;
 if(tipoNav==="reload"){try{posGuardada=JSON.parse(sessionStorage.getItem(POS)||"null")}catch(e){}}
-function guardaPos(){try{sessionStorage.setItem(POS,JSON.stringify({y:Math.round(scrollY),p:painel.classList.contains("aberto")?Math.round(painel.scrollTop):0,s:painel.classList.contains("aberto")?atual:""}))}catch(e){}}
+function guardaPos(){if(saindo)return;try{sessionStorage.setItem(POS,JSON.stringify({y:Math.round(scrollY),p:painel.classList.contains("aberto")?Math.round(painel.scrollTop):0,s:painel.classList.contains("aberto")?atual:""}))}catch(e){}}
 let tGuarda=0;const agGuarda=()=>{clearTimeout(tGuarda);tGuarda=setTimeout(guardaPos,150)};
 addEventListener("scroll",agGuarda,{passive:true});painel.addEventListener("scroll",agGuarda,{passive:true});
 addEventListener("pagehide",guardaPos);
