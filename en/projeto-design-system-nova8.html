@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-raiz="../" class="sem-entrada" data-projeto="design-system-nova8"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u5OXWPNVQOtUrcSrFR2T9LrR9/+w6o+I/5QRXKirVOs=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-mt5rwVN+K1MAKRmEi2a+IdVrXHRZ8bKZvIdNQ8Ipfhk=' 'sha256-C5QxCPZV5WQerdIv8VsVNjBqJy99Zbr92ecpUS4YMDI=' 'sha256-Iflyk8bycyZ00mxId4I5vJSRymc0s2JpIFhPALdJZzE=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u5OXWPNVQOtUrcSrFR2T9LrR9/+w6o+I/5QRXKirVOs=' 'sha256-fuAhPR9Cwp1VrUAzLVveUNh9t/anBWWCjQmZ6Tys0dI=' 'sha256-mt5rwVN+K1MAKRmEi2a+IdVrXHRZ8bKZvIdNQ8Ipfhk=' 'sha256-C5QxCPZV5WQerdIv8VsVNjBqJy99Zbr92ecpUS4YMDI=' 'sha256-HkD9rkoEuJab8QshJ19Y+ZPFVkzI/ZR1paBxOLuImWw=' https://www.googletagmanager.com https://tagmanager.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src 'self' https://othiagops.github.io https://www.youtube-nocookie.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.clarity.ms https://c.bing.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <!-- Google tag (Analytics) -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1524,6 +1524,22 @@ $("#copiar").addEventListener("click", async e=>{
   clearTimeout(btn._volta);
   btn._volta=setTimeout(()=>{btn.innerHTML=textoCopiar;aviso.textContent=""},2200);
 });
+// Eventos do GA4 (mesma tag do topo, sem script novo): click_email (links mailto), copy_email (botão Copiar e-mail)
+// e download_cv (currículo em PDF). language = idioma da página; link_location = onde fica o link.
+// Se a biblioteca do Analytics ainda não carregou, o evento fica na fila do dataLayer e vai quando ela chegar.
+const evGA=(nome,el,extra)=>{
+  if(typeof gtag!=="function")return;
+  const lugar=el.id||(el.closest("[id]")||{}).id||"pagina";
+  gtag("event",nome,Object.assign({language:window.I18N?"en":"pt",link_location:lugar},extra||{}));
+};
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest("a[href]");
+  if(!a)return;
+  const h=a.getAttribute("href")||"";
+  if(/^mailto:/i.test(h))evGA("click_email",a);
+  else if(/(^|\/)cv\/[^/]+\.pdf$/i.test(h))evGA("download_cv",a,{cv_language:/resume/i.test(h)?"en":"pt",file_name:h.split("/").pop()});
+},true);
+$("#copiar").addEventListener("click",e=>evGA("copy_email",e.currentTarget));
 $("#redes").innerHTML = REDES.map(r=>`<a href="${r.url}" ${r.url.startsWith('http')?'target="_blank" rel="noopener"':''}><span class="rede-esq">${ico(r.icone)}<span><b>${r.nome}</b><small>${r.user}</small></span></span>${ico('arrow-right-up-line','ico seta')}</a>`).join("");
 
 /* ---------- listas ---------- */
