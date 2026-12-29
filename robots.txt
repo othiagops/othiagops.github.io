@@ -27,3 +27,4 @@ Allow: /
 Disallow: /tools/
 
 Sitemap: https://othiagops.github.io/sitemap.xml
+Sitemap: https://othiagops.github.io/sitemap-site.xml
