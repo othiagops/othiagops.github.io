@@ -380,10 +380,10 @@ function videoDoProjeto(lang, p) {
 // ---------- páginas de serviço (textos aprovados por ele em 29/12/2026; só fatos dos projetos) ----------
 const SERVICOS = [
   { slug: "partner-marketing", projetos: ["evento-de-canais-2026", "motions-nova8", "motion-checkmarx-one", "motion-upwind", "infograficos-appsec", "mind-the-sec-2026"],
-    pt: { nome: "Partner marketing", desc: "Partner marketing com fabricantes e canais de cibersegurança na Nova8: peças e vídeos com cada fabricante, o kick-off anual com revendas e parceiros e o relacionamento nos eventos. Thiago Silva (othiagops), São Paulo.",
+    pt: { nome: "Marketing de canais e partner marketing", desc: "Marketing de canais (partner marketing) com fabricantes e revendas de cibersegurança na Nova8: peças e vídeos com cada fabricante, o kick-off anual com revendas e parceiros e o relacionamento nos eventos. Thiago Silva (othiagops), São Paulo.",
       texto: "Na Nova8, com a Luana Mita, Head de Marketing, e a Lívia, estagiária de marketing, trabalho com as fabricantes parceiras e os canais: crio peças e vídeos com cada fabricante, organizo o kick-off anual com fabricantes, revendas e parceiros e cuido do relacionamento com eles nos eventos.",
       mais: ["No Evento de Canais 2026, o kick-off anual da Nova8, organizei com a Luana Mita e o time de Canais os fornecedores, os materiais de comunicação e o cronograma. Foram 8 premiações para os canais que se destacaram e cerca de 60 pessoas, com patrocínio da Cequence Security e da Upwind Security.", "Com as fabricantes, fiz motions 2D gerados por IA com o Claude, a partir das minhas referências, prompts e testes: o Checkmarx One, a Upwind e cinco filmes curtos, um sobre a Nova8 e um para cada fabricante, Checkmarx, Upwind, Cequence e CORO. O motion da Upwind foi usado nas redes sociais da Nova8.", "Também transformo recursos das fabricantes em conteúdo, como os seis infográficos sobre remediação em AppSec com recursos da Checkmarx, e cuido do relacionamento com fabricantes e canais nacionais e internacionais no estande do Mind The Sec."],
-      palavras: ["partner marketing", "marketing de canais", "fabricantes", "canais", "cibersegurança"] },
+      palavras: ["marketing de canais", "partner marketing", "fabricantes", "canais", "cibersegurança"] },
     en: { nome: "Partner marketing", desc: "Partner marketing with cybersecurity vendors and channel partners at Nova8: pieces and videos with each vendor, the annual kick-off with resellers and partners, and relationships at events. Thiago Silva (othiagops), São Paulo, Brazil.",
       texto: "At Nova8, with Luana Mita, Head of Marketing, and Lívia, marketing intern, I work with our partner vendors and channel partners: I create pieces and videos with each vendor, organize the annual kick-off with vendors, resellers and partners, and look after those relationships at events.",
       mais: ["At Nova8's Channel Partner Event 2026, our annual kick-off, I organized the suppliers, communication materials and schedule with Luana Mita and the Channels team. There were 8 awards for the top channel partners and about 60 people, sponsored by Cequence Security and Upwind Security.", "With the vendors, I made 2D motion videos AI-generated with Claude, from my references, prompts and tests: Checkmarx One, Upwind and five short films, one about Nova8 and one for each vendor, Checkmarx, Upwind, Cequence and CORO. The Upwind video was used on Nova8's social media.", "I also turn vendor features into content, like the six infographics on AppSec remediation with Checkmarx features, and I look after relationships with local and international vendors and channel partners at the Mind The Sec booth."],
@@ -454,8 +454,7 @@ function gera(lang, base, r) {
     site,
     { "@type": "ProfilePage", "@id": urlDe(lang) + "#pagina", url: urlDe(lang), name: T.tituloHome, description: T.descHome, inLanguage: I.html,
       isPartOf: { "@id": SITE + "/#site" }, mainEntity: { "@id": SITE + "/#thiago" }, dateModified: dataHome,
-      primaryImageOfPage: { "@type": "ImageObject", url: SITE + "/img/og.jpg", width: 1200, height: 630 },
-      hasPart: { "@id": urlDe(lang) + "#projetos" } },
+      primaryImageOfPage: { "@type": "ImageObject", url: SITE + "/img/og.jpg", width: 1200, height: 630 } },
     thiago,
     ...servLD(lang),
     { "@type": "ItemList", "@id": urlDe(lang) + "#projetos", name: T.lista,
